@@ -1,5 +1,6 @@
 # TODAY
 - [2026-11-07 Health Info & AI Overview](https://docs.google.com/presentation/d/1tKYKefbrvcWPTrIkRCc3W6kjveKyBGD6xIwgR7TypDs/edit?usp=sharing)
+- [2026-11-16 MOE](https://ntums365-my.sharepoint.com/:p:/g/personal/jerryhsieh_m365_ntu_edu_tw/IQAFLOy6paMmTptZzJbNBhf0AfT9-vUM5iG0SzpE-s-yVgw?e=KUWdeM)
 
 # COURSE
 - [Courses](https://p4css.github.io)
