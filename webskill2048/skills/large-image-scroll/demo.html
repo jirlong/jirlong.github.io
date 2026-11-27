@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>大圖多方向捲動｜Web Skills 2048</title>
+  <meta name="description" content="用 sticky viewport、SVG path 與 translate3d() 實作大型圖面的多方向捲動。">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="camera-lesson">
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header"><div class="wrap">
+    <a class="wordmark" href="../../">Web Skills <span>2048</span></a>
+    <nav aria-label="單元"><a href="./demo.html" aria-current="page">大圖捲動</a><a href="../taiwan-area-map/demo.html">臺灣地圖</a><a href="../dot-storytelling/demo.html">100 點敘事</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="lesson-intro"><div class="wrap">
+      <p class="eyebrow">Large Image Scroll</p>
+      <h1>大圖多方向捲動</h1>
+      <p>捲輪和觸控板提供垂直進度，鏡頭沿畫好的路徑橫移、直移或斜移。適合巡覽一張大圖上的多個焦點，也適用於大型場景中的圖文編排。</p>
+      <div class="lesson-links"><a href="#demo">互動範例 ↓</a><a href="#build">實作步驟 ↓</a><a href="https://raw.githubusercontent.com/jirlong/jirlong.github.io/master/webskill2048/skills/large-image-scroll/SKILL.md">SKILL.md ↗</a></div>
+    </div></section>
+    <div class="wrap">
+      <section id="demo" aria-labelledby="demo-title">
+        <div class="demo-heading"><h2 id="demo-title">沿路巡覽河岸街區</h2><p>往下捲動或拖曳進度，觀察右上角的鏡頭位置。</p></div>
+        <div class="camera-track" id="camera-track">
+          <div class="camera-stage">
+            <div class="camera-window">
+              <div class="camera-world">
+                <img src="./river-district.jpg" width="1440" height="960" alt="河岸街區示意圖，包含河岸公園、市集、車站與中央廣場">
+                <svg viewBox="0 0 1440 960" aria-hidden="true">
+                  <path id="camera-route" d="M300 300H1010V690L490 610" fill="none" stroke="#fff7d5" stroke-width="4" stroke-dasharray="10 10"/>
+                  <g fill="#fff7d5" stroke="#285241" stroke-width="3"><circle cx="300" cy="300" r="10"/><circle cx="1010" cy="300" r="10"/><circle cx="1010" cy="690" r="10"/><circle cx="490" cy="610" r="10"/></g>
+                </svg>
+              </div>
+              <div class="camera-mini" aria-hidden="true">
+                <svg viewBox="0 0 1440 960">
+                  <image href="./river-district.jpg" width="1440" height="960" opacity=".56"/>
+                  <path d="M300 300H1010V690L490 610" fill="none" stroke="#fff7d5" stroke-width="22" stroke-linejoin="round"/>
+                  <circle id="camera-marker" cx="300" cy="300" r="40" fill="#e8b665" stroke="#183b30" stroke-width="12"/>
+                </svg>
+              </div>
+            </div>
+            <div class="camera-chrome">
+              <div><span class="eyebrow">Camera Path</span><strong id="camera-label">河岸公園</strong></div>
+              <div class="camera-controls">
+                <label for="camera-progress">鏡頭路徑進度</label>
+                <input type="range" id="camera-progress" min="0" max="1000" value="0" aria-valuetext="0%">
+                <output id="camera-percent" for="camera-progress">0%</output>
+              </div>
+            </div>
+          </div>
+        </div>
+        <noscript><p class="no-script">啟用 JavaScript 即可操作鏡頭進度。</p></noscript>
+      </section>
+      <section class="implementation" id="build" aria-labelledby="build-title">
+        <h2 id="build-title">實作步驟</h2>
+        <ol>
+          <li><strong>疊三層。</strong> 外層留出垂直捲動距離，中層用 <code>position: sticky</code> 固定視窗並裁切畫面，內層放大圖與路線。</li>
+          <li><strong>畫鏡頭路徑。</strong> 以圖片的像素座標標出焦點，用同一座標系繪製 SVG <code>path</code>。這個範例依序向右、向下、再往左上。</li>
+          <li><strong>讓鏡頭跟著捲動。</strong> 將外層已捲距離除以可用距離，將 0 到 1 的進度換成 SVG 路徑長度。用 <code>getPointAtLength()</code> 取座標，再反向平移內層，把焦點帶到視窗中間。</li>
+        </ol>
+        <pre><code>const point = route.getPointAtLength(route.getTotalLength() * progress);
+const x = viewportWidth / 2 - point.x * scale;
+const y = viewportHeight / 2 - point.y * scale;
+// 將平移限制在圖面邊界內，再套用 translate3d() 與 scale()。</code></pre>
+        <h3>練習</h3><p>把最後一站移到一個新位置，對照主畫面與小地圖，檢查兩者是否在同一個座標抵達。</p>
+        <h3>參考與原始碼</h3>
+        <div class="ref-links"><a href="https://www.espn.com/espn/feature/story?id=43832710">ESPN · How F1 Has Evolved Since 1950 ↗</a><a href="https://p4css.github.io/web115/multi-axis-scroll/">WEB115 多方向捲動 ↗</a><a href="./camera.js">camera.js</a></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><small>Web Skills 2048</small><nav aria-label="延伸單元"><a href="../../">套件首頁</a><a href="../taiwan-area-map/demo.html">下一單元 · 臺灣地圖 →</a></nav></div></footer>
+  <script type="module" src="./camera.js"></script>
+</body>
+</html>

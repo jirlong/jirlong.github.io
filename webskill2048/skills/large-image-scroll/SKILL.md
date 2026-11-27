@@ -1,15 +1,20 @@
 ---
 name: large-image-scroll
-description: Build or debug multi-axis scrollytelling for a large image or two-dimensional DOM world. Use when vertical page scrolling should move a camera horizontally, vertically, or diagonally along a planned route.
+description: Build or debug a vertically scrolled web story that moves a camera horizontally, vertically, and diagonally across an oversized image or DOM scene. Use for camera-path scrollytelling, sticky viewport layouts, and focal-point tours.
 ---
 
 # 大圖多方向捲動
 
-1. 確認圖片尺寸、閱讀順序與各個焦點。用圖片原始像素或一致的 SVG viewBox 座標記錄焦點，預留取景框在圖片四周所需的空間。
-2. 建立外層捲動區、`position: sticky` 而且裁切溢出的取景框，以及含大圖的可移動圖層。保留瀏覽器的原生垂直捲動。檢查 sticky 的祖先元素是否意外建立了捲動容器。
-3. 用 SVG path 串起焦點。以直線或平滑曲線串接橫、直、斜向路段。以 `getTotalLength()` 取得長度，再用 `getPointAtLength(length * progress)` 取得當前焦點。
-4. 捲動區的有效距離是外層高度扣除取景框高度。用固定後的取景框位置當起點，計算並限制 `progress` 在 0 到 1。以 `requestAnimationFrame` 合併同一幀的捲動更新。
-5. 把焦點投影到與大圖相同的縮放比例。將圖層位移設為 `viewportCenter - scaledPoint`。依圖片尺寸限制位移，或以取景比例確保路線不會露出空白。
-6. 驗證起點、終點、向回捲動與窄螢幕，並提供可用鍵盤控制的進度或章節。將文字說明留在可閱讀的 HTML 中，為偏好減少動態效果的使用者保留手動操作。
+## 參考範例
 
-[互動示範](https://jirlong.github.io/webskill2048/#large-image-scroll) · [Web115 鏡頭路徑原型](https://p4css.github.io/web115/moving-large-image-path/)
+開啟同目錄的 [demo.html](demo.html)。使用 [camera.js](camera.js) 作為距離、座標和捲動進度的參考。[river-district.jpg](river-district.jpg) 是 1440 × 960 的河岸街區教學示意圖。
+
+## 實作流程
+
+1. 確認素材的像素尺寸和巡覽順序，為每個焦點記下同一座標系的 `x,y`。把段落閱讀順序對應到 SVG path 上的站點。
+2. 外層提供原生垂直捲動距離。中層用 `position: sticky` 固定，視窗負責裁切。最內層放完整的圖片或 DOM world。維持 sticky 祖先的正常捲動容器。
+3. 以 `(stickyTop - trackTop) / (trackHeight - stickyHeight)` 算進度，限制在 0 到 1。以 `getPointAtLength(pathLength * progress)` 取得路徑焦點，乘上圖面縮放倍率後反向平移 world。以視窗半寬和半高當作對準目標，再限制平移範圍避免邊緣留白。
+4. 在 passive scroll 事件安排單次 `requestAnimationFrame`。視窗尺寸改變時重新量測。用同一個焦點更新小地圖和進度，並提供原生 range 控制供觸控和鍵盤操作。
+5. 在桌機和窄螢幕依序向下及向上捲，核對起點、終點與轉彎。確認進度滑桿能抵達兩端，圖面不產生水平捲軸。若加上補間，讓 `prefers-reduced-motion` 可略過該過渡。
+
+參考 ESPN F1 專題的多方向閱讀方式時，以專案自己的素材、焦點順序、路徑和版面完成實作。

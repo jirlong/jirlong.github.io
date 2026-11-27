@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>100 點敘事｜Web Skills 2048</title>
+  <meta name="description" content="用 100 個固定 ID 的點，依捲動段落呈現不同的組成比例。">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="dot-lesson">
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header"><div class="wrap">
+    <a class="wordmark" href="../../">Web Skills <span>2048</span></a>
+    <nav aria-label="單元"><a href="../large-image-scroll/demo.html">大圖捲動</a><a href="../taiwan-area-map/demo.html">臺灣地圖</a><a href="./demo.html" aria-current="page">100 點敘事</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="lesson-intro"><div class="wrap">
+      <p class="eyebrow">Dot Storytelling</p>
+      <h1>100 點敘事</h1>
+      <p>每個點代表 1%。先讓讀者看見完整的一百個點，再依敘事段落分組，展示不同的組成比例。</p>
+      <div class="lesson-links"><a href="#demo">互動範例 ↓</a><a href="#build">實作步驟 ↓</a><a href="https://raw.githubusercontent.com/jirlong/jirlong.github.io/master/webskill2048/skills/dot-storytelling/SKILL.md">SKILL.md ↗</a></div>
+    </div></section>
+    <div class="wrap">
+      <section id="demo" aria-labelledby="demo-title">
+        <div class="demo-heading"><h2 id="demo-title">同一組點，三種分法</h2><p>往下捲或選擇段落。以下三組比例是教學示例，欄位分派獨立，可比較各組總數。</p></div>
+        <div class="story-layout" id="dot-story">
+          <figure class="story-figure">
+            <div class="graphic dot-graphic"><svg id="dot-chart" viewBox="0 0 620 154" aria-hidden="true"></svg></div>
+            <ul class="dot-legend" id="dot-legend" aria-label="各群組比例"></ul>
+            <figcaption class="graphic-caption">1 點 = 1% · 教學示例</figcaption>
+            <nav class="step-nav" aria-label="捲動段落"><a href="#whole">全部</a><a href="#schools">生源學校</a><a href="#backgrounds">入學背景</a><a href="#graduation">畢業方式</a></nav>
+          </figure>
+          <div>
+            <section class="story-step" id="whole"><div><h3>100 個點</h3><p>同一個點陣從 100% 開始，每點都占 1 個百分點。</p></div></section>
+            <section class="story-step" id="schools"><div><h3>依生源學校分組</h3><p>公立學校 67%、私立學校 33%。點陣分開後，可以直接比較兩組的大小。</p></div></section>
+            <section class="story-step" id="backgrounds"><div><h3>改用入學背景分組</h3><p>應屆畢業 83%、記者進修 8%、其他背景 9%。用同一組點呈現這次的三個群組。</p></div></section>
+            <section class="story-step" id="graduation"><div><h3>再依畢業方式分組</h3><p>學術論文 56%、文字報導 26%、影像報導 5%、多媒體報導 13%。點會重新排列，每個段落仍有 100 個點。</p></div></section>
+          </div>
+        </div>
+        <noscript><p class="no-script">啟用 JavaScript 即可觀看點陣動畫。各段落文字列有完整比例。</p></noscript>
+      </section>
+      <section class="implementation" id="build" aria-labelledby="build-title">
+        <h2 id="build-title">實作步驟</h2>
+        <ol>
+          <li><strong>只建立一次 100 個點。</strong> 每個點保留固定 ID，作為 SVG 節點與動畫的對應鍵。</li>
+          <li><strong>為每個段落算好版面。</strong> 依各組比例分配點數，為每個點計算目標座標與顏色。遇到小數比例，可以用最大餘數法把整數點數補到 100。</li>
+          <li><strong>段落更新既有節點。</strong> 當新段落越過閱讀線，同步更新顏色、位置和圖例。若只有各段落的邊際比例，將跨段移動定義為示意分派。</li>
+        </ol>
+        <pre><code>const dots = Array.from({ length: 100 }, createDot);
+function render(layout) {
+  dots.forEach((dot, id) => {
+    const { x, y, fill } = layout[id];
+    dot.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+    dot.style.fill = fill;
+  });
+}</code></pre>
+        <h3>練習</h3><p>用一份比例資料替換任一段。即使小數四捨五入後的總和發生變動，也要讓畫面保持 100 個點，並讓圖例忠實交代原始比例。</p>
+        <h3>參考與原始碼</h3>
+        <div class="ref-links"><a href="https://p4css.github.io/web115/ntu-journalism-student-story.html">WEB115 · 100 個點，看見臺大新聞所 ↗</a><a href="https://p4css.github.io/web115/pixel-crowd-story.html">WEB115 · 人物像素版 ↗</a><a href="https://chatgpt.com/share/6b09b7a3-28ac-83e8-809b-562c9d590896">點陣敘事討論紀錄 ↗</a><a href="./dots.js">dots.js</a></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><small>Web Skills 2048</small><nav aria-label="延伸單元"><a href="../../">套件首頁</a><a href="../large-image-scroll/demo.html">回到第一單元 →</a></nav></div></footer>
+  <script type="module" src="./dots.js"></script>
+</body>
+</html>

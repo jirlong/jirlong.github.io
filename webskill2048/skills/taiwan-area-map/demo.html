@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>臺灣行政區面域地圖｜Web Skills 2048</title>
+  <meta name="description" content="使用隨附的全國縣市、鄉鎮市區、村里 TopoJSON，實作臺灣行政區地圖與捲動敘事。">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="map-lesson">
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header"><div class="wrap">
+    <a class="wordmark" href="../../">Web Skills <span>2048</span></a>
+    <nav aria-label="單元"><a href="../large-image-scroll/demo.html">大圖捲動</a><a href="./demo.html" aria-current="page">臺灣地圖</a><a href="../dot-storytelling/demo.html">100 點敘事</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="lesson-intro"><div class="wrap">
+      <p class="eyebrow">Taiwan Area Map</p>
+      <h1>臺灣行政區面域地圖</h1>
+      <p>沿著縣市、鄉鎮市區、村里三層行政界線探索臺灣。接著保留完整的平面縣市底圖，讓敘事提到的區域從原位置浮起。</p>
+      <div class="lesson-links"><a href="#boundaries">三層圖資 Demo ↓</a><a href="#story-map">捲動範例 ↓</a><a href="#build">實作與圖資 ↓</a><a href="https://raw.githubusercontent.com/jirlong/jirlong.github.io/master/webskill2048/skills/taiwan-area-map/SKILL.md">SKILL.md ↗</a></div>
+    </div></section>
+    <div class="wrap">
+      <section id="boundaries" aria-labelledby="boundary-title">
+        <div class="demo-heading"><h2 id="boundary-title">三層行政界線</h2><p>選擇圖層、縣市或鄉鎮市區。指向或點選多邊形，也可從選單查看行政區名稱與代碼。</p></div>
+        <div class="boundary-layout">
+          <div class="boundary-controls">
+            <nav aria-label="行政區圖層" class="step-nav" id="level-nav">
+              <a href="?level=county#boundaries" data-level="county" aria-current="page">縣市</a>
+              <a href="?level=town#boundaries" data-level="town">鄉鎮市區</a>
+              <a href="?level=village#boundaries" data-level="village">村里</a>
+            </nav>
+            <label id="county-field" hidden>縣市 <select id="county-select"></select></label>
+            <label id="town-field" hidden>鄉鎮市區 <select id="town-select"></select></label>
+            <label id="feature-field" hidden>查看行政區 <select id="feature-select"></select></label>
+            <dl><dt>顯示區域</dt><dd id="area-count" role="status">正在載入圖資…</dd><dt>選取行政區</dt><dd id="region-detail" aria-live="polite">請選擇行政區</dd></dl>
+          </div>
+          <div class="graphic map-graphic">
+            <svg class="map-svg" id="boundary-map" viewBox="0 0 410 450" role="img" aria-label="臺灣行政區界線"></svg>
+          </div>
+        </div>
+        <noscript><p class="no-script">啟用 JavaScript 即可切換圖層。下方仍可下載三層圖資。</p></noscript>
+      </section>
+      <section id="story-map" aria-labelledby="story-map-title">
+        <div class="demo-heading"><h2 id="story-map-title">讓縣市輪廓浮起</h2><p>往下捲或選擇段落。底圖固定，只有被提及的縣市加上一層浮起的輪廓。</p></div>
+        <div class="story-layout" id="map-story">
+          <figure class="story-figure">
+            <div class="graphic map-graphic"><svg class="map-svg" id="raised-map" viewBox="0 0 410 450" role="img" aria-label="22 縣市平面底圖與高亮輪廓"></svg></div>
+            <figcaption class="graphic-caption" id="raised-caption">全國 22 縣市。離島以移位小圖呈現。</figcaption>
+            <nav class="step-nav" aria-label="捲動段落"><a href="#base-map">縣市底圖</a><a href="#metros">六都</a><a href="#islands">離島</a></nav>
+          </figure>
+          <div>
+            <section class="story-step" id="base-map" data-counties=""><div><h3>完整底圖</h3><p>保留 22 縣市的輪廓與縣市界。離島另放在有標名的格子內，便於辨認。</p></div></section>
+            <section class="story-step" id="metros" data-counties="63000,65000,68000,66000,67000,64000"><div><h3>六個直轄市</h3><p>臺北、新北、桃園、臺中、臺南與高雄的輪廓向上錯開。底圖原位置仍然可見。</p></div></section>
+            <section class="story-step" id="islands" data-counties="10016,09020,09007"><div><h3>澎湖、金門、馬祖</h3><p>只抬升這三個離島縣的輪廓。位移與厚度用來標示敘事焦點。</p></div></section>
+          </div>
+        </div>
+      </section>
+      <section class="implementation" id="build" aria-labelledby="build-title">
+        <h2 id="build-title">實作步驟</h2>
+        <ol>
+          <li><strong>選行政區層級。</strong> 從下表下載 TopoJSON。用 <code>COUNTYCODE</code>、<code>TOWNCODE</code> 或 <code>VILLCODE</code> 串接資料，這些欄位在本套件中是字串。</li>
+          <li><strong>解碼並投影。</strong> 將 TopoJSON 的共用邊界解碼，再把經緯度換成 SVG 座標。處理 <code>Polygon</code>、<code>MultiPolygon</code> 與內洞。本文的縣市全景另外配置離島小圖，圖資仍保留原始經緯度。</li>
+          <li><strong>分底圖與抬升圖層。</strong> 底層一直保留全圖，上層使用同一條 <code>path</code> 複製輪廓。每個段落用行政區代碼指定要顯示的上層輪廓。</li>
+        </ol>
+        <pre><code>const data = await loadTopology('town');
+const towns = data.features.filter(({ properties }) =>
+  properties.COUNTYCODE === '63000'
+);
+const polygons = towns.flatMap(data.polygons);
+const project = fitProjection(polygons, [20, 20, 370, 410]);</code></pre>
+        <h3>隨附圖資</h3>
+        <div class="out-scroll"><table>
+          <thead><tr><th scope="col">層級</th><th scope="col">面域筆數</th><th scope="col">來源版本</th><th scope="col">檔案</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">縣市</th><td>22</td><td>2025-03-18</td><td><a href="./data/county.topo.json" download>county.topo.json</a></td></tr>
+            <tr><th scope="row">鄉鎮市區</th><td>368</td><td>2025-03-18</td><td><a href="./data/town.topo.json" download>town.topo.json</a></td></tr>
+            <tr><th scope="row">村里</th><td>7,856</td><td>2026-08-17</td><td><a href="./data/village.topo.json" download>village.topo.json</a></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">圖資由內政部及內政部國土測繪中心提供，經 PlotDB pdmaptw 簡化。本套件展開行政區名稱、保留代碼與原始 TopoJSON 共用邊界。村里層包含 76 筆無原始村里名稱的特殊代碼面域。全景呈現臺澎金馬，較遠的離岸區域保留於下載資料。適用於網頁視覺化及教學示意。</p>
+        <h3>練習</h3><p>選一個縣市，繪製轄下鄉鎮市區。新增一段敘事，用行政區代碼讓其中兩個區域浮起，並核對完整底圖仍有所有界線。</p>
+        <h3>參考與原始碼</h3>
+        <div class="ref-links"><a href="https://github.com/plotdb/pdmaptw/tree/c2c91b305f8692972c674e45d8fe38c3c1768ac8">PlotDB · pdmaptw ↗</a><a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版 ↗</a><a href="./data/SOURCES.txt">圖資來源與欄位</a><a href="./geometry.js">geometry.js</a><a href="./map.js">map.js</a></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><small>Web Skills 2048</small><nav aria-label="延伸單元"><a href="../../">套件首頁</a><a href="../dot-storytelling/demo.html">下一單元 · 100 點敘事 →</a></nav></div></footer>
+  <script type="module" src="./map.js"></script>
+</body>
+</html>

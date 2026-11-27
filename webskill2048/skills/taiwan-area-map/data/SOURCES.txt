@@ -1,0 +1,32 @@
+臺灣行政區界線圖資
+==================
+
+原始提供機關
+內政部及內政部國土測繪中心
+
+原始資料與版本
+縣市 COUNTY_MOI_1140318（2025-03-18），22 筆
+https://data.gov.tw/dataset/7442
+鄉鎮市區 TOWN_MOI_1140318（2025-03-18），368 筆
+https://data.gov.tw/dataset/7441
+村里 VILLAGE_NLSC_1150817（2026-08-17），7,856 筆
+https://data.gov.tw/dataset/7438
+
+來源轉製
+PlotDB pdmaptw
+https://github.com/plotdb/pdmaptw/tree/c2c91b305f8692972c674e45d8fe38c3c1768ac8
+repo 內 src/topojson/{county,town,village}.topo.json 提供共用邊界。
+dist/{county,town,village}.map.js 提供地名索引與版本資料。
+
+授權
+政府資料開放授權條款第 1 版
+https://data.gov.tw/license
+
+本套件處理
+保留 pdmaptw 的簡化邊界弧線與經緯度轉換參數。
+地名由索引值展開為 COUNTYNAME、TOWNNAME、VILLNAME。
+區域代碼以字串儲存，保留開頭的 0。由原始代碼取得五碼 COUNTYCODE、
+八碼 TOWNCODE、十一碼 VILLCODE。各層的 geometry.id 為該層代碼。
+村里層含 76 筆具有字母的特殊代碼，這些面域沒有原始 VILLNAME。
+全景範例另設離島小圖。下載的 TopoJSON 保留資料原有位置。
+這組簡化圖資用於網頁視覺化及教學示意。

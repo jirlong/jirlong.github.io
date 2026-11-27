@@ -49,7 +49,7 @@
     <section id="skills" class="overview" aria-labelledby="overview-title">
       <div class="overview-heading">
         <h2 id="overview-title">技法總覽</h2>
-        <p>依素材和敘事問題挑選單元。每個單元都有互動示範、實作步驟和可交給 AI 的 Skill 檔案。</p>
+        <p>依素材和敘事問題挑選單元。每個單元都有實作步驟、獨立的 demo.html 和可交給 AI 的 SKILL.md。地圖單元已附上全國縣市、鄉鎮市區與村里圖資。</p>
       </div>
       <div class="skill-grid">
         <a class="skill-card" href="#large-image-scroll">
@@ -63,7 +63,7 @@
           <span class="card-index">02</span>
           <span class="card-title">臺灣縣市區域地圖</span>
           <span class="card-english" lang="en">Taiwan Area Map</span>
-          <span class="card-description">保留縣市地理脈絡，凸顯指定區域</span>
+          <span class="card-description">逐層查看縣市、鄉鎮市區與村里界線</span>
           <span class="card-arrow" aria-hidden="true">↘</span>
         </a>
         <a class="skill-card" href="#dot-storytelling">
@@ -119,6 +119,7 @@
           <a href="https://www.espn.com/espn/feature/story?id=43832710">ESPN｜How F1 Has Evolved Since 1950 <span aria-hidden="true">↗</span></a>
           <a href="https://p4css.github.io/web115/multi-axis-scroll/">Web115｜多方向捲動原理 <span aria-hidden="true">↗</span></a>
           <a href="https://p4css.github.io/web115/moving-large-image-path/">Web115｜大圖鏡頭路徑 <span aria-hidden="true">↗</span></a>
+          <a href="skills/large-image-scroll/demo.html">開啟獨立大圖捲動 Demo <span aria-hidden="true">↗</span></a>
           <a class="skill-link" href="https://raw.githubusercontent.com/jirlong/jirlong.github.io/master/webskill2048/skills/large-image-scroll/SKILL.md">開啟 SKILL.md <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -171,9 +172,12 @@
           <h3>案例與實作檔案</h3>
           <a href="https://maps.nlsc.gov.tw/pro/download.jsp">國土測繪中心｜下載縣市界線 <span aria-hidden="true">↗</span></a>
           <a href="https://p4css.github.io/web115/election-story/taiwan-election-2026.html">Web115｜縣市地圖敘事 <span aria-hidden="true">↗</span></a>
-          <a href="assets/taiwan-counties.json" download>下載示範用 SVG 路徑 JSON <span aria-hidden="true">↓</span></a>
+          <a href="skills/taiwan-area-map/data/county.topo.json" download>下載全國縣市圖資 <span aria-hidden="true">↓</span></a>
+          <a href="skills/taiwan-area-map/data/town.topo.json" download>下載全國鄉鎮市區圖資 <span aria-hidden="true">↓</span></a>
+          <a href="skills/taiwan-area-map/data/village.topo.json" download>下載全國村里圖資 <span aria-hidden="true">↓</span></a>
+          <a href="skills/taiwan-area-map/demo.html">開啟三層行政界線 Demo <span aria-hidden="true">↗</span></a>
           <a class="skill-link" href="https://raw.githubusercontent.com/jirlong/jirlong.github.io/master/webskill2048/skills/taiwan-area-map/SKILL.md">開啟 SKILL.md <span aria-hidden="true">↗</span></a>
-          <p class="credit">示範輪廓沿用 Web115 的簡化資料，原始來源為 <a href="https://github.com/g0v/twgeojson">g0v / twgeojson</a> 彙整的政府公開資料。</p>
+          <p class="credit">首頁的縣市捲動範例沿用 Web115 的簡化資料，原始來源為 <a href="https://github.com/g0v/twgeojson">g0v / twgeojson</a> 彙整的政府公開資料。下載的三層 TopoJSON 採用 PlotDB 轉製的國土測繪中心圖資。</p>
         </div>
       </div>
     </section>
@@ -230,6 +234,7 @@
           <h3>案例與實作檔案</h3>
           <a href="https://p4css.github.io/web115/ntu-journalism-student-story.html">Web115｜100 個點，看見臺大新聞所 <span aria-hidden="true">↗</span></a>
           <a href="https://chatgpt.com/share/6b09b7a3-28ac-83e8-809b-562c9d590896">點陣敘事討論紀錄 <span aria-hidden="true">↗</span></a>
+          <a href="skills/dot-storytelling/demo.html">開啟獨立 100 點 Demo <span aria-hidden="true">↗</span></a>
           <a class="skill-link" href="https://raw.githubusercontent.com/jirlong/jirlong.github.io/master/webskill2048/skills/dot-storytelling/SKILL.md">開啟 SKILL.md <span aria-hidden="true">↗</span></a>
         </div>
       </div>

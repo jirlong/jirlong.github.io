@@ -1,14 +1,16 @@
 ---
 name: dot-storytelling
-description: Build a scroll-driven percentage story with 100 stable dots. Use when a whole should remain visible across chapters while the dots regroup by category, change colors, or move within a waffle chart.
+description: Build a scroll-driven 100-dot unit chart in which each dot represents one percentage point and the same dots regroup between narrative steps. Use for proportional dot storytelling, waffle or unit charts, and person-shaped or pixel-art marks representing shares.
 ---
 
-# 100 點比例敘事
+# 100 點敘事
 
-1. 為每個章節取得互斥分類、原始數值和分母。各章節若用不同分母或只有彙總資料，在對應段落註明。確認分類涵蓋所要說明的整體，再用 100 點表示 100%。
-2. 若原始比例有小數，先按總數縮放為 100，取各類整數下限，再以小數餘額從大到小分配剩餘點數。處理空資料、全零和缺值。原始百分比與點數取整後有差異時，用文字圖例說明。
-3. 初始化恰好 100 個持久的 SVG 節點及 ID。先算好各章節的群組座標及顏色。採 20 欄 × 5 列時，按分類占用的連續欄位排列。各章節只有彙總比例時，依固定規則重新配對位置，避免暗示個人層級的流向。
-4. 從捲動位置選擇章節，更新同一批點的座標與顏色。若要保留前段底圖，用灰色標記之前的布局，並讓讀者能辨識此底圖與目前章節的差異。同步更新可讀的比例圖例與章節選擇按鈕。
-5. 驗證每段點數加總為 100、每個點只占一個位置、往回捲能重現相同布局。測試手機、鍵盤和減少動態效果的設定。
+開啟同目錄的 [demo.html](demo.html)。[dots.js](dots.js) 示範 100 個 SVG 節點如何保持固定 ID 並切換群組。
 
-[互動示範](https://jirlong.github.io/webskill2048/#dot-storytelling) · [Web115 新聞所點陣敘事](https://p4css.github.io/web115/ntu-journalism-student-story.html)
+## 實作流程
+
+1. 確認每個段落的分母、分類定義及缺值處理。若要用 100 個點表示 100%，每個段落的群組應互斥並完整覆蓋分母。對小數比例先取整數，再按原始餘數由大到小補到 100；固定同餘數的排序規則。圖例保留讀者需要的原始精度。
+2. 僅建立一次 100 個固定 ID 的節點。圓點可換成人物或像素圖形，面積與視覺權重應接近。
+3. 預先依各組點數計算每一段的目標位置、顏色與文字。若有配對微觀資料，維持同一個人的對應。若只有不同維度的邊際分布，使用可重現的示意分派並告知讀者該限制。跨章節樣本改變時，在文案中標明各段分母。
+4. 把圖固定在可視區。由捲動閱讀線決定目前段落，更新既有節點位置與顏色，同步更新文字圖例。保留段落按鈕，並讓 `prefers-reduced-motion` 直接切換狀態。
+5. 逐段核對點數總和為 100 且 ID 順序不變。驗證回捲、快速跨段及窄螢幕呈現。確認完整群組名稱與比例可藉圖例或段落文字讀取。
