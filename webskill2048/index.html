@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="三個可重用的網頁敘事實作：大圖多方向捲動、臺灣縣市區域地圖、100 點比例敘事。">
+  <meta property="og:title" content="Web Skills 2048｜網頁敘事工具箱">
+  <meta property="og:description" content="從 SVG 鏡頭路徑、臺灣縣市地圖到 100 點比例敘事。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jirlong.github.io/webskill2048/assets/coast-atlas.webp">
+  <link rel="canonical" href="https://jirlong.github.io/webskill2048/">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <title>Web Skills 2048｜網頁敘事工具箱</title>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top">WEB SKILLS <span>2048</span></a>
+      <nav aria-label="單元導覽">
+        <a href="#large-image-scroll">大圖捲動</a>
+        <a href="#taiwan-area-map">區域地圖</a>
+        <a href="#dot-storytelling">點陣敘事</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> Web Skills 2048</p>
+        <h1 id="hero-title">網頁敘事<br>實作工具箱</h1>
+        <p class="hero-description">三個可獨立使用的網頁敘事技法。移動鏡頭帶讀者看大圖，用縣市輪廓交代地理脈絡，再用 100 個點說明比例。</p>
+        <a class="primary-link" href="#skills">探索三個單元 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-atlas">
+        <svg viewBox="0 0 560 375" aria-hidden="true">
+          <path d="M72 111 H258 Q310 111 310 163 V188 Q310 218 342 242 L481 311" class="atlas-route"/>
+          <circle cx="72" cy="111" r="9"/>
+          <circle cx="310" cy="188" r="9"/>
+          <circle cx="481" cy="311" r="13" class="atlas-end"/>
+          <path d="M476 311h10m-5-5v10" class="atlas-cross"/>
+        </svg>
+        <figcaption><span>CAMERA PATH</span><span>垂直捲動 × 二維場景</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="skills" class="overview" aria-labelledby="overview-title">
+      <div class="overview-heading">
+        <h2 id="overview-title">技法總覽</h2>
+        <p>依素材和敘事問題挑選單元。每個單元都有互動示範、實作步驟和可交給 AI 的 Skill 檔案。</p>
+      </div>
+      <div class="skill-grid">
+        <a class="skill-card" href="#large-image-scroll">
+          <span class="card-index">01</span>
+          <span class="card-title">大圖多方向捲動</span>
+          <span class="card-english" lang="en">Large-Image Scrollytelling</span>
+          <span class="card-description">沿路徑瀏覽一張超出視窗的大圖</span>
+          <span class="card-arrow" aria-hidden="true">↘</span>
+        </a>
+        <a class="skill-card" href="#taiwan-area-map">
+          <span class="card-index">02</span>
+          <span class="card-title">臺灣縣市區域地圖</span>
+          <span class="card-english" lang="en">Taiwan Area Map</span>
+          <span class="card-description">保留縣市地理脈絡，凸顯指定區域</span>
+          <span class="card-arrow" aria-hidden="true">↘</span>
+        </a>
+        <a class="skill-card" href="#dot-storytelling">
+          <span class="card-index">03</span>
+          <span class="card-title">100 點比例敘事</span>
+          <span class="card-english" lang="en">Dot Storytelling</span>
+          <span class="card-description">用同一組 100 點呈現多段比例</span>
+          <span class="card-arrow" aria-hidden="true">↘</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="lesson" id="large-image-scroll" aria-labelledby="camera-title">
+      <header class="lesson-heading">
+        <p class="kicker"><span></span> 01 / Large-Image Scrollytelling</p>
+        <h2 id="camera-title">大圖多方向捲動</h2>
+        <p>ESPN 的 F1 專題把內容散布在大型二維場景中。這個練習把同一個原理套到一張大圖上，用垂直捲動推動鏡頭向右、向下，再斜向移動。</p>
+      </header>
+      <div class="camera-track">
+        <figure class="lab camera-lab">
+          <div class="camera-image" role="img" aria-label="虛構海岸地形圖，鏡頭沿著海岸路線移動">
+            <div class="camera-world">
+              <img src="assets/coast-atlas.webp" alt="" width="1440" height="880" decoding="async">
+              <svg viewBox="0 0 1440 880" aria-hidden="true">
+                <path id="camera-path" d="M 280 230 H 630 Q 730 230 730 335 V 435 Q 730 490 790 535 L 1160 655"/>
+                <circle cx="280" cy="230" r="8"/>
+                <circle cx="730" cy="435" r="8"/>
+                <circle cx="1160" cy="655" r="8"/>
+              </svg>
+            </div>
+            <span class="reticle" aria-hidden="true"></span>
+            <span class="camera-coordinates" aria-hidden="true">X 0280 · Y 0230</span>
+          </div>
+          <div class="camera-controls">
+            <button class="scroll-toggle" type="button" aria-pressed="false">改用頁面捲動</button>
+            <label for="camera-progress">鏡頭進度</label>
+            <input type="range" id="camera-progress" min="0" max="100" value="0">
+            <output for="camera-progress" class="camera-progress-value">0%</output>
+          </div>
+        </figure>
+      </div>
+      <div class="lesson-detail">
+        <div>
+          <h3>實作步驟</h3>
+          <ol>
+            <li>建立外層捲動區、固定在視窗中的 <code>sticky</code> 取景框，以及可移動的大圖圖層。</li>
+            <li>在圖片的座標系中畫 SVG 路徑，讓水平、垂直和斜向線段串成巡覽動線。</li>
+            <li>把區塊捲動進度限制在 0 到 1，以 <code>getPointAtLength()</code> 取出座標，再用 <code>translate3d()</code> 反向移動圖層。</li>
+          </ol>
+        </div>
+        <div class="lesson-material">
+          <h3>案例與實作檔案</h3>
+          <a href="https://www.espn.com/espn/feature/story?id=43832710">ESPN｜How F1 Has Evolved Since 1950 <span aria-hidden="true">↗</span></a>
+          <a href="https://p4css.github.io/web115/multi-axis-scroll/">Web115｜多方向捲動原理 <span aria-hidden="true">↗</span></a>
+          <a href="https://p4css.github.io/web115/moving-large-image-path/">Web115｜大圖鏡頭路徑 <span aria-hidden="true">↗</span></a>
+          <a class="skill-link" href="https://raw.githubusercontent.com/jirlong/jirlong.github.io/master/webskill2048/skills/large-image-scroll/SKILL.md">開啟 SKILL.md <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="taiwan-area-map" aria-labelledby="map-title">
+      <header class="lesson-heading">
+        <p class="kicker"><span></span> 02 / Taiwan Area Map</p>
+        <h2 id="map-title">臺灣縣市區域地圖</h2>
+        <p>把 22 個縣市畫成一層平面底圖，再複製敘事提到的縣市輪廓，稍微浮起並拉開距離。選取一組縣市，或從下拉選單找一個行政區。</p>
+      </header>
+      <div class="lab map-lab">
+        <div class="map-visual">
+          <svg class="taiwan-map" viewBox="0 30 560 730" role="img" aria-label="臺灣 22 縣市區域圖，左側為澎湖、金門、馬祖插圖">
+            <defs id="map-shapes"></defs>
+            <g class="map-insets" aria-hidden="true">
+              <rect x="27" y="90" width="118" height="130" rx="8"/>
+              <rect x="27" y="232" width="118" height="130" rx="8"/>
+              <rect x="27" y="390" width="118" height="145" rx="8"/>
+              <text x="86" y="82">馬祖</text><text x="86" y="224">金門</text><text x="86" y="382">澎湖</text>
+            </g>
+            <g id="map-base"></g>
+            <g id="map-raised" aria-hidden="true"></g>
+          </svg>
+        </div>
+        <div class="map-controls">
+          <div class="segmented" role="group" aria-label="地圖焦點">
+            <button type="button" data-map-group="all" aria-pressed="true">完整底圖</button>
+            <button type="button" data-map-group="metros" aria-pressed="false">六都</button>
+            <button type="button" data-map-group="islands" aria-pressed="false">三個離島縣</button>
+          </div>
+          <label for="county-select">選擇縣市</label>
+          <select id="county-select">
+            <option value="">選擇單一縣市</option>
+          </select>
+          <p class="map-status" role="status">載入縣市輪廓中…</p>
+          <p class="map-note">澎湖、金門、馬祖以移位、放大的插圖呈現。</p>
+        </div>
+      </div>
+      <div class="lesson-detail">
+        <div>
+          <h3>實作步驟</h3>
+          <ol>
+            <li>從國土測繪中心取得縣市界線，把 SHP 轉成 WGS84（EPSG:4326）的 GeoJSON，再簡化輪廓並檢查 22 個縣市都在。</li>
+            <li>用 <code>d3.geoPath()</code> 搭配適合臺灣的投影產生 SVG 路徑。以縣市代碼連接報導資料，需要比較分布時，可依數值為區域填色。</li>
+            <li>將每個縣市畫在底圖上。切換敘事焦點時，只在上層顯示指定輪廓，用位移和陰影做出浮起的效果。</li>
+          </ol>
+        </div>
+        <div class="lesson-material">
+          <h3>案例與實作檔案</h3>
+          <a href="https://maps.nlsc.gov.tw/pro/download.jsp">國土測繪中心｜下載縣市界線 <span aria-hidden="true">↗</span></a>
+          <a href="https://p4css.github.io/web115/election-story/taiwan-election-2026.html">Web115｜縣市地圖敘事 <span aria-hidden="true">↗</span></a>
+          <a href="assets/taiwan-counties.json" download>下載示範用 SVG 路徑 JSON <span aria-hidden="true">↓</span></a>
+          <a class="skill-link" href="https://raw.githubusercontent.com/jirlong/jirlong.github.io/master/webskill2048/skills/taiwan-area-map/SKILL.md">開啟 SKILL.md <span aria-hidden="true">↗</span></a>
+          <p class="credit">示範輪廓沿用 Web115 的簡化資料，原始來源為 <a href="https://github.com/g0v/twgeojson">g0v / twgeojson</a> 彙整的政府公開資料。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="dot-storytelling" aria-labelledby="dots-title">
+      <header class="lesson-heading">
+        <p class="kicker"><span></span> 03 / Dot Storytelling</p>
+        <h2 id="dots-title">100 點比例敘事</h2>
+        <p>一點代表一個百分點。向下捲動或切換章節，同一組 100 個點會移到新位置、換上新顏色，呈現新聞所學生在不同問題上的比例。</p>
+      </header>
+      <div class="dots-story">
+        <figure class="lab dots-lab">
+          <figcaption>
+            <p class="kicker">100 點 = 100%</p>
+            <h3 id="dot-stage-title">生源學校</h3>
+          </figcaption>
+          <svg id="dot-grid" viewBox="0 0 420 119" aria-hidden="true"></svg>
+          <ul id="dot-legend" aria-label="各分類比例"></ul>
+          <div class="segmented" role="group" aria-label="點陣章節">
+            <button type="button" data-dot-stage="0" aria-pressed="true">生源</button>
+            <button type="button" data-dot-stage="1" aria-pressed="false">入學</button>
+            <button type="button" data-dot-stage="2" aria-pressed="false">畢業</button>
+          </div>
+        </figure>
+        <div class="dot-steps">
+          <article class="dot-step current" data-dot-step="0">
+            <p class="kicker">生源學校</p>
+            <h3>公立學校占 67%</h3>
+            <p>第一段按學校類型分組，67 點為公立學校、33 點為私立學校。</p>
+          </article>
+          <article class="dot-step" data-dot-step="1">
+            <p class="kicker">入學時身分</p>
+            <h3>應屆畢業占 83%</h3>
+            <p>換一個問題，點陣重新分組為應屆畢業 83%、記者進修 8%、其他背景 9%。</p>
+          </article>
+          <article class="dot-step" data-dot-step="2">
+            <p class="kicker">畢業方式</p>
+            <h3>報導作品占 44%</h3>
+            <p>學術論文占 56%。其餘 44% 由文字報導 26%、影像報導 5% 與多媒體報導 13% 組成。</p>
+          </article>
+        </div>
+      </div>
+      <p class="dot-note">各段是獨立的示意比例，點的位置變化用於章節過渡。</p>
+      <div class="lesson-detail">
+        <div>
+          <h3>實作步驟</h3>
+          <ol>
+            <li>準備每個章節的分類與數值。換算整數點數時，先取整數部分，再依小數餘額由大到小補點，確保每段共 100 點。</li>
+            <li>一次建立 100 個帶有固定 ID 的 SVG 圓點。用 20 欄、5 列的座標排出各段分類。</li>
+            <li>從捲動位置判斷目前章節，更新同一批圓點的位置與顏色，並同步更新文字圖例。</li>
+          </ol>
+        </div>
+        <div class="lesson-material">
+          <h3>案例與實作檔案</h3>
+          <a href="https://p4css.github.io/web115/ntu-journalism-student-story.html">Web115｜100 個點，看見臺大新聞所 <span aria-hidden="true">↗</span></a>
+          <a href="https://chatgpt.com/share/6b09b7a3-28ac-83e8-809b-562c9d590896">點陣敘事討論紀錄 <span aria-hidden="true">↗</span></a>
+          <a class="skill-link" href="https://raw.githubusercontent.com/jirlong/jirlong.github.io/master/webskill2048/skills/dot-storytelling/SKILL.md">開啟 SKILL.md <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#top">WEB SKILLS <span>2048</span> ↑</a>
+      <a href="https://github.com/jirlong/jirlong.github.io/tree/master/webskill2048">GitHub 原始碼 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
