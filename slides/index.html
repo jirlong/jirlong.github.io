@@ -16,23 +16,32 @@ main{padding:28px 32px;display:grid;grid-template-columns:repeat(auto-fill,minma
 .thumb{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
 .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 .info{padding:12px 14px}.t{font-weight:600;color:var(--ink);display:block;margin-bottom:4px}
-.m{font-size:13px;color:var(--muted)}.m.src{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acts{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.acts button,.acts .btn{font-size:12px;padding:4px 8px}
+.desc{font-size:14px;color:var(--ink);margin-bottom:5px;line-height:1.45}.m{font-size:13px;color:var(--muted)}.m.src{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acts{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.acts button,.acts .btn{font-size:12px;padding:4px 8px}
 .empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:80px 0}
 dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
 .themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.themes input{display:none}
 .themes span{display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer;background:var(--s)}
 .themes i{width:14px;height:14px;border-radius:50%;background:var(--a)}.themes input:checked+span{border-color:var(--a)}dialog h2{font-size:17px;margin:0 0 14px}dialog input{width:100%;margin-bottom:14px}
+#ren{width:480px}#ren label{display:block;font-size:13px;color:var(--muted)}#ren input,#ren textarea{display:block;width:100%;margin:4px 0 14px;font:inherit;color:var(--ink);box-sizing:border-box}
+#ren textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
+#ren .urls{font-size:13px;color:var(--muted);background:var(--bg,#f5f7fa);border-radius:8px;padding:10px 12px;margin-bottom:16px;line-height:1.9}
+#ren code{color:var(--ink);font-size:12.5px;word-break:break-all}#ren .note{color:#c8000d}#ren .note.ok{color:var(--muted)}
 </style></head><body>
 <header><h1>jirlong 的簡報</h1><span class="count">共 1 份</span><span class="sp"></span>
 <a class="btn" href="https://slides.ntujour.org/jirlong/?edit=1">在 SlideMaker 管理</a></header>
-<main><article class="deck" data-slug="deck-0w04">
+<main><article class="deck" data-slug="deck-0w04" data-name="社會網絡分析入門：立委共同提案與營利事業政治獻金" data-desc="" data-live="0">
   <a class="thumb" href="./deck-0w04/"><iframe src="./deck-0w04/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
   <div class="info"><a class="t" href="./deck-0w04/">社會網絡分析入門：立委共同提案與營利事業政治獻金</a>
-  <div class="m">43 頁 · 2026-12-13</div>
+  <div class="m">44 頁 · 2026-12-13</div>
   <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/deck-0w04/?edit=1">在 SlideMaker 編輯</a></div></div></article></main>
 <dialog id="dlg"><form method="dialog"><h2>新增簡報</h2><input id="title" placeholder="簡報標題" required>
 <div class="themes"><label><input type="radio" name="tpl" value="ciel" checked><span style="--a:#1f66d6;--s:#dfecfb"><i></i>普羅旺斯藍</span></label><label><input type="radio" name="tpl" value="sable"><span style="--a:#1c1b19;--s:#e9f5f3"><i></i>暖沙</span></label></div>
 <button value="cancel" formnovalidate>取消</button> <button class="primary" value="ok">建立</button></form></dialog>
+<dialog id="ren"><form method="dialog"><h2>代號、描述與網址</h2>
+<label>代號（簡報名稱，例如 AISS-SNA）<input id="renName" required maxlength="60" autocomplete="off"></label>
+<label>描述（完整的中文標題或說明）<textarea id="renDesc" rows="3" maxlength="300"></textarea></label>
+<div class="urls"><div>平台網址　<code id="renUrl"></code></div><div>GitHub 網址　<code id="renPub"></code></div><div class="note" id="renNote"></div></div>
+<button value="cancel" formnovalidate>取消</button> <button class="primary" value="ok" id="renOk">儲存</button></form></dialog>
 <!--<script>
 const user="jirlong";
 const api=(m,p,b)=>fetch('/api/'+user+'/decks'+p,{method:m,headers:{'content-type':'application/json'},body:b?JSON.stringify(b):undefined}).then(async r=>{if(!r.ok)throw new Error((await r.json()).error||r.status);return r.json()});
@@ -45,11 +54,27 @@ async function copyLink(b){
   try{await navigator.clipboard.writeText(b.dataset.url)}catch(err){prompt('請手動複製：',b.dataset.url);return}
   const t=b.textContent;b.textContent=b.dataset.stale==='1'?'已複製（公開版本較舊）':'已複製';setTimeout(()=>{b.textContent=t},1800);
 }
+// name, description and the addresses that follow from the name
+const ren=document.getElementById('ren'),PAGES="",SLUGS=["deck-0w04"];let renFor=null;
+const slugOf=n=>n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+function renPreview(){
+  const s=slugOf(document.getElementById('renName').value),old=renFor.dataset.slug,note=document.getElementById('renNote');
+  document.getElementById('renUrl').textContent=s?location.origin+'/'+user+'/'+s+'/':'—';
+  document.getElementById('renPub').textContent=!PAGES?'尚未設定 GitHub 發布':s?PAGES+'/'+s+'/'+(renFor.dataset.live==='1'?'':'（發布後生效）'):'—';
+  const bad=!s?'代號需包含英文字母或數字，網址才能由它產生。':s!==old&&SLUGS.includes(s)?'這個網址已被另一份簡報使用。':'';
+  note.className='note'+(bad?'':' ok');note.textContent=bad||(s!==old?'網址會由 '+old+' 改為 '+s+'，舊網址會自動導向新網址。':'網址不變。');
+  document.getElementById('renOk').disabled=!!bad;
+}
+function openRename(card){renFor=card;document.getElementById('renName').value=card.dataset.name;document.getElementById('renDesc').value=card.dataset.desc;renPreview();ren.returnValue='';ren.showModal()}
+document.getElementById('renName')?.addEventListener('input',renPreview);
+ren?.addEventListener('close',async()=>{if(ren.returnValue!=='ok'||!renFor)return;
+  try{const r=await api('POST','/'+renFor.dataset.slug+'/rename',{name:document.getElementById('renName').value.trim(),description:document.getElementById('renDesc').value});
+    if(r.warning)alert(r.warning);location.reload()}catch(err){alert(err.message)}});
 document.querySelector('main').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;
   if(b.dataset.act==='copy'){copyLink(b);return}
   const slug=b.closest('.deck').dataset.slug;try{
   if(b.dataset.act==='delete'){if(!confirm('確定刪除這份簡報？'))return;await api('DELETE','/'+slug)}
-  if(b.dataset.act==='rename'){const t=prompt('新標題');if(!t)return;await api('PUT','/'+slug,{title:t})}
+  if(b.dataset.act==='rename'){openRename(b.closest('.deck'));return}
   if(b.dataset.act==='toggle'){await api('PUT','/'+slug,{is_public:b.dataset.public==='1'?0:1})}
   if(b.dataset.act==='publish'){b.disabled=true;b.textContent='發布中…';const r=await api('POST','/'+slug+'/publish');
     prompt('已發布，約一分鐘後可在此網址看到：',r.url)}
