@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jirlong 的簡報 · SlideMaker</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet"><style>
+:root{--ink:#0b1533;--muted:#4a5672;--line:#c9d2e0;--bg:#f5f7fa;--accent:#1f66d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Helvetica Neue",Helvetica,"PingFang TC",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+button,.btn{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+input,select{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+
+header{display:flex;align-items:center;gap:16px;padding:20px 32px;background:#fff;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0}header .count{color:var(--muted);font-size:14px}header .sp{flex:1}
+main{padding:28px 32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.deck{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.thumb{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
+.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.info{padding:12px 14px}.t{font-weight:600;color:var(--ink);display:block;margin-bottom:4px}
+.m{font-size:13px;color:var(--muted)}.m.src{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acts{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.acts button,.acts .btn{font-size:12px;padding:4px 8px}
+.empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:80px 0}
+dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.themes input{display:none}
+.themes span{display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer;background:var(--s)}
+.themes i{width:14px;height:14px;border-radius:50%;background:var(--a)}.themes input:checked+span{border-color:var(--a)}dialog h2{font-size:17px;margin:0 0 14px}dialog input{width:100%;margin-bottom:14px}
+</style></head><body>
+<header><h1>jirlong 的簡報</h1><span class="count">共 1 份</span><span class="sp"></span>
+<a class="btn" href="https://slides.ntujour.org/jirlong/?edit=1">在 SlideMaker 管理</a></header>
+<main><article class="deck" data-slug="deck-0w04">
+  <a class="thumb" href="./deck-0w04/"><iframe src="./deck-0w04/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
+  <div class="info"><a class="t" href="./deck-0w04/">社會網絡分析入門：立委共同提案與營利事業政治獻金</a>
+  <div class="m">43 頁 · 2026-12-13</div>
+  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/deck-0w04/?edit=1">在 SlideMaker 編輯</a></div></div></article></main>
+<dialog id="dlg"><form method="dialog"><h2>新增簡報</h2><input id="title" placeholder="簡報標題" required>
+<div class="themes"><label><input type="radio" name="tpl" value="ciel" checked><span style="--a:#1f66d6;--s:#dfecfb"><i></i>普羅旺斯藍</span></label><label><input type="radio" name="tpl" value="sable"><span style="--a:#1c1b19;--s:#e9f5f3"><i></i>暖沙</span></label></div>
+<button value="cancel" formnovalidate>取消</button> <button class="primary" value="ok">建立</button></form></dialog>
+<!--<script>
+const user="jirlong";
+const api=(m,p,b)=>fetch('/api/'+user+'/decks'+p,{method:m,headers:{'content-type':'application/json'},body:b?JSON.stringify(b):undefined}).then(async r=>{if(!r.ok)throw new Error((await r.json()).error||r.status);return r.json()});
+const dlg=document.getElementById('dlg');
+document.getElementById('new')?.addEventListener('click',()=>dlg.showModal());
+dlg.addEventListener('close',async()=>{if(dlg.returnValue!=='ok')return;const title=document.getElementById('title').value.trim();if(!title)return;
+  try{const d=await api('POST','',{title,template:document.querySelector('input[name=tpl]:checked').value});location.href='/'+user+'/'+d.slug+'/'}catch(e){alert(e.message)}});
+async function copyLink(b){
+  if(!b.dataset.url){alert('這份簡報尚未發布到 GitHub，沒有公開連結。請先按「發布到 GitHub」。');return}
+  try{await navigator.clipboard.writeText(b.dataset.url)}catch(err){prompt('請手動複製：',b.dataset.url);return}
+  const t=b.textContent;b.textContent=b.dataset.stale==='1'?'已複製（公開版本較舊）':'已複製';setTimeout(()=>{b.textContent=t},1800);
+}
+document.querySelector('main').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;
+  if(b.dataset.act==='copy'){copyLink(b);return}
+  const slug=b.closest('.deck').dataset.slug;try{
+  if(b.dataset.act==='delete'){if(!confirm('確定刪除這份簡報？'))return;await api('DELETE','/'+slug)}
+  if(b.dataset.act==='rename'){const t=prompt('新標題');if(!t)return;await api('PUT','/'+slug,{title:t})}
+  if(b.dataset.act==='toggle'){await api('PUT','/'+slug,{is_public:b.dataset.public==='1'?0:1})}
+  if(b.dataset.act==='publish'){b.disabled=true;b.textContent='發布中…';const r=await api('POST','/'+slug+'/publish');
+    prompt('已發布，約一分鐘後可在此網址看到：',r.url)}
+  if(b.dataset.act==='unpublish'){if(!confirm('從 GitHub 移除這份簡報？'))return;b.disabled=true;await api('DELETE','/'+slug+'/publish')}
+  location.reload()}catch(err){alert(err.message);location.reload()}});
+</script>--></body></html>
