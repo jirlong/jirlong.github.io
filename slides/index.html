@@ -11,13 +11,18 @@ input,select{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;bord
 
 header{display:flex;align-items:center;gap:16px;padding:20px 32px;background:#fff;border-bottom:1px solid var(--line)}
 header h1{font-size:20px;margin:0}header .count{color:var(--muted);font-size:14px}header .sp{flex:1}
-main{padding:28px 32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+main{padding:28px 32px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.folder{margin-bottom:28px}.folder>summary{font-size:17px;font-weight:600;color:var(--ink);cursor:pointer;padding:4px 0 14px;user-select:none}.folder>summary span{font-size:13px;font-weight:400;color:var(--muted);margin-left:10px}
 .deck{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .thumb{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
 .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 .info{padding:12px 14px}.t{font-weight:600;color:var(--ink);display:block;margin-bottom:4px}
 .desc{font-size:14px;color:var(--ink);margin-bottom:5px;line-height:1.45}.m{font-size:13px;color:var(--muted)}.m.src{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acts{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.acts button,.acts .btn{font-size:12px;padding:4px 8px}
-.empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:80px 0}
+.pubtag{position:absolute;left:10px;top:10px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid;line-height:1.5}
+.pubtag.live{background:#e3f5e8;color:#136b34;border-color:#a9dcb8}.pubtag.stale{background:#fff6cc;color:#7a5a00;border-color:#ecd980}.pubtag.draft{background:#fff;color:var(--muted);border-color:var(--line)}
+.filter{display:flex;gap:6px;margin-left:8px}.filter button{font-size:13px;padding:5px 11px;border-radius:999px}.filter button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.deck[hidden],.folder[hidden]{display:none}
+.empty{color:var(--muted);text-align:center;padding:80px 0}
 dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
 .themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.themes input{display:none}
 .themes span{display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer;background:var(--s)}
@@ -29,17 +34,19 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
 </style></head><body>
 <header><h1>jirlong 的簡報</h1><span class="count">共 1 份</span><span class="sp"></span>
 <a class="btn" href="https://slides.ntujour.org/jirlong/?edit=1">在 SlideMaker 管理</a></header>
-<main><article class="deck" data-slug="aiss-sna" data-name="AISS-SNA" data-desc="社會網絡分析入門：立委共同提案與營利事業政治獻金" data-live="0">
-  <a class="thumb" href="./aiss-sna/"><iframe src="./aiss-sna/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
-  <div class="info"><a class="t" href="./aiss-sna/">AISS-SNA</a><div class="desc">社會網絡分析入門：立委共同提案與營利事業政治獻金</div>
+<main><details class="folder" open data-folder="AISS"><summary>AISS<span>1 份</span></summary><div class="grid"><article class="deck" data-pub="draft" data-slug="aiss-sna" data-name="AISS-SNA" data-desc="社會網絡分析入門：立委共同提案與營利事業政治獻金" data-in="AISS" data-live="0">
+  <a class="thumb" href="./aiss/aiss-sna/"><iframe src="./aiss/aiss-sna/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
+  <div class="info"><a class="t" href="./aiss/aiss-sna/">AISS-SNA</a><div class="desc">社會網絡分析入門：立委共同提案與營利事業政治獻金</div>
   <div class="m">44 頁 · 2026-12-13</div>
-  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss-sna/?edit=1">在 SlideMaker 編輯</a></div></div></article></main>
+  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss-sna/?edit=1">在 SlideMaker 編輯</a></div></div></article></div></details></main>
 <dialog id="dlg"><form method="dialog"><h2>新增簡報</h2><input id="title" placeholder="簡報標題" required>
 <div class="themes"><label><input type="radio" name="tpl" value="ciel" checked><span style="--a:#1f66d6;--s:#dfecfb"><i></i>普羅旺斯藍</span></label><label><input type="radio" name="tpl" value="sable"><span style="--a:#1c1b19;--s:#e9f5f3"><i></i>暖沙</span></label></div>
 <button type="button" onclick="this.closest('dialog').close('cancel')">取消</button> <button class="primary" value="ok">建立</button></form></dialog>
-<dialog id="ren"><form method="dialog"><h2>代號、描述與網址</h2>
+<dialog id="ren"><form method="dialog"><h2>代號、描述、資料夾與網址</h2>
 <label>代號（簡報名稱，例如 AISS-SNA）<input id="renName" required maxlength="60" autocomplete="off"></label>
 <label>描述（完整的中文標題或說明）<textarea id="renDesc" rows="3" maxlength="300"></textarea></label>
+<label>資料夾（選現有的，或輸入新名稱建立；留空為未分類）<input id="renFolder" list="renFolders" maxlength="40" autocomplete="off"></label>
+<datalist id="renFolders"><option value="AISS"></datalist>
 <div class="urls"><div>平台網址　<code id="renUrl"></code></div><div>GitHub 網址　<code id="renPub"></code></div><div class="note" id="renNote"></div></div>
 <button type="button" onclick="this.closest('dialog').close('cancel')">取消</button> <button class="primary" value="ok" id="renOk">儲存</button></form></dialog>
 <!--<script>
@@ -59,17 +66,29 @@ const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss-sna"];let renFor=
 const slugOf=n=>n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 function renPreview(){
   const s=slugOf(document.getElementById('renName').value),old=renFor.dataset.slug,note=document.getElementById('renNote');
+  const dir=(f,x)=>(slugOf(f)?slugOf(f)+'/':'')+x,fNew=document.getElementById('renFolder').value.trim(),live=renFor.dataset.live==='1';
   document.getElementById('renUrl').textContent=s?location.origin+'/'+user+'/'+s+'/':'—';
-  document.getElementById('renPub').textContent=!PAGES?'尚未設定 GitHub 發布':s?PAGES+'/'+s+'/'+(renFor.dataset.live==='1'?'':'（發布後生效）'):'—';
+  document.getElementById('renPub').textContent=!PAGES?'尚未設定 GitHub 發布':s?PAGES+'/'+dir(fNew,s)+'/'+(live?'':'（發布後生效）'):'—';
   const bad=!s?'代號需包含英文字母或數字，網址才能由它產生。':s!==old&&SLUGS.includes(s)?'這個網址已被另一份簡報使用。':'';
-  note.className='note'+(bad?'':' ok');note.textContent=bad||(s!==old?'網址會由 '+old+' 改為 '+s+'，舊網址會自動導向新網址。':'網址不變。');
+  note.className='note'+(bad?'':' ok');note.textContent=bad||(s!==old?'網址會由 '+old+' 改為 '+s+'，舊網址會自動導向新網址。':live&&dir(fNew,s)!==dir(renFor.dataset.in,old)?'平台網址不變；GitHub 網址會跟著資料夾改變，舊網址會自動導向新網址。':'網址不變。')+(fNew&&!slugOf(fNew)?'資料夾名稱沒有英文字母或數字，GitHub 網址不會加上資料夾。':'');
   document.getElementById('renOk').disabled=!!bad;
 }
-function openRename(card){renFor=card;document.getElementById('renName').value=card.dataset.name;document.getElementById('renDesc').value=card.dataset.desc;renPreview();ren.returnValue='';ren.showModal()}
-document.getElementById('renName')?.addEventListener('input',renPreview);
+function openRename(card){renFor=card;document.getElementById('renName').value=card.dataset.name;document.getElementById('renDesc').value=card.dataset.desc;document.getElementById('renFolder').value=card.dataset.in;renPreview();ren.returnValue='';ren.showModal()}
+document.getElementById('renName')?.addEventListener('input',renPreview);document.getElementById('renFolder')?.addEventListener('input',renPreview);
 ren?.addEventListener('close',async()=>{if(ren.returnValue!=='ok'||!renFor)return;
-  try{const r=await api('POST','/'+renFor.dataset.slug+'/rename',{name:document.getElementById('renName').value.trim(),description:document.getElementById('renDesc').value});
+  try{const r=await api('POST','/'+renFor.dataset.slug+'/rename',{name:document.getElementById('renName').value.trim(),description:document.getElementById('renDesc').value,folder:document.getElementById('renFolder').value});
     if(r.warning)alert(r.warning);location.reload()}catch(err){alert(err.message)}});
+// show all decks, only published ones, or only unpublished ones
+function applyFilter(f){document.querySelectorAll('#filter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  document.querySelectorAll('.deck').forEach(d=>{d.hidden=f==='pub'?d.dataset.pub==='draft':f==='draft'?d.dataset.pub!=='draft':false});
+  document.querySelectorAll('details.folder').forEach(g=>{g.hidden=!g.querySelector('.deck:not([hidden])')});
+  sessionStorage.setItem('sm.filter',f)}
+document.getElementById('filter')?.addEventListener('click',e=>{const b=e.target.closest('button');if(b)applyFilter(b.dataset.f)});
+if(document.getElementById('filter')&&sessionStorage.getItem('sm.filter'))applyFilter(sessionStorage.getItem('sm.filter'));
+// a folder stays folded once folded
+const shut=new Set(JSON.parse(localStorage.getItem('sm.shut')||'[]'));
+document.querySelectorAll('details.folder').forEach(f=>{if(shut.has(f.dataset.folder))f.open=false;
+  f.addEventListener('toggle',()=>{f.open?shut.delete(f.dataset.folder):shut.add(f.dataset.folder);localStorage.setItem('sm.shut',JSON.stringify([...shut]))})});
 document.querySelector('main').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;
   if(b.dataset.act==='copy'){copyLink(b);return}
   const slug=b.closest('.deck').dataset.slug;try{
