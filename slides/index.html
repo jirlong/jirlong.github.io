@@ -12,7 +12,16 @@ input,select{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;bord
 header{display:flex;align-items:center;gap:16px;padding:20px 32px;background:#fff;border-bottom:1px solid var(--line)}
 header h1{font-size:20px;margin:0}header .count{color:var(--muted);font-size:14px}header .sp{flex:1}
 main{padding:28px 32px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
-.folder{margin-bottom:28px}.folder>summary{font-size:17px;font-weight:600;color:var(--ink);cursor:pointer;padding:4px 0 14px;user-select:none}.folder>summary span{font-size:13px;font-weight:400;color:var(--muted);margin-left:10px}
+.ftiles{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+.ftile{display:flex;align-items:center;gap:10px;min-width:200px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font:inherit;cursor:pointer}
+.ftile svg{color:#8fb3e8;flex:none}.ftile b{font-weight:600}.ftile span{font-size:13px;color:var(--muted);margin-left:auto;padding-left:12px}
+.ftile:hover{border-color:#8fb3e8}.ftile.new{border-style:dashed;background:transparent;color:var(--muted)}.ftile.new svg{color:var(--line)}
+.ftile.over,#crumbHome.over{border-color:#1f66d6;background:#dfecfb;box-shadow:0 0 0 3px #dfecfb}
+.sect{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 14px}.sect span,.crumb span{font-size:13px;font-weight:400;color:var(--muted);margin-left:10px}
+.crumb{display:flex;align-items:center;gap:8px;margin-bottom:22px;font-size:17px}.crumb svg{color:#8fb3e8}.crumb i{color:var(--line);font-style:normal}.crumb em{font-style:normal;font-size:13px;color:var(--muted);margin-left:auto}
+#crumbHome{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none}
+.deck[draggable=true]{cursor:grab}.deck.dragging{opacity:.45}
+.folder{margin:28px 0}.folder>summary{font-size:17px;font-weight:600;color:var(--ink);cursor:pointer;padding:4px 0 14px;user-select:none}.folder>summary span{font-size:13px;font-weight:400;color:var(--muted);margin-left:10px}
 .deck{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .thumb{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
 .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
@@ -34,16 +43,7 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
 </style></head><body>
 <header><h1>jirlong 的簡報</h1><span class="count">共 2 份</span><span class="sp"></span>
 <a class="btn" href="https://slides.ntujour.org/jirlong/?edit=1">在 SlideMaker 管理</a></header>
-<main><details class="folder" open data-folder="AISS"><summary>AISS<span>2 份</span></summary><div class="grid"><article class="deck" data-pub="draft" data-slug="aiss01-from-llm-to-agents" data-name="AISS01-From LLM to Agents" data-desc="" data-in="AISS" data-live="0">
-  <a class="thumb" href="./aiss/aiss01-from-llm-to-agents/"><iframe src="./aiss/aiss01-from-llm-to-agents/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
-  <div class="info"><a class="t" href="./aiss/aiss01-from-llm-to-agents/">AISS01-From LLM to Agents</a>
-  <div class="m">32 頁 · 2026-12-13</div>
-  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss01-from-llm-to-agents/?edit=1">在 SlideMaker 編輯</a></div></div></article>
-<article class="deck" data-pub="draft" data-slug="aiss-sna" data-name="AISS-SNA" data-desc="社會網絡分析入門：立委共同提案與營利事業政治獻金" data-in="AISS" data-live="0">
-  <a class="thumb" href="./aiss/aiss-sna/"><iframe src="./aiss/aiss-sna/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
-  <div class="info"><a class="t" href="./aiss/aiss-sna/">AISS-SNA</a><div class="desc">社會網絡分析入門：立委共同提案與營利事業政治獻金</div>
-  <div class="m">44 頁 · 2026-12-13</div>
-  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss-sna/?edit=1">在 SlideMaker 編輯</a></div></div></article></div></details></main>
+<main><div class="ftiles"><a class="ftile" data-folder="AISS" href="./aiss/"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3a1.5 1.5 0 0 1 1.1.5L11.3 7h8.2A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg><b>AISS</b><span>2 份</span></a></div></main>
 <dialog id="dlg"><form method="dialog"><h2>新增簡報</h2><input id="title" placeholder="簡報標題" required>
 <div class="themes"><label><input type="radio" name="tpl" value="ciel" checked><span style="--a:#1f66d6;--s:#dfecfb"><i></i>普羅旺斯藍</span></label><label><input type="radio" name="tpl" value="sable"><span style="--a:#1c1b19;--s:#e9f5f3"><i></i>暖沙</span></label></div>
 <button type="button" onclick="this.closest('dialog').close('cancel')">取消</button> <button class="primary" value="ok">建立</button></form></dialog>
@@ -90,10 +90,17 @@ function applyFilter(f){document.querySelectorAll('#filter button').forEach(b=>b
   sessionStorage.setItem('sm.filter',f)}
 document.getElementById('filter')?.addEventListener('click',e=>{const b=e.target.closest('button');if(b)applyFilter(b.dataset.f)});
 if(document.getElementById('filter')&&sessionStorage.getItem('sm.filter'))applyFilter(sessionStorage.getItem('sm.filter'));
-// a folder stays folded once folded
-const shut=new Set(JSON.parse(localStorage.getItem('sm.shut')||'[]'));
-document.querySelectorAll('details.folder').forEach(f=>{if(shut.has(f.dataset.folder))f.open=false;
-  f.addEventListener('toggle',()=>{f.open?shut.delete(f.dataset.folder):shut.add(f.dataset.folder);localStorage.setItem('sm.shut',JSON.stringify([...shut]))})});
+// drag a deck onto a folder (or onto 所有簡報 inside a folder) to move it
+let dragSlug='';
+document.addEventListener('dragstart',e=>{const d=e.target.closest&&e.target.closest('.deck[draggable]');if(!d)return;dragSlug=d.dataset.slug;d.classList.add('dragging');
+  e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',d.dataset.name)});
+document.addEventListener('dragend',()=>{dragSlug='';document.querySelectorAll('.dragging,.over').forEach(x=>x.classList.remove('dragging','over'))});
+const dropAt=e=>dragSlug?e.target.closest('.ftile,#crumbHome'):null;
+document.addEventListener('dragover',e=>{const t=dropAt(e);document.querySelectorAll('.over').forEach(x=>x!==t&&x.classList.remove('over'));if(!t)return;e.preventDefault();e.dataTransfer.dropEffect='move';t.classList.add('over')});
+document.addEventListener('drop',async e=>{const t=dropAt(e);if(!t)return;e.preventDefault();const slug=dragSlug;let f=t.dataset.folder;
+  if(t.id==='newFolder'){f=(prompt('新資料夾的名稱（用英文或數字，GitHub 網址才會帶上這一層）：')||'').trim();if(!f)return}
+  try{const r=await api('POST','/'+slug+'/folder',{folder:f});if(r.warning)alert(r.warning);location.reload()}catch(err){alert(err.message)}});
+document.getElementById('newFolder')?.addEventListener('click',()=>alert('把簡報的卡片拖到這裡，就能建立新資料夾並放進去。也可以按卡片上的「改名・分類」填寫資料夾名稱。'));
 document.querySelector('main').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;
   if(b.dataset.act==='copy'){copyLink(b);return}
   const slug=b.closest('.deck').dataset.slug;try{
