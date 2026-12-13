@@ -55,7 +55,7 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
 <label>代號（簡報名稱，例如 AISS-SNA）<input id="renName" required maxlength="60" autocomplete="off"></label>
 <label>描述（完整的中文標題或說明）<textarea id="renDesc" rows="3" maxlength="300"></textarea></label>
 <label>資料夾（選現有的，或輸入新名稱建立；留空為未分類）<input id="renFolder" list="renFolders" maxlength="40" autocomplete="off"></label>
-<datalist id="renFolders"><option value="AISS"><option value="AISS-Topics"></datalist>
+<datalist id="renFolders"><option value="AI-Basic"><option value="AISS"><option value="AISS-Topics"></datalist>
 <div class="urls"><div>平台網址　<code id="renUrl"></code></div><div>GitHub 網址　<code id="renPub"></code></div><div class="note" id="renNote"></div></div>
 <button type="button" onclick="this.closest('dialog').close('cancel')">取消</button> <button class="primary" value="ok" id="renOk">儲存</button></form></dialog>
 <!--<script>
@@ -71,7 +71,7 @@ async function copyLink(b){
   const t=b.textContent;b.textContent=b.dataset.stale==='1'?'已複製（公開版本較舊）':'已複製';setTimeout(()=>{b.textContent=t},1800);
 }
 // name, description and the addresses that follow from the name
-const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss-sna","aiss01-from-llm-to-agents","aiss02-using-ai-agents"];let renFor=null;
+const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss01-from-llm-to-agents","aiss-sna","aiss02-using-ai-agents"];let renFor=null;
 const slugOf=n=>n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 function renPreview(){
   const s=slugOf(document.getElementById('renName').value),old=renFor.dataset.slug,note=document.getElementById('renNote');
