@@ -1,0 +1,1141 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AISS01-From LLM to Agents · SlideMaker</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet"><style>
+:root{--ink:#0b1533;--muted:#4a5672;--line:#c9d2e0;--bg:#f5f7fa;--accent:#1f66d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Helvetica Neue",Helvetica,"PingFang TC",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+button,.btn{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+input,select{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+
+.theme-ciel{--s-bg:#f5f7fa;--s-raised:#ffffff;--s-sunk:#e8edf4;--s-line:#c9d2e0;--s-ink:#0b1533;--s-muted:#4a5672;--s-accent:#000091;--s-fill:#1f66d6;--s-onfill:#ffffff;--s-soft:#dfecfb;--s-mark:#ffe03a;--s-markpale:#fff6c2;--s-alt:#c8000d}
+.theme-sable{--s-bg:#ffffff;--s-raised:#ffffff;--s-sunk:#f0eee9;--s-line:#e4e2dc;--s-ink:#1c1b19;--s-muted:#6f6c66;--s-accent:#0b6b63;--s-fill:#1c1b19;--s-onfill:#ffffff;--s-soft:#e9f5f3;--s-mark:#ffe08a;--s-markpale:#fdf3ea;--s-alt:#b4530f}
+.slide{position:relative;width:1280px;height:720px;box-sizing:border-box;padding:40px 140px 36px;
+  background:var(--s-bg);color:var(--s-ink);overflow:hidden;display:flex;flex-direction:column;justify-content:safe center;
+  font-family:"Noto Sans TC","Helvetica Neue",Helvetica,"PingFang TC",Arial,sans-serif;font-size:24px;line-height:1.55;font-weight:400}
+.slide *{box-sizing:border-box}
+.slide b,.slide strong{font-weight:700}
+.slide p{margin:0 0 12px}
+.slide ul,.slide ol{margin:0 0 12px;padding-left:1.2em}
+.slide li{margin-bottom:8px}
+.slide li::marker{color:var(--s-accent)}
+.slide a{color:var(--s-accent)}
+
+/* question bubble + reply */
+.slide > h2{align-self:flex-end;max-width:92%;margin:0 0 22px;padding:8px 22px;border-radius:14px;
+  background:var(--s-sunk);font-size:32px;line-height:1.3;font-weight:700}
+
+/* small text: explanatory text is read from the back of a classroom, so nothing but the
+   source line (.cite) goes below 22px */
+.slide .kicker{font-size:22px;letter-spacing:2px;font-weight:500;color:var(--s-accent);margin-bottom:10px}
+.slide .cite{color:var(--s-muted);font-size:17px}
+.slide .meta{color:var(--s-muted);font-size:22px}
+.slide .mark{background:linear-gradient(transparent 58%,var(--s-mark) 58%);font-weight:700}
+.slide blockquote,.slide .quote{font-family:Georgia,"Times New Roman","Noto Serif TC",serif;font-style:italic;
+  border-left:5px solid var(--s-accent);padding:2px 0 2px 18px;margin:12px 0}
+
+/* two columns */
+.slide .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.slide .card{border-radius:12px;padding:16px 20px;background:var(--s-raised);border:1px solid var(--s-line)}
+.slide .card h3{margin:0 0 6px;font-size:24px;font-weight:700;color:var(--s-accent)}
+.slide .card p{margin:0 0 8px;font-size:22px}
+.slide .card.fill{background:var(--s-fill);color:var(--s-onfill);border-color:transparent}
+.slide .card.fill h3{color:var(--s-onfill)}
+.slide .card.soft{background:var(--s-soft);border-color:transparent}
+.slide .card.warm{background:var(--s-markpale);border-color:transparent}
+.slide .card.warm h3{color:var(--s-alt)}
+
+/* tables: a real <table>; rules above the header, below it and at the end, after academic tables */
+.slide table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:22px;line-height:1.4;font-variant-numeric:tabular-nums;
+  border-top:2.5px solid var(--s-ink);border-bottom:2.5px solid var(--s-ink)}
+.slide th,.slide td{padding:9px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--s-line);min-width:2em;height:1.4em}
+.slide th{font-weight:700}
+.slide thead th{background:var(--s-sunk);border-bottom:1.5px solid var(--s-ink);vertical-align:bottom}
+.slide tbody th{color:var(--s-accent)}
+.slide tbody tr:last-child > *,.slide table > tr:last-child > *{border-bottom:0}
+.slide tfoot td,.slide tfoot th{border-top:1.5px solid var(--s-ink);border-bottom:0;font-weight:700}
+.slide caption{caption-side:bottom;text-align:left;padding-top:8px;color:var(--s-muted);font-size:17px}
+.slide td p,.slide th p{margin:0}
+.slide table .right{text-align:right}.slide table .center{text-align:center}
+.slide table.striped tbody tr:nth-child(even){background:color-mix(in srgb,var(--s-sunk) 60%,transparent)}
+.slide table.lines th,.slide table.lines td{border:1px solid var(--s-line)}
+.slide table.compact th,.slide table.compact td{padding:4px 12px}
+.slide table.fit{width:auto}
+.slide tr.hl > *,.slide td.hl,.slide th.hl{background:var(--s-markpale)}
+
+/* timeline */
+.slide .timeline{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;margin-top:10px}
+.slide .timeline > div{border-top:4px solid var(--s-ink);padding-top:12px;position:relative}
+.slide .timeline > div::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--s-ink)}
+.slide .timeline b{display:block;line-height:1.3;margin-bottom:6px}
+.slide .timeline span{display:block;font-size:22px;line-height:1.4;color:var(--s-muted)}
+.slide .timeline span + span{margin-top:10px}
+
+/* flow diagram and chips */
+.slide .flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.slide .node{border:2.5px solid var(--s-ink);border-radius:12px;padding:3px 18px;font-weight:600;background:var(--s-raised)}
+.slide .node.soft{border-style:dashed;color:var(--s-muted)}
+.slide .arrow{color:var(--s-muted)}
+.slide .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.slide .chip{border:2px solid var(--s-line);border-radius:999px;padding:2px 20px;background:var(--s-raised)}
+.slide .chip.dark{background:var(--s-ink);color:var(--s-bg);border-color:var(--s-ink)}
+
+/* big number */
+.slide .num{font-size:120px;line-height:1.05;font-weight:700;color:var(--s-accent);margin-bottom:8px;font-variant-numeric:tabular-nums}
+
+/* cover */
+.slide.cover{align-items:center;text-align:center;background:var(--s-fill);color:var(--s-onfill)}
+.slide.cover::after{content:"";position:absolute;top:72px;right:96px;width:56px;height:56px;border-radius:50%;background:var(--s-mark)}
+.slide.cover h1{font-size:60px;line-height:1.2;font-weight:500;margin:0 0 18px;max-width:920px}
+.slide.cover .kicker{color:var(--s-onfill)}
+.slide.cover .by{font-size:28px;margin:0}
+.slide.cover .src{font-size:22px;opacity:.85;margin:26px 0 0}
+
+/* section opener */
+.slide.section{background:var(--s-mark);color:var(--s-ink)}
+.slide.section .num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:190px;line-height:1;margin:0 0 4px;font-variant-numeric:lining-nums}
+.slide.section .num::after{content:"";display:block;width:120px;height:8px;background:var(--s-accent);margin-top:14px}
+.slide.section > h2{align-self:flex-start;background:none;padding:0;font-size:60px;font-weight:500;margin:18px 0 8px}
+.slide img{max-width:100%;max-height:100%}
+
+/* a term with a pop-up explanation: <span data-tip="...">term</span>; the viewer shows the box */
+.slide [data-tip]{border-bottom:3px dotted var(--s-accent);cursor:help}
+.slide.cover [data-tip],.slide .card.fill [data-tip]{border-bottom-color:currentColor}
+/* jumps inside the deck: data-goto="5" | a slide id | next | prev; class btn draws a button */
+.slide [data-goto],.slide a[href^="#"]{cursor:pointer}
+.slide span[data-goto],.slide a[href^="#"]{color:var(--s-accent);text-decoration:underline;text-underline-offset:5px}
+.slide .btn{display:inline-block;padding:7px 22px;border-radius:999px;background:var(--s-soft);color:var(--s-accent)!important;font-size:22px;font-weight:500;
+  text-decoration:none!important;border:1.5px solid color-mix(in srgb,var(--s-accent) 45%,transparent);font-family:inherit;line-height:1.4}
+.slide .btn:hover{border-color:var(--s-accent)}
+
+/* dynamic content: sandboxed live blocks and external embeds */
+.slide iframe{display:block;width:100%;height:420px;flex:none;border:1px solid var(--s-line);border-radius:12px;background:var(--s-raised);margin:0 0 12px}
+.slide iframe.tall{height:520px}
+.slide iframe.full{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;margin:0}
+
+html,body{height:100%;overflow:hidden}
+body{background:var(--s-bg);color:var(--s-ink);display:grid;grid-template-columns:260px 1fr}
+body.wide{grid-template-columns:1fr}body.wide #side{display:none}
+body.edit.ai{grid-template-columns:260px 1fr 360px}body.edit.ai.wide{grid-template-columns:1fr 360px}
+#ai{display:none;flex-direction:column;height:100vh;background:#fff;border-left:1px solid var(--s-line);font-size:14px;min-width:0}
+body.edit.ai #ai{display:flex}
+#ai .hd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--s-line);font-weight:600}
+#ai .hd select{font-size:12px;padding:3px 6px;max-width:170px}
+#aiLog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+#aiLog .m{max-width:92%;padding:8px 12px;border-radius:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+#aiLog .m.u{align-self:flex-end;background:var(--s-sunk)}
+#aiLog .m.a{align-self:flex-start;background:var(--s-soft)}
+#aiLog .m.e{align-self:flex-start;background:#fdecec;color:#8a1c1c}
+#aiLog .m .meta{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:12px;color:var(--s-muted)}
+#aiLog .m button{font-size:12px;padding:2px 8px;border-radius:6px}
+#aiLog .tip{color:var(--s-muted);font-size:13px;line-height:1.7}
+#ai .ft{border-top:1px solid var(--s-line);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+#ai .ctx{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--s-muted)}
+#ai .ctx button{font-size:12px;padding:3px 8px;border-radius:6px}
+#aiPick.on{background:var(--s-fill);color:var(--s-onfill);border-color:var(--s-fill)}
+#ai textarea{width:100%;height:72px;resize:none;border:1px solid var(--s-line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}
+#ai .send{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--s-muted)}
+body.pick #stage .slide{cursor:crosshair}body.pick #stage .slide *{cursor:crosshair!important}
+#stage [data-ai-target]{outline:3px solid #e1000f!important;outline-offset:4px;border-radius:4px}
+#band{position:fixed;border:2px dashed #e1000f;background:#e1000f14;pointer-events:none;z-index:9;display:none}
+:fullscreen #ai{display:none!important}
+#side{background:var(--s-sunk);border-right:1px solid var(--s-line);display:flex;flex-direction:column;padding:18px 12px;overflow:hidden;font-size:14px;height:100vh}
+.brand{font-weight:700;font-size:16px;padding:0 10px 12px;display:flex;align-items:center;gap:8px}
+.brand .dot{width:13px;height:13px;border-radius:50%;background:var(--s-accent);flex:none}
+.brand span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.label{color:var(--s-muted);padding:10px 10px 6px;font-size:12.5px}
+#nav{overflow-y:auto;flex:1}
+#nav button{display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:7px 10px;border-radius:8px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--s-ink);font-size:14px}
+#nav button:hover{background:color-mix(in srgb,var(--s-ink) 7%,transparent)}
+#nav button.on{background:color-mix(in srgb,var(--s-ink) 12%,transparent);font-weight:600}
+.sidefoot{color:var(--s-muted);padding:12px 10px 0;border-top:1px solid var(--s-line);font-size:12.5px;line-height:1.7}
+.sidefoot a{color:var(--s-muted)}
+main{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);min-width:0;height:100vh}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 18px;font-size:14px;color:var(--s-muted);white-space:nowrap;min-height:48px}
+#bar .ttl{color:var(--s-ink);font-weight:600;overflow:hidden;text-overflow:ellipsis}#bar .sp{flex:1}
+#bar button,#bar select{font-size:13px;padding:5px 10px;border-color:var(--s-line)}
+#toggleSide{border:0!important;background:none;font-size:18px!important;padding:2px 8px!important;color:var(--s-muted)}
+#toggleSide:hover{background:var(--s-sunk)}
+button.primary{background:var(--s-fill);border-color:var(--s-fill)!important;color:var(--s-onfill)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.etools{display:none;flex-wrap:wrap;align-items:center;gap:6px}
+body.edit .etools{display:flex}body.edit #bEdit{background:var(--s-ink);color:var(--s-bg);border-color:var(--s-ink)}
+#state{font-size:12px;color:var(--s-muted);min-width:48px}
+#view{position:relative;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}
+#stage .slide{display:none;position:absolute;inset:0}#stage .slide.on{display:flex}
+body.edit #stage{outline:2px dashed color-mix(in srgb,var(--s-fill) 45%,transparent);outline-offset:-2px}
+body.edit:not(.pick) #stage .slide [data-ed]{cursor:default}
+body.edit:not(.pick) #stage .slide [data-ed]:hover{outline:1.5px dashed color-mix(in srgb,var(--s-fill) 45%,transparent);outline-offset:4px}
+body.edit #stage .slide [data-sel]{cursor:move!important;user-select:none}
+/* selection frame: drawn above the slide so nothing clips it; sizes are divided by the stage scale */
+/* editing grid: 40px squares, the page border and the two middle lines; guides appear while a block snaps */
+#gridlines{display:none;position:absolute;inset:0;z-index:2;pointer-events:none;box-sizing:border-box;border:calc(1.5px / var(--k,1)) solid #1f66d655;
+  background-image:linear-gradient(to right,transparent calc(640px - 1px / var(--k,1)),#1f66d680 0,#1f66d680 calc(640px + 1px / var(--k,1)),transparent 0),
+    linear-gradient(to bottom,transparent calc(360px - 1px / var(--k,1)),#1f66d680 0,#1f66d680 calc(360px + 1px / var(--k,1)),transparent 0),
+    linear-gradient(to right,#1f66d61f calc(1px / var(--k,1)),transparent 0),linear-gradient(to bottom,#1f66d61f calc(1px / var(--k,1)),transparent 0);
+  background-size:100% 100%,100% 100%,40px 40px,40px 40px}
+body.edit.showgrid:not(.grid) #gridlines{display:block}
+#guides i{position:absolute;z-index:3;pointer-events:none;background:#e6007e}
+#guides i.v{top:0;height:720px;width:calc(1.5px / var(--k,1))}#guides i.h{left:0;width:1280px;height:calc(1.5px / var(--k,1))}
+#selbox{display:none;position:absolute;z-index:3;pointer-events:none;box-sizing:border-box;border:calc(1.5px / var(--k,1)) solid #1f66d6}
+body.edit.objsel #selbox{display:block}
+#selbox i{position:absolute;width:calc(9px / var(--k,1));height:calc(9px / var(--k,1));margin:calc(-5px / var(--k,1));background:#fff;border:calc(1.5px / var(--k,1)) solid #1f66d6;box-sizing:border-box}
+#selbox b{position:absolute;left:calc(-1.5px / var(--k,1));bottom:100%;background:#1f66d6;color:#fff;font:500 calc(11.5px / var(--k,1))/1.5 "Noto Sans TC","Helvetica Neue",sans-serif;
+  padding:0 calc(7px / var(--k,1));border-radius:calc(4px / var(--k,1)) calc(4px / var(--k,1)) 0 0;white-space:nowrap}
+body.edit #stage .slide [contenteditable]{cursor:text!important;outline:2px dashed var(--s-mark,#ffe03a)!important;outline-offset:4px}
+#fmt .o{display:none}body.objsel #fmt button.o{display:inline-block}
+#fmtWhat{font-size:12px;white-space:nowrap}
+#toggleGrid{border:0!important;background:none;font-size:18px!important;padding:2px 8px!important;color:var(--s-muted)}
+#toggleGrid:hover,body.grid #toggleGrid{background:var(--s-sunk)}
+#nav button.sec{font-weight:700;margin-top:10px}#nav button.sub{padding-left:22px}
+.label{display:flex;align-items:center;justify-content:space-between}
+#sideMode{display:inline-flex;border:1px solid var(--s-line);border-radius:7px;overflow:hidden}
+#sideMode button{border:0;border-radius:0;background:none;font-size:12px;padding:2px 9px;color:var(--s-muted);cursor:pointer}
+#sideMode button.on{background:var(--s-ink);color:var(--s-bg)}
+#nav.thumbs button{display:grid;grid-template-columns:22px 192px;gap:4px 6px;align-items:start;padding:6px 6px 6px 4px;white-space:normal}
+#nav.thumbs button.sub{padding-left:4px}
+#nav.thumbs button .n{font-size:12px;color:var(--s-muted);text-align:right;padding-top:2px;font-weight:400}
+#nav.thumbs button .st{grid-column:1/-1;font-size:13px;font-weight:700;padding:2px 0 2px 28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nav.thumbs .box{width:192px;height:108px;border-radius:6px}#nav.thumbs .box .slide{transform:scale(.15)}
+#nav.thumbs button.on .box{outline:2.5px solid var(--s-fill);outline-offset:1px}
+#grid{display:none;position:absolute;inset:0;z-index:8;overflow-y:auto;background:var(--s-bg);padding:8px 28px 40px}
+body.grid #grid{display:block}
+#grid > h3{font-size:16px;font-weight:700;margin:26px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--s-line);color:var(--s-ink);display:flex;align-items:baseline;gap:10px}
+#grid > h3 small{font-weight:400;font-size:13px;color:var(--s-muted)}
+#grid .row{display:grid;grid-template-columns:repeat(auto-fill,240px);gap:18px 20px}
+#grid .th{border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:var(--s-ink);width:240px}
+.box{display:block;position:relative;width:240px;height:135px;overflow:hidden;border-radius:8px;border:1px solid var(--s-line);background:var(--s-bg);flex:none}
+#grid .th:hover .box{border-color:var(--s-fill)}
+#grid .th.on .box{outline:3px solid var(--s-fill);outline-offset:1px}
+.box .slide{position:absolute;left:0;top:0;transform:scale(.1875);transform-origin:0 0;pointer-events:none}
+#grid .th .cap{display:block;font-size:13px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--s-muted)}
+#grid .th .cap b{color:var(--s-ink);margin-right:6px}
+.box .ph{display:flex;align-items:center;justify-content:center;width:100%;height:420px;border-radius:12px;background:var(--s-sunk);color:var(--s-muted);font-size:40px;margin:0 0 12px}
+#tipbox{display:none;position:absolute;z-index:4;max-width:600px;padding:9px 16px;border-radius:10px;background:color-mix(in srgb,var(--s-ink) 72%,transparent);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);text-shadow:0 1px 2px #0008;color:var(--s-bg);
+  font-size:17px;line-height:1.5;font-weight:400;white-space:pre-line;box-shadow:0 8px 28px #0b153340;pointer-events:none;text-align:left}
+body.thumb{grid-template-columns:1fr}body.thumb #side,body.thumb #bar{display:none!important}body.thumb main{grid-template-rows:1fr}
+#fmt{display:none;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;background:#fff;border:1px solid var(--s-line);
+  border-radius:12px;box-shadow:0 6px 24px #0b153322;padding:7px 12px;font-size:12.5px;color:var(--s-muted);flex-direction:column;gap:5px;max-width:calc(100% - 28px)}
+body.edit #fmt{display:flex}
+#fmt .main{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#fmt .cb{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid transparent;border-radius:8px;padding:3px 9px 4px;font-size:12px;color:var(--s-muted);background:none;cursor:pointer}
+#fmt .cb:hover,#fmt .cb.open{border-color:#1f66d6;background:#eef4fd}
+#fmt .cb:disabled{opacity:.35;cursor:default;border-color:transparent;background:none}
+#fmt .cb b{font-size:16px;font-weight:600;color:var(--s-ink);line-height:1}
+#fmt .cb i{display:block;width:32px;height:6px;border-radius:3px;border:1px solid #0b153333;box-sizing:border-box}
+#fmt .none{background:linear-gradient(135deg,#fff 44%,#c8000d 45%,#c8000d 55%,#fff 56%)!important}
+#fmt .sep{width:1px;height:28px;background:var(--s-line);margin:0 3px}
+#fmt .tbl{display:none;align-items:center;gap:7px;flex-wrap:wrap}body.edit.tblsel #fmt .tbl{display:flex}
+#fmt .tbl .lb{font-size:12px;font-weight:600;color:var(--s-muted)}#fmt .tbl .sep{height:20px}
+#cellbox{display:none;position:absolute;z-index:3;pointer-events:none;box-sizing:border-box;border:calc(2px / var(--k,1)) solid #e6007e}
+body.edit.objsel.tblsel #cellbox.at{display:block}
+#fmt button.t{font-size:12px;padding:4px 9px;border-radius:6px;white-space:nowrap}
+#pop{position:absolute;bottom:calc(100% + 8px);left:0;width:286px;background:#fff;border:1px solid var(--s-line);border-radius:12px;box-shadow:0 10px 32px #0b153330;padding:11px 13px;box-sizing:border-box}
+#pop[hidden]{display:none}
+#pop h4{margin:9px 0 6px;font-size:11.5px;font-weight:600;color:var(--s-muted)}#pop h4:first-child{margin-top:0}
+#pop .row{display:flex;flex-wrap:wrap;gap:7px}
+#pop .sw{position:relative;width:24px;height:24px;border-radius:50%;border:1px solid #0b153333;padding:0;cursor:pointer;flex:none;box-sizing:border-box}
+#pop .sw:hover{transform:scale(1.15)}#pop .sw.cur{outline:2px solid #1f66d6;outline-offset:2px}
+#pop .sw .x{display:none;position:absolute;right:-5px;top:-6px;width:14px;height:14px;border-radius:50%;background:#0b1533;color:#fff;font-size:10px;line-height:14px;text-align:center}
+#pop .sw.mine:hover .x{display:block}
+#pop .foot{display:flex;align-items:center;gap:7px;margin-top:11px;border-top:1px solid var(--s-line);padding-top:9px}
+#pop .foot label{display:flex;align-items:center;gap:5px;cursor:pointer}
+#pop input[type=color]{width:26px;height:24px;padding:0;border:1px solid var(--s-line);border-radius:6px;background:none;cursor:pointer}
+:fullscreen #fmt,:fullscreen #srcPanel,:fullscreen #verPanel{display:none!important}
+#srcPanel{display:none;position:absolute;right:14px;top:14px;bottom:14px;width:min(46%,560px);z-index:6;background:#fff;border:1px solid var(--s-line);
+  border-radius:12px;box-shadow:0 6px 24px #0b153322;padding:10px 12px;flex-direction:column;gap:8px;font-size:13px}
+body.edit.src #srcPanel{display:flex}
+#srcPanel .hd{display:flex;align-items:center;gap:6px}#srcPanel button.t{font-size:12px;padding:3px 8px;border-radius:6px}
+#srcPanel textarea{flex:1;width:100%;resize:none;border:1px solid var(--s-line);border-radius:8px;padding:10px;font:12.5px/1.5 "JetBrains Mono",Menlo,Consolas,monospace;color:var(--s-ink)}
+#srcPanel .hint,#verPanel .hint{color:var(--s-muted);font-size:12px}
+#verPanel{display:none;position:absolute;right:14px;top:14px;bottom:14px;width:min(46%,440px);z-index:7;background:#fff;border:1px solid var(--s-line);
+  border-radius:12px;box-shadow:0 6px 24px #0b153322;padding:10px 12px;flex-direction:column;gap:8px;font-size:13px;color:var(--s-ink)}
+body.ver #verPanel{display:flex}
+#verPanel .hd{display:flex;align-items:center;gap:6px}#verPanel button.t{font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap}
+#verList{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+#verList .v{display:flex;align-items:center;gap:8px;border:1px solid var(--s-line);border-radius:8px;padding:7px 9px}
+#verList .v div{flex:1;min-width:0}#verList .v small{display:block;color:var(--s-muted)}
+:fullscreen #fmt,:fullscreen #srcPanel,:fullscreen #verPanel{display:none!important}
+body.grid #fmt,body.grid #srcPanel{display:none!important}
+:fullscreen body{grid-template-columns:1fr}:fullscreen #side,:fullscreen #bar{display:none!important}:fullscreen main{grid-template-rows:1fr}
+</style></head><body class="theme-ciel">
+<aside id="side"><div class="brand"><span class="dot"></span><span>AISS01-From LLM to Agents</span></div>
+<div class="label">頁面<span id="sideMode"><button type="button" data-m="title">標題</button><button type="button" data-m="thumb">縮圖</button></span></div><nav id="nav"></nav>
+<div class="sidefoot"><a href="../../">← 所有簡報</a>　<a href="https://slides.ntujour.org/jirlong/aiss01-from-llm-to-agents/?edit=1">在 SlideMaker 編輯</a><br>← → 翻頁　S 側欄　G 總覽　F 全螢幕</div></aside>
+<main><header id="bar"><button id="toggleSide" title="側邊欄 (S)">☰</button><button id="toggleGrid" title="頁面總覽 (G)">▦</button><span class="ttl">AISS01-From LLM to Agents</span><span class="sp"></span><span id="pos"></span></header>
+<div id="view"><div id="stage"><section class="slide cover"><h1 style="color:#ffe03a">從大型語言模型到代理</h1><p class="by">From LLM to Agents</p><p class="src">JOUR5025｜AI 的社會科學應用｜第一週</p></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">做一個能查課綱的系所助理</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">學生來信：「期末報告可以兩人一組嗎？如果可以，幫我草擬一則班級公告。」這一個任務需要找到當期規定、寫清楚答覆，必要時再交給有權限的工具發布。</p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px"><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;"><a data-goto="generation" href="#generation" style="color:#205e94">01　模型如何生成回答</a></h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">同一句問題可能得到不同的文字；流暢的答覆不表示系統查過資料。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;"><a data-goto="evidence" href="#evidence" style="color:#205e94">02　系統如何找到證據</a></h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">先找本學期課綱，再決定是否需要檢索、結構化輸出或微調。</p></div><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;"><a data-goto="agents" href="#agents" style="color:#205e94">03　代理如何照流程工作</a></h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">將重複的工序整理成 Skill；透過獲准的工具查資料或寫到指定系統。</p></div></div><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">本講用同一位助理的幾個工作，分辨哪一步在生成文字、哪一步在讀資料、哪一步真的改動外部系統。</p></div></section>
+<section class="slide section" id="llm"><div class="num">01</div><h2 style="color:#b94c0c">大型語言模型（LLM）</h2><p>從一句話怎麼被切開、怎麼接下去，理解脈絡對預測的影響，也理解它為什麼有時講得流暢卻不正確。</p></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">語言模型怎麼把半句話接下去？</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">輸入「期末報告可」，模型會先算下一個詞元的候選機率。選出一個詞元、接回句子，再做同一件事，直到生成停止。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 0;"><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">輸入：切成詞元</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">分詞器將文字切成 <span data-tip="Token：可能是一個字、半個單字、標點或常見片段。實際切法依模型而異。" style="border-bottom:4px solid #c87531">詞元</span>，再轉成向量。加入位置資訊後，「報告在下週」和「下週交報告」就不是同一串輸入。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">中間：讓各位置利用前文</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">Transformer 每層以自注意力組合前面的資訊，再用前饋網路轉換表示；同一個詞會隨所在句子有不同表示。</p></div><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">輸出：從候選中選出一項</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">每一步輸出詞彙表上的機率分布。溫度和 Top-p 可改變選取方式，因此即使輸入相同，也未必每次接上同一句。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">訓練：從例子學到怎麼接</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">預訓練從大量文本學到用法，後訓練則可以讓模型更常照指令回覆；兩者都沒有替系統取得本學期的課綱。</p></div></div><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">模型可以接出「可以兩人一組」，即使當時並沒有讀到任何組隊規定。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">算一次：「今天的天氣真的很＿＿」</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">以下簡化示例把「好、熱、悶」視為可各由一個詞元代表。兩組機率皆為教學示意，不是模型實測。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 0;"><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">① 送進目前的句子</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">假設分詞結果是「今天｜的｜天氣｜真的｜很」。每一段都以向量表示，也保留位置。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">② 某個注意力頭讀前文</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">示意權重：今天 .08、的 .03、天氣 .34、真的 .15、很 .40。這只是單一注意力頭的一次計算。</p></div><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">③ 多層更新句子的表示</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">後面的 Transformer 層繼續整合、轉換前一層的表示；最後一層才替輸出候選計分。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">④ 選詞元，再把句子送回去</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">假設結果是好 62%、熱 18%、悶 9%、糟 6%、其他 5%。若採樣選到「好」，下一輪從「今天的天氣真的很好」繼續。</p></div></div><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">注意力權重是內部運算的一部分；62% 則是此處假設的下一詞元機率，兩者意義不同。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">每次只加一個詞元，計算量怎麼還是很大？</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">以簡化網路為例：輸入向量 768 維，兩層隱藏層各 4,096 個單元，最後從 50,000 個候選詞元選一個。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 0;"><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">光最後一層就約 2.048 億次乘加</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">4,096 × 50,000。向量與矩陣的乘法為每個候選計分；這一項還沒算中間層的運算。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">GPU 適合把同類運算並行處理</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">CPU 也能向量化，GPU 則有較多並行運算單元。能快多少還取決於模型大小、精度、記憶體頻寬及資料搬移。</p></div></div><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">這是假設架構的算式，不代表所有模型每一步都從頭讀一遍；實作可快取部分前文的中間結果。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">補一行前文，候選續寫就變了</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">比較同一個句尾。附上的前文提供不同線索，模型估出的候選機率也跟著變。</p><table style="width:100%;border-collapse:collapse;text-align:left;font-size:22px;line-height:1.3"><thead><tr><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">送進模型的文字</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">其中一種候選續寫</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">這一行多了什麼線索？</th></tr></thead><tbody><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">記得帶＿＿</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">傘 22%</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">沒有情境，錢、手機等也說得通。</td></tr><tr style="background:#f1f5f9"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">外面在下雨，記得帶＿＿</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">傘 78%</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">下雨使「傘」變得更合理。</td></tr><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">等等要去游泳，記得帶＿＿</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">泳衣 52%</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">泳池情境使泳具的排序上升。</td></tr><tr style="background:#f1f5f9"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">這家店的東西好＿＿</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">吃 55%</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">單看這句，容易理解成在談食物。</td></tr><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">我剛看了標價，這家店的東西好＿＿</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">貴 68%</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">標價讓「好貴」變成自然的接法。</td></tr></tbody></table><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">機率為示意。課綱問答也是同樣道理：把「哪一門課、哪一學期」說清楚，比只問「可以組隊嗎」更容易得到對題的回答。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">翻譯時，原文也要放在脈絡裡</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">「外面在下雨，記得帶傘。」改成英文時，模型會同時根據這句原文與已生成的英語，判斷接在 It’s raining, remember to 後面該寫什麼。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 0;"><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">為什麼能用同一個生成機制？</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">對譯資料與多語文本提供語言之間的對應；句子整體在脈絡中，可以用前後句判斷人稱、時態與詞義。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">哪類詞需要另外核對？</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">人名、機構名和專業術語可能有異譯；雙關或在地用語亦可能被抹平。正式交稿可先給術語表，再回頭比對有沒有漏譯、增譯或改變原意。</p></div></div><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">候選 bring 的機率偏高，只表示它適合接在這句話後面，不能用來衡量整篇譯文的忠實度。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">停修日期錯了，先查是哪一步出錯</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">系所助理回覆了一個校曆上查不到的期限。要修正答覆，先分辨是引用的資料不對、讀錯段落，還是沒辨認出學生問哪一種期限。</p><table style="width:100%;border-collapse:collapse;text-align:left;font-size:22px;line-height:1.3"><thead><tr><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">檢查點</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">看得到的跡象</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">實際處理</th></tr></thead><tbody><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">抓錯來源</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">引用前年校曆或另一所學校的規定。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">依學校、學期與公告日期找到當期官方來源，記錄頁面。</td></tr><tr style="background:#f1f5f9"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">找對文件，讀錯內容</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">把「加退選」日期寫成「停修」日期。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">對照原文，把決定期限的那一條附在答覆後。</td></tr><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">提問還有條件沒給</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">「退課」可能指加退選，也可能指期中的停修。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">先區分兩個程序；課別或適用條件會改變答案時，再請學生補充。</td></tr></tbody></table><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">修改提示詞有時能改善讀法；來源本身選錯時，要換成正確的文件。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">文獻列了五篇，為什麼有一篇查不到？</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">一筆書目可能同時用了真的作者、真的期刊和很像真的題名，組合起來卻沒有那篇文章。研究用的回答得能追到實際來源。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 0;"><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">文獻：查到同一篇才算</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">開 DOI、出版社或資料庫原始紀錄，比對題名、作者、年份；還要確認文章支持回答中的主張。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">數字：重新算一次</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">8,394 × 271 的正確值是 2,274,774。把運算交給計算機或可重跑的程式，留下輸入和結果。</p></div><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">規章：對照真正適用的版本</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">第 7 條和第 17 條可能長得相近。把學期、對象、例外及條號一起核對。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">數量不夠時允許停下來</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">「只列查到的文獻，最多五篇」比指定「一定列滿五篇」更適合查證工作。缺資料時直接標出缺口。</p></div></div><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">文字是否像正式答案，和其中的來源、數字是否正確，要分開確認。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">標註使用的模型版本，要寫進研究方法</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">舊版模型可能沒接觸研究期間才出現的政策名稱。如果把舊模型標的資料與新版混在一起，差異可能來自模型換了，不是文本真的變了。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 0;"><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">版本怎麼記</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">保存確切模型 ID、執行日期、提示內容、參數和已知的知識截止日；同時記錄是否能查到外部資料。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">比較怎麼做</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">取一批相同文本重跑、安排人工驗證，先量版本差異。當任務需要超出模型內建知識的資料，把同一份證據提供給所有受比較版本。</p></div><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">知識截止日如何解讀</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">它是供應商標示的知識涵蓋時間，不保證更早的事實都正確。截止日後的文件仍能在當次請求中讀入。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">規章怎麼處理</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">例如當期規章在某模型截止日之後修訂。回答必須引用當期版，不能把原有知識當成新條文。</p></div></div><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">最少能用這些方法資訊，讓其他研究者知道用什麼資料和設定重做標註。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">型號規格表上，有三個不同的欄位</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">以 OpenAI API 頁面為例。這三個欄位分別用於讀取資料、產生文字和判斷是否須另外找來源。</p><table style="width:100%;border-collapse:collapse;text-align:left;font-size:22px;line-height:1.3"><thead><tr><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">欄位</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">規格例子</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">用在什麼決策？</th></tr></thead><tbody><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">知識截止日</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">GPT-5.6 Sol：2026-02-16；GPT-5.5：2025-12-01。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">若研究期間跨過這些日期，補入當期資料並保存來源。</td></tr><tr style="background:#f1f5f9"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">脈絡窗口</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">GPT-4.1 的規格約 105 萬詞元。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">估算同一輪能放多少指令、歷史與文件，並留出生成空間。</td></tr><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">最大輸出量</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">GPT-4.1 最大輸出 32,768 詞元。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">一輪看得完的資料，不一定能在同一輪全部重寫或輸出。</td></tr></tbody></table><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">這裡是型號文件的例子。實際使用時以模型 ID 和對應產品限制為準。</p><p class="cite" style="margin:9px 0 0"><a href="https://developers.openai.com/api/docs/models/gpt-5.6-sol" target="_blank" rel="noopener noreferrer">GPT-5.6 Sol</a> ｜ <a href="https://developers.openai.com/api/docs/models/gpt-5.5" target="_blank" rel="noopener noreferrer">GPT-5.5</a> ｜ <a href="https://developers.openai.com/api/docs/models/gpt-4.1" target="_blank" rel="noopener noreferrer">GPT-4.1</a></p></div></section>
+<section class="slide"><h2 style="color:#b94c0c">接上工具，為什麼可以降低幻覺？還有哪些錯？</h2><p style="font-size:23px;line-height:1.38;margin:0 0 10px">解題時先判斷缺的是計算、即時資料、內部文件，還是多步驟檢查。讓合適的工具先處理，再讓模型寫出能查證的答案。</p><div style="display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:13px;margin:6px 0"><!-- cards --><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#f4f7fb"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">計算交給計算機或程式</h3><p style="font-size:22px;line-height:1.33;margin:0">讓程式算數值，模型說明算法。若輸入的分母、日期或單位有錯，程式仍會精確地算出錯的問題。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#fff5e9"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">新資料先查官方來源</h3><p style="font-size:22px;line-height:1.33;margin:0">依時間區間搜尋並打開來源，附實際讀到的頁面。搜尋結果可能不完整，或來自過時的來源。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#f4f7fb"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">多步驟題可以再檢查</h3><p style="font-size:22px;line-height:1.33;margin:0">推理模型有時會主動核對矛盾或錯誤。不能把它自我檢查等同外部證據，更不能因此免查。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#fff5e9"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">內部資料先檢索再作答</h3><p style="font-size:22px;line-height:1.33;margin:0">找到段落才回答，並附段落位置；找不到就說證據不足。檢索漏掉例外、或模型扭曲原意，仍會答錯。</p></div></div><p style="font-size:22px;line-height:1.34;background:#f7f9fc;border-left:5px solid #d67e32;border-radius:0 8px 8px 0;padding:8px 12px;margin:9px 0 0">同一個模型有沒有接上適當工具，會影響實際表現。要看它是否真的呼叫與讀到來源，不只看工具宣稱可用。</p></section>
+<section class="slide section" id="methods"><div class="num">02</div><h2 style="color:#b94c0c">加脈絡、微調與 RAG</h2><p>如果模型缺的是一份新文件，和它知道內容但格式不合，是兩種不同的問題。這一節比較三種介入改了哪裡、哪一種比較好維護。</p></section>
+<section class="slide"><div style="width:100%"><h2 style="text-align:left;background:none;border:0;margin:0 0 14px;padding:0;font-size:34px;line-height:1.22;color:#b94c0c;">答錯了學期，跟漏掉欄位，是兩種問題</h2>
+<div class="card soft" style="padding:12px 18px;margin:0 0 14px"><p style="font-size:23px;line-height:1.38;margin:0;"><b>系所助理試跑：</b>學生問期末報告可否兩人一組，助理引用了上學期的課綱。換成當期課綱後，規定答對了，但摘要還是漏了「適用學期」欄。</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:0 0 12px">
+<div class="card soft" style="padding:14px 16px"><h3 style="font-size:25px;color:#203a55;margin:0 0 8px">引用錯文件 → 改資料來源</h3>
+<p style="font-size:22px;line-height:1.35;margin:0 0 8px"><b>只查這一門課：</b>直接附上本學期課綱，指定依哪一節回答。這是加脈絡。</p>
+<p style="font-size:22px;line-height:1.35;margin:0"><b>要查多門課或跨學期：</b>先按課號和學期找文件，再取回相關條文供模型閱讀。這是 <span data-tip="RAG：回答前先檢索外部資料，再把找到的片段放進模型當次脈絡。" style="border-bottom:4px solid #c66f2b">RAG</span>。</p></div>
+<div class="card warm" style="padding:14px 16px"><h3 style="font-size:25px;color:#203a55;margin:0 0 8px">找到條文還漏欄 → 改輸出方式</h3>
+<p style="font-size:22px;line-height:1.35;margin:0 0 8px"><b>先規定輸出：</b>用「規定、適用學期、出處」三欄，加一份正確示例；以新題檢查缺欄率。</p>
+<p style="font-size:22px;line-height:1.35;margin:0"><b>同類任務量大且仍不穩：</b>有足夠好範例時，再比較微調能否降低漏欄、提高判斷品質。</p></div></div>
+<p style="font-size:22px;line-height:1.34;margin:0;border-left:4px solid #d37b33;padding-left:12px">下學期規定再變，換資料即可。微調的評估是輸出是否更穩定，跟規章有沒有更新要分開看。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">一份課綱貼進對話後，每一輪用了多少脈絡？</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">假設課綱占 5,000 個詞元，系統又把它帶進接下來五次請求。光這份課綱就可能被計為約 25,000 個輸入詞元，還不含其他內容或快取差異。</p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 0;"><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">介面裡看得到，不代表本輪全送入</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">長對話超過容量時，系統可能只保留部分段落、摘要舊訊息，或從附件取出片段。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">計費基礎是實際用量</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">輸入與輸出常分開計費，快取與外部工具的計算另外依供應商設定。附檔不會自動讓字數變少。</p></div><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">每一輪都只需要某一條規定</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">找出對應的小節再送模型，比一直重送整份文件更容易查看來源，也可能降低成本。</p></div></div><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">詞元不是固定字數；評估時看 API 的實際用量與取到的資料，不以聊天畫面的長度估算。</p></div></section>
+<section class="slide"><h2 style="color:#b94c0c">文件全放得進去，為什麼還是找不到那句話？</h2><p style="font-size:23px;line-height:1.38;margin:0 0 10px">表中列出曾推出的 API 型號和規格，並非今日旗艦清單或前端產品對話長度。窗口只標示放得進多少，不保證每一段都同樣容易被用上。</p><table style="width:100%;border-collapse:collapse;font-size:22px;line-height:1.22"><thead><tr><th style="padding:7px 10px;text-align:left;color:#213e5b;background:#e9f0f7">時期</th><th style="padding:7px 10px;text-align:left;color:#213e5b;background:#e9f0f7">API 所見趨勢</th><th style="padding:7px 10px;text-align:left;color:#213e5b;background:#e9f0f7">該怎麼讀？</th></tr></thead><tbody><tr style="background:#fff"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">2023–24</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">GPT-4／4o、Claude 3、Gemini 1.x 等。</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">常見數十萬以下；同世代不同型號也可以差很多。</td></tr><tr style="background:#f2f6fa"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">2025 初</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">o3、Claude Sonnet 3.7 等約 200K；Gemini 2.5 有約 1M。</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">各家同步進展不一，應比較實際部署的型號。</td></tr><tr style="background:#fff"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">2025 中後</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">GPT-4.1 與 Gemini 2.5 等有約 1M；多數當時 Claude 方案較短。</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">長窗口給的是容量，須另外看輸出限制。</td></tr><tr style="background:#f2f6fa"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">2026 年部分型號</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">GPT-5.5／5.6、Claude Sonnet 5／Opus 5、Gemini 3 系列有約 1M 級距的型號。</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">回頭以廠商逐型號規格校準，不把例子當成今天的產品排名。</td></tr></tbody></table><p style="font-size:22px;line-height:1.34;background:#f7f9fc;border-left:5px solid #d67e32;border-radius:0 8px 8px 0;padding:8px 12px;margin:9px 0 0">最重要的資料如果擠在大量無關內容之中，不一定能被模型找對。檢索能先縮小範圍，留下可核對的證據。</p><p class="cite" style="margin:8px 0 0"><a href="https://developers.openai.com/api/docs/models/compare" target="_blank" rel="noopener noreferrer">OpenAI</a> ｜ <a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener noreferrer">Claude</a> ｜ <a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" rel="noopener noreferrer">Gemini</a></p></section>
+<section class="slide"><h2 style="color:#b94c0c">附錄：模型能讀多少，和能寫多少是兩件事</h2><p style="font-size:23px;line-height:1.38;margin:0 0 10px">下表比較不同世代的 API 規格，單位都是 token。正式部署前要查所用型號目前的限制。</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><table style="width:100%;border-collapse:collapse;font-size:22px;line-height:1.22"><thead><tr><th style="padding:7px 10px;text-align:left;color:#213e5b;background:#e9f0f7">OpenAI</th><th style="padding:7px 10px;text-align:left;color:#213e5b;background:#e9f0f7">脈絡</th><th style="padding:7px 10px;text-align:left;color:#213e5b;background:#e9f0f7">最大輸出</th></tr></thead><tbody><tr style="background:#fff"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">GPT-5.6 Sol</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">1.05M</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">128K</td></tr><tr style="background:#f2f6fa"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">GPT-5.5</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">1.05M</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">128K</td></tr><tr style="background:#fff"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">GPT-4.1</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">1.05M</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">32K</td></tr><tr style="background:#f2f6fa"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">o3</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">200K</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">100K</td></tr><tr style="background:#fff"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">GPT-4o</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">128K</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">16K</td></tr></tbody></table><table style="width:100%;border-collapse:collapse;font-size:22px;line-height:1.22"><thead><tr><th style="padding:7px 10px;text-align:left;color:#213e5b;background:#e9f0f7">Anthropic</th><th style="padding:7px 10px;text-align:left;color:#213e5b;background:#e9f0f7">脈絡</th><th style="padding:7px 10px;text-align:left;color:#213e5b;background:#e9f0f7">最大輸出</th></tr></thead><tbody><tr style="background:#fff"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">Claude Opus 5</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">1M</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">128K</td></tr><tr style="background:#f2f6fa"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">Claude Sonnet 5</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">1M</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">128K</td></tr><tr style="background:#fff"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">Claude Opus 4.8</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">1M</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">128K</td></tr><tr style="background:#f2f6fa"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">Claude Sonnet 4.6</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">1M</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">128K</td></tr><tr style="background:#fff"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">Claude Sonnet 4.5</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">200K</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">未列</td></tr><tr style="background:#f2f6fa"><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">Claude Haiku 4.5</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">200K</td><td style="padding:7px 10px;border-bottom:1px solid #dce5ef;vertical-align:top">64K</td></tr></tbody></table></div><p style="font-size:22px;line-height:1.34;background:#f7f9fc;border-left:5px solid #d67e32;border-radius:0 8px 8px 0;padding:8px 12px;margin:9px 0 0">GPT-4.1 讀入約 1M，不代表它能寫 1M；該型號的輸出上限約 32K。須為生成保留空間，部署前查 API 文件。</p><p class="cite" style="margin:8px 0 0"><a href="https://developers.openai.com/api/docs/models/compare" target="_blank" rel="noopener noreferrer">OpenAI API</a> ｜ <a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener noreferrer">Claude 模型規格</a></p></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">每週都要做同一套標註，何時值得微調？</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">例如每週要把數百則新聞標成「議題、行動者、立場、證據句」。先用提示、正反例與固定欄位建立可比較的基準，再看錯誤是否集中在同一種判準。</p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 0;"><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">整理訓練範例</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">把原文和一致的人工示範配對，明寫邊界情況。題量不夠、人工彼此不一致時，先修訂分類規則。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">留測試集，再比較</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">用沒拿去訓練的文本，比較微調前後的分類正確率、欄位完整率及重要錯誤，不以訓練樣本成績當作驗收。</p></div><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">模型實際改了什麼</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">微調調整全部或部分可訓練參數（例如 LoRA），使固定任務更容易照範例輸出；不會隨著校規網站一更新就取得新條文。</p></div></div><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">如果問題只是欄位不固定，先試結構化輸出。微調要證明改善了標註判斷或其他實際成果，才有理由新增訓練及維護成本。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">同一句「記得帶＿＿」，三種改法差在哪？</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">示意：一般模型常接「傘」。假設以 800 筆游泳課對話做微調，候選可能會轉向泳具。這是概念例子，不是實測。</p><table style="width:100%;border-collapse:collapse;text-align:left;font-size:22px;line-height:1.3"><thead><tr><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">改法</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">送入或取回什麼</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">結果改變在哪裡？</th></tr></thead><tbody><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">加脈絡</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">在同一個提示補「等一下去上游泳課」。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">只影響這一次，模型權重不變。</td></tr><tr style="background:#f1f5f9"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">微調</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">用游泳課對話重新訓練。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">同樣提示下，模型可能優先生成泳鏡、泳帽。</td></tr><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">RAG</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">查泳池當期公告，再附上裝備規定。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">作答前取回這次適用的規則，公告更新後可換索引資料。</td></tr></tbody></table><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">示意候選：一般模型中傘 22%；微調後泳鏡 41%、泳帽 25%、泳衣 18%。這些分布不能代替當期泳池的實際公告。</p></div></section>
+<section class="slide"><h2 style="color:#b94c0c">只會續寫的模型，怎麼學會回答使用者的問題？</h2><p style="font-size:23px;line-height:1.38;margin:0 0 10px">基礎模型可能把「請說明什麼是信度？」接成另一題「請比較信度與效度」，沒有直接回答。InstructGPT 是一個有文獻記錄的 2022 年例子：用人類示範和偏好，讓生成更會跟著指令走。</p><div style="display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:13px;margin:6px 0"><!-- cards --><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#f4f7fb"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">① 監督式微調（SFT）</h3><p style="font-size:22px;line-height:1.33;margin:0">人工示範指令對應的理想答覆。模型先學這類輸入應直接回答、應怎麼組織內容。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#fff5e9"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">② 訓練獎勵模型</h3><p style="font-size:22px;line-height:1.33;margin:0">同一提示生成多個版本，由標註者排序。用排序訓練一個能給回答打分的模型。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#f4f7fb"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">③ 用偏好做強化學習</h3><p style="font-size:22px;line-height:1.33;margin:0">再用獎勵訊號調整語言模型，使它更常產生標註者偏好的回覆。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#fff5e9"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">同一句話，回答方式不同</h3><p style="font-size:22px;line-height:1.33;margin:0">對齊後可以回「信度說的是測量結果的一致性，例如同一工具重複施測是否穩定」。偏好訊號改善可用性，不等於所有回答都已查證。</p></div></div><p style="font-size:22px;line-height:1.34;background:#f7f9fc;border-left:5px solid #d67e32;border-radius:0 8px 8px 0;padding:8px 12px;margin:9px 0 0">預訓練仍提供多數能力；後訓練改變如何表達與遵循指令。2022 年底的對話介面則讓這類能力容易被大眾使用。</p><p class="cite" style="margin:8px 0 0"><a href="https://openai.com/index/instruction-following/" target="_blank" rel="noopener noreferrer">OpenAI：InstructGPT 訓練方法</a></p></section>
+<section class="slide"><h2 style="color:#b94c0c">大模型跑不動，可以讓小模型學會這個任務嗎？</h2><p style="font-size:23px;line-height:1.38;margin:0 0 10px">用已訓練的老師模型產生回答、推理示例或標籤，拿輸出當訓練資料教學生模型。學生要學的是這類任務上的行為，而不是直接接收老師的全部權重。</p><div style="display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:13px;margin:6px 0"><!-- cards --><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#f4f7fb"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">怎麼做？</h3><p style="font-size:22px;line-height:1.33;margin:0">先用老師產出並整理範例；再把回答或分數當訓練目標；最後用新的測試題，比對學生、老師與其他基準。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#fff5e9"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">DeepSeek-R1 是老師還是學生？</h3><p style="font-size:22px;line-height:1.33;margin:0">R1 以 DeepSeek-V3-Base 為起點，透過多階段訓練建立推理能力。它和同系列的 R1-Distill 是不同的發布型號。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#f4f7fb"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">R1-Distill 的具體例子</h3><p style="font-size:22px;line-height:1.33;margin:0">官方以 DeepSeek-R1 篩選的約 80 萬筆樣本，微調 Qwen 或 Llama 底模，釋出 1.5B 至 70B 的版本。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#fff5e9"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">縮小後會失去什麼？</h3><p style="font-size:22px;line-height:1.33;margin:0">小模型可能在蒸餾目標上接近老師，卻不一定同樣處理冷門問題、長輸入、其他語言或不熟悉的資料。也可能複製老師的錯誤。</p></div></div><p style="font-size:22px;line-height:1.34;background:#f7f9fc;border-left:5px solid #d67e32;border-radius:0 8px 8px 0;padding:8px 12px;margin:9px 0 0">地端選型要先做任務測試，再看實際記憶體與速度。小型蒸餾版能否在手上的機器跑，仍取決於位元數、脈絡和硬體。</p><p class="cite" style="margin:8px 0 0"><a href="https://github.com/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener noreferrer">DeepSeek-R1 官方模型說明</a></p></section>
+<section class="slide" style="position:relative;padding:0;overflow:hidden;"><div style="position:absolute;inset:0;width:1280px;height:720px;box-sizing:border-box;color:#0b1533;">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none">
+  <line x1="173" y1="93" x2="173" y2="416" stroke="#9eafbe" stroke-width="2"></line>
+  <polygon points="166,414 180,414 173,430" fill="#9eafbe"></polygon>
+  <line x1="534" y1="459" x2="738" y2="459" stroke="#203a55" stroke-width="6"></line>
+  <polygon points="733,445 766,459 733,473" fill="#203a55"></polygon>
+</svg>
+<h2 style="position:absolute;left:71px;top:49px;width:1135px;box-sizing:border-box;display:block;padding:0;margin:0;border:0;border-radius:0;background:transparent;text-align:left;box-shadow:none;font-size:37px;font-weight:700;line-height:1.12;color:#b94c0c;">學生問「期末報告可以兩人一組嗎？」</h2>
+<div style="position:absolute;left:103px;top:136px;width:47px;box-sizing:border-box;writing-mode:vertical-rl;font-size:23px;letter-spacing:5px;color:#526b83;line-height:1.15;">不能用猜的</div>
+<div class="card soft" style="position:absolute;left:216px;top:119px;width:996px;box-sizing:border-box;height:273px;padding:37px 40px 30px;border-radius:14px;">
+<div style="font-size:26px;line-height:1.24;font-weight:700;margin:0 0 15px;color:#203a55;">例如：一封信問了兩件事</div>
+<p style="font-size:25px;line-height:1.42;color:#0b1533;margin:0 0 12px;font-size:25px;font-weight:475;">「期末報告占幾分？我可以跟同學一起做嗎？」</p>
+<p style="font-size:25px;line-height:1.42;color:#0b1533;margin:0 0 12px;max-width:865px;margin:11px 0 0;">直接問模型，它可能用其他課的規定猜。丟進歷年課綱，又可能拿到去年的組隊方式。</p>
+</div>
+<h2 style="position:absolute;left:71px;top:432px;width:460px;box-sizing:border-box;font-size:36px;font-weight:700;line-height:1.24;color:#b94c0c;background:transparent;border:0;border-radius:0;padding:0;margin:0;text-align:left;box-shadow:none;">那可以怎麼解決？</h2>
+<div style="position:absolute;left:797px;top:432px;width:408px;box-sizing:border-box;font-size:37px;font-weight:700;color:#203a55;line-height:1.12;">RAG</div>
+<div style="position:absolute;left:71px;top:508px;width:1140px;box-sizing:border-box;display:flex;align-items:baseline;gap:24px;"><strong style="font-size:31px;line-height:1.2">怎麼先找再答？</strong><span style="font-size:23px;color:#162d39">只用本學期找得到的條文回答。以下是示例。</span></div>
+<div class="card soft" style="position:absolute;left:72px;top:566px;width:361px;box-sizing:border-box;height:124px;padding:14px 19px;border-radius:13px;"><div style="font-size:23px;font-weight:700;line-height:1.16;color:#203a55;margin:0 0 8px"><span data-tip="文件更新時可只重新索引有變的部分，不必重新訓練模型。" style="border-bottom:4px solid #c56a29">先定範圍</span></div><p style="font-size:22px;line-height:1.31;color:#0b1533;margin:0">把課綱分段建索引，留下課程、學期和節號。</p></div><div class="card soft" style="position:absolute;left:457px;top:566px;width:361px;box-sizing:border-box;height:124px;padding:14px 19px;border-radius:13px;"><div style="font-size:23px;font-weight:700;line-height:1.16;color:#203a55;margin:0 0 8px"><span data-tip="條號、學期和課號宜用字面比對；意思相近的說法則可加上語意搜尋。" style="border-bottom:4px solid #c56a29">找兩段證據</span></div><p style="font-size:22px;line-height:1.31;color:#0b1533;margin:0">第 5 節說期末占 40%；第 7 節說可 1–2 人一組。</p></div><div class="card soft" style="position:absolute;left:842px;top:566px;width:361px;box-sizing:border-box;height:124px;padding:14px 19px;border-radius:13px;"><div style="font-size:23px;font-weight:700;line-height:1.16;color:#203a55;margin:0 0 8px"><span data-tip="引用位置可用程式依檢索結果附上，還要核對段落是否真的支持結論。" style="border-bottom:4px solid #c56a29">附出處再回答</span></div><p style="font-size:22px;line-height:1.31;color:#0b1533;margin:0">兩問各有一則依據。若缺組隊條文，就不猜答案。</p></div>
+</div></section>
+<section class="slide section" id="agents"><div class="num">03</div><h2 style="color:#b94c0c">Skills 與 MCP</h2><p>Skill 讓代理重複使用一套做法；MCP 讓應用連到外部工具和資料。以整理講義、查中央社報導、把會議紀錄存到 Notion 為例。</p></section>
+<section class="slide" style="position:relative;padding:0;overflow:hidden;"><div style="position:absolute;inset:0;width:1280px;height:720px;box-sizing:border-box;color:#0b1533;">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none">
+  <line x1="173" y1="93" x2="173" y2="416" stroke="#9eafbe" stroke-width="2"></line>
+  <polygon points="166,414 180,414 173,430" fill="#9eafbe"></polygon>
+</svg>
+<h2 style="position:absolute;left:71px;top:49px;width:1135px;box-sizing:border-box;display:block;padding:0;margin:0;border:0;border-radius:0;background:transparent;text-align:left;box-shadow:none;font-size:37px;font-weight:700;line-height:1.12;color:#b94c0c;">如果每週都要輸入同一套提示詞？</h2>
+<div style="position:absolute;left:103px;top:136px;width:47px;box-sizing:border-box;writing-mode:vertical-rl;font-size:23px;letter-spacing:5px;color:#526b83;line-height:1.15;">每週都一樣</div>
+<div class="card soft" style="position:absolute;left:216px;top:119px;width:996px;box-sizing:border-box;height:273px;padding:37px 40px 30px;border-radius:14px;">
+<div style="font-size:26px;line-height:1.24;font-weight:700;margin:0 0 15px;color:#203a55;">例如：每週把投影片整理成講義</div>
+<p style="font-size:25px;line-height:1.42;color:#0b1533;margin:0 0 12px;font-size:25px;font-weight:475;">「先寫每個概念的定義，再給一個例子；最後列三題複習題。用繁體中文，有來源就附上。」</p>
+<p style="font-size:25px;line-height:1.42;color:#0b1533;margin:0 0 12px;max-width:865px;margin:11px 0 0;">換了投影片，做法沒有換。把提示存起來可以不用重打，但下次還是得自己記得要貼哪一份。</p>
+</div>
+<h2 style="position:absolute;left:71px;top:432px;width:460px;box-sizing:border-box;font-size:36px;font-weight:700;line-height:1.24;color:#b94c0c;background:transparent;border:0;border-radius:0;padding:0;margin:0;text-align:left;box-shadow:none;">那可以怎麼解決？<span style="color: rgb(31, 102, 214);">Skill!</span></h2>
+<div style="position:absolute;left:71px;top:508px;width:1140px;box-sizing:border-box;display:flex;align-items:baseline;gap:24px;"><strong style="font-size:31px;line-height:1.2">什麼是 Skill？</strong><span style="font-size:23px;color:#162d39">把固定做法存起來，也讓 AI 知道什麼時候該用。</span></div>
+<div class="card soft" style="position:absolute;left:72px;top:566px;width:361px;box-sizing:border-box;height:124px;padding:14px 19px;border-radius:13px;"><div style="font-size:23px;font-weight:700;line-height:1.16;color:#203a55;margin:0 0 8px"><span data-tip="用途描述像入口；相近但不同的任務，也可以寫成不適用的條件。" style="border-bottom:4px solid #c56a29">適用時機</span></div><p style="font-size:22px;line-height:1.31;color:#0b1533;margin:0">要把投影片變成講義時用。只翻譯一頁時不用。</p></div><div class="card soft" style="position:absolute;left:457px;top:566px;width:361px;box-sizing:border-box;height:124px;padding:14px 19px;border-radius:13px;"><div style="font-size:23px;font-weight:700;line-height:1.16;color:#203a55;margin:0 0 8px"><span data-tip="在步驟最後加驗收條件，例如：每一項引用是否真的支持那句話。" style="border-bottom:4px solid #c56a29">操作步驟</span></div><p style="font-size:22px;line-height:1.31;color:#0b1533;margin:0">找概念、補定義和例子，再出複習題、查來源。</p></div><div class="card soft" style="position:absolute;left:842px;top:566px;width:361px;box-sizing:border-box;height:124px;padding:14px 19px;border-radius:13px;"><div style="font-size:23px;font-weight:700;line-height:1.16;color:#203a55;margin:0 0 8px"><span data-tip="同時給一個不合格的例子，代理比較容易分清楚應該改哪裡。" style="border-bottom:4px solid #c56a29">成品範例</span></div><p style="font-size:22px;line-height:1.31;color:#0b1533;margin:0">例如：RAG｜先找到課綱的相關條文，再依條文回答。</p></div>
+</div></section>
+<section class="slide"><h2 style="color:#b94c0c">要把這一套做法存起來，檔案裡要寫什麼？</h2><p style="font-size:23px;line-height:1.38;margin:0 0 10px">描述要能觸發，正文要能驗收。把實際步驟和範例寫在同一份 <code>SKILL.md</code> 或附帶檔案，需要時才讀。</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:22px;line-height:1.18;background:#e9f0f7;color:#172c49;margin:0;padding:10px 13px;border-radius:10px">---
+name: lecture-notes
+description: 整理授課簡報成講義；使用者要求整理講義或列知識點時使用。
+---
+## 步驟
+1. 逐頁找出主要概念。
+2. 說明定義及用在哪裡。
+3. 標出交給 AI 時的注意事項。
+## 範例
+輸入：一頁講 RAG 的投影片
+輸出：小標、定義及資料檢索示例</pre><div><div style="display:grid;grid-template-columns:repeat(1, minmax(0,1fr));gap:13px;margin:6px 0"><!-- cards --><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#f4f7fb"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">描述要寫出可分辨的條件</h3><p style="font-size:22px;line-height:1.33;margin:0">只寫「整理資料」不易選對。說明適用輸入、使用者會怎麼問、這份做法的目的。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#fff5e9"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">正文要寫可檢查的產出</h3><p style="font-size:22px;line-height:1.33;margin:0">步驟要有做法和檢查點；好例子讓代理知道哪種輸出算合格。</p></div></div></div></div><p style="font-size:22px;line-height:1.34;background:#f7f9fc;border-left:5px solid #d67e32;border-radius:0 8px 8px 0;padding:8px 12px;margin:9px 0 0"><span data-tip="平時先讓代理看到名稱和用途；選到後才讀完整步驟及參考資料。" style="border-bottom:4px solid #dc8337">漸進式揭露</span>可以少占脈絡。描述太籠統，代理就不容易挑對。</p></section>
+<section class="slide"><h2 style="color:#b94c0c">代理怎麼從一句話判斷要載入哪份 Skill？</h2><p style="font-size:23px;line-height:1.38;margin:0 0 10px">例：「幫我改這段論文的段落結構。」系統先看代理可用的 Skill 名稱與用途，判斷符合審稿工作後，再載入整份檢查規則。</p><div style="display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:13px;margin:6px 0"><!-- cards --><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#f4f7fb"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">① 平時先看名稱和描述</h3><p style="font-size:22px;line-height:1.33;margin:0">用途描述例如「使用者要求修改論文段落結構時使用」。不必在每個任務都預先塞進整套規則。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#fff5e9"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">② 選用與載入</h3><p style="font-size:22px;line-height:1.33;margin:0">把要求和用途比對；相符才取入操作步驟、改寫示例、參考檔與檢查清單。工具手動叫用與自動選用因平台而異。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#f4f7fb"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">③ 按做法執行</h3><p style="font-size:22px;line-height:1.33;margin:0">找每段主題句、核對連接關係與引註，區別表述潤飾和內容更改。不熟悉的原始資訊仍要請系統或使用者提供。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#fff5e9"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">④ 回頭核對產出</h3><p style="font-size:22px;line-height:1.33;margin:0">請代理說明改了哪一段、是否保留原主張。載入同一個 Skill 有助一致，並不保證每次結果完全相同。</p></div></div><p style="font-size:22px;line-height:1.34;background:#f7f9fc;border-left:5px solid #d67e32;border-radius:0 8px 8px 0;padding:8px 12px;margin:9px 0 0">這個做法未改動模型權重。Skill 讓模型拿到做事步驟；RAG 找證據；MCP 連到允許使用的服務。</p></section>
+<section class="slide"><h2 style="color:#b94c0c">AI 說「根據中央社」，它真的讀過那篇報導嗎？</h2><p style="font-size:23px;line-height:1.38;margin:0 0 10px">生成文字和實際操作是兩件事。沒有接入相關工具時，模型可以寫出看似有來源的句子，卻讀不到那篇稿件，也不能確定篇名與內容。</p><div style="display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:13px;margin:6px 0"><!-- cards --><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#f4f7fb"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">讀取：先真的找到報導</h3><p style="font-size:22px;line-height:1.33;margin:0">有授權的中央社資料服務可回傳稿件。拿到日期、標題或內文後，才核對這篇是否支持答覆；回傳仍可能漏掉相關稿件。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#fff5e9"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">寫入：整理完不等於存好了</h3><p style="font-size:22px;line-height:1.33;margin:0">沒有外部工具時，「這是一份 Notion 會議紀錄」只是一段文字。接上服務後才可能依授權建頁，並讀回是否成功。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#f4f7fb"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">操作：看得懂需求不代表有權限</h3><p style="font-size:22px;line-height:1.33;margin:0">能解析「新增一筆」的文字，不等於能修改指定資料庫。工具、登入狀態與授權缺一不可。</p></div><div style="padding:12px 15px;border:1px solid #dae3ee;border-radius:12px;background:#fff5e9"><h3 style="font-size:23px;font-weight:700;line-height:1.22;margin:0 0 6px;color:#1c395b">MCP 為什麼有用？</h3><p style="font-size:22px;line-height:1.33;margin:0">用共同協定讓不同應用發現可用的工具、資料或提示，減少每個應用都用不同方式串接同一服務。</p></div></div><p style="font-size:22px;line-height:1.34;background:#f7f9fc;border-left:5px solid #d67e32;border-radius:0 8px 8px 0;padding:8px 12px;margin:9px 0 0">工具回傳才是操作或讀取的證據。模型說「已查到」「已完成」，本身不足以確認。</p></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">一次 MCP 呼叫裡，有三個角色</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">假設系所助理須在 Notion 建立一篇講義草稿。模型提出操作和參數，由應用檢查，再由服務依授權執行。</p><table style="width:100%;border-collapse:collapse;text-align:left;font-size:22px;line-height:1.3"><thead><tr><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">角色</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">在哪裡？</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">在這次操作做什麼？</th></tr></thead><tbody><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">Host（主持應用）</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">與使用者互動的代理應用。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">接收要求，呈現待建立的內容，管理是否可送出這次操作。</td></tr><tr style="background:#f1f5f9"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">Client（連線端）</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">Host 內與特定 MCP Server 連線的元件。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">取得工具清單，把建立頁面所需的參數送到伺服器，再接收結果。</td></tr><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">Server（服務端）</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">提供資料或操作的服務。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">宣告可用的 tools、resources 或 prompts；依認證與權限執行，回傳成功或失敗。</td></tr></tbody></table><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">如果帳號只能讀取，不會因為模型生成了「請建立頁面」就取得寫入能力。</p><p class="cite" style="margin:9px 0 0"><a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener noreferrer">Model Context Protocol：架構</a></p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">從投影片到 Notion 頁面，四步各做什麼？</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">作業範例：依同一套規則整理講義，存到「本學期課程／講義草稿」，不要發布。這個範例同時需要文件、做法和授權。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 0;"><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">① 取得資料</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">找到本週投影片，核對課號、週次與可讀範圍。讀不到時不編造缺頁。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">② 按 Skill 整理</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">依固定的講義格式寫定義、案例、限制和複習題，再抽查引用與範例。</p></div><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">③ 用工具建立草稿</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">先確認放在哪個工作區和頁面、草稿的可見範圍。只執行建立草稿，不變更分享設定。</p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">④ 核對結果</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">讀回實際建立的頁面網址、標題和內容；失敗就指出哪一步未完成。</p></div></div><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">Skill 讓整理過程可重複；MCP 可以供應所需工具；代理把兩者放進同一次工作。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">回到上課第一封信：怎麼完成才算有依據？</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">「期末報告可以兩人一組嗎？如果可以，幫我草擬一則班級公告。」如下逐步分配，避免把「讀規定」「寫文字」「送出去」混在一起。</p><table style="width:100%;border-collapse:collapse;text-align:left;font-size:22px;line-height:1.3"><thead><tr><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">信裡的要求</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">做法</th><th style="padding:8px 12px;background:#e6eef7;color:#1c3b59">留下的檢查證據</th></tr></thead><tbody><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">組隊規則是什麼？</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">讀這門課當期課綱；資料較多時由 RAG 找段落。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">課號、學期、節號和原文。</td></tr><tr style="background:#f1f5f9"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">把條文寫成公告</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">由模型改寫。若公告每週都要整理，可用 Skill 固定格式。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">看草稿有無改變適用條件、把未公布的資訊當成事實。</td></tr><tr style="background:#fff"><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">要不要真的發出？</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">此信只請草擬，不需要發。另有明確授權時，再用合適的工具。</td><td style="padding:8px 12px;border-bottom:1px solid #dbe5ee;vertical-align:top">確認對象與內容；工具成功的回傳才表示已刊登。</td></tr></tbody></table><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">模型、資料和工具各做一部分。評估助理的能力，應分別驗證條文是否正確、文字是否清楚，以及外部動作有沒有真的完成。</p></div></section>
+<section class="slide"><div style="width:100%"><h2 style="font-size:34px;line-height:1.22;color:#b94c0c;text-align:left;margin:0 0 15px;padding:0;background:transparent;border:none;box-shadow:none;">課堂練習：為這三件事選做法</h2><p style="font-size:23px;line-height:1.35;margin:0 0 10px;">先說哪一步需要資料、哪一步靠模型、哪一步需要執行工具；再說怎麼驗收。</p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 0;"><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">老師公布了一份新的組隊規定</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">只有一份公告，想知道哪一條改了。</p><p style="font-size:22px;line-height:1.32;margin:0 0 5px;"><span data-tip="同時提供前後兩版，請模型逐條比較。引用本學期新版的章節，再檢查它是否讀錯例外。" style="border-bottom:4px solid #c87531">提示</span></p></div><div class="card warm" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">五十門課要按學期回答組隊規定</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">文件有多個學期，相同課名可能用不同規則。</p><p style="font-size:22px;line-height:1.32;margin:0 0 5px;"><span data-tip="依課號與學期檢索，命中後才回答。這時可用 RAG，先測能否取對段落。" style="border-bottom:4px solid #c87531">提示</span></p></div><div class="card soft" style="padding:13px 17px;min-width:0"><h3 style="font-size:24px;line-height:1.21;margin:0 0 8px;color:#203a55;">每週重做講義並存到 Notion 草稿</h3><p style="font-size:22px;line-height:1.32;margin:0 0 5px;">格式相同、輸入一直更換；收藏位置不變。</p><p style="font-size:22px;line-height:1.32;margin:0 0 5px;"><span data-tip="用 Skill 保存整理方法；若獲准，透過工具建立草稿，讀回頁面網址與內容再確認完成。" style="border-bottom:4px solid #c87531">提示</span></p></div></div><p style="font-size:22px;line-height:1.34;margin:11px 0 0;padding:8px 12px;border-left:4px solid #ce7835;background:#f4f7fb;">再問一題：如果格式正確但引用了上學期，下一步是補資料、換模型還是微調？</p></div></section></div><div id="grid"></div></div></main>
+
+<script>const CFG={"user":"jirlong","slug":"aiss01-from-llm-to-agents","theme":"ciel","isOwner":false,"layouts":{},"palette":[],"ai":[],"bridge":"\u003cscript data-slide-bridge>addEventListener(\"keydown\",function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var k=/^[a-z]$/i.test(e.key)?e.key.toLowerCase():/^Key[A-Z]$/.test(e.code||\"\")?e.code.slice(3).toLowerCase():e.key;if([\"ArrowRight\",\"ArrowLeft\",\"PageDown\",\"PageUp\",\"Home\",\"End\",\"Escape\",\"s\",\"g\",\"f\",\"e\"].indexOf(k)>-1)parent.postMessage({slideKey:k},\"*\")})\u003c/script>"};</script>
+<script>
+const $=id=>document.getElementById(id);
+const stage=$('stage'),view=$('view'),nav=$('nav');
+let cur=0,dirty=false,saving=false,timer=null,sideTimer=null;
+const slides=()=>[...stage.querySelectorAll(':scope > .slide')];
+const editing=()=>document.body.classList.contains('edit');
+const titleOf=(s,i)=>{const h=s.querySelector('h1,h2');const t=(s.dataset.title||(h&&h.textContent)||'').trim();return t||('第 '+(i+1)+' 頁')};
+
+// editing marks never leave the page: not in saved HTML, the source panel, thumbnails or what the AI is sent
+function unmark(c){[c,...c.querySelectorAll('[data-ed],[data-sel],[contenteditable]')].forEach(e=>['data-ed','data-sel','contenteditable'].forEach(a=>e.removeAttribute(a)));return c}
+// a scaled-down, inert copy of a slide (frames are not run again for a thumbnail)
+function thumbBox(s){
+  const box=document.createElement('span');box.className='box';const c=s.cloneNode(true);
+  c.classList.remove('on');['contenteditable','aria-label','data-slide'].forEach(a=>c.removeAttribute(a));
+  c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+  c.querySelectorAll('[data-ai-target]').forEach(e=>e.removeAttribute('data-ai-target'));unmark(c);
+  c.querySelectorAll('iframe').forEach(f=>{const d=document.createElement('div');d.className='ph '+f.className;d.style.height=f.style.height;d.textContent=f.hasAttribute('srcdoc')?'▶ 互動區塊':'▶ 嵌入網頁';f.replaceWith(d)});
+  box.appendChild(c);return box;
+}
+// the sidebar lists slides by title or as thumbnails; the choice is remembered in this browser
+let sideMode='title';try{sideMode=localStorage.getItem('sm.side')==='thumb'?'thumb':'title'}catch(e){}
+function setSideMode(m){sideMode=m;try{localStorage.setItem('sm.side',m)}catch(e){}buildSide();if(nav.children[cur])nav.children[cur].scrollIntoView({block:'nearest'})}
+function buildSide(){
+  nav.textContent='';let inSec=false;
+  nav.classList.toggle('thumbs',sideMode==='thumb');
+  document.querySelectorAll('#sideMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===sideMode));
+  slides().forEach((s,i)=>{
+    s.setAttribute('aria-label','Slide '+(i+1));s.dataset.slide=i+1;
+    const b=document.createElement('button');b.type='button';b.title='Slide '+(i+1)+': '+titleOf(s,i);
+    if(sideMode==='thumb'){const n=document.createElement('span');n.className='n';n.textContent=i+1;b.append(n,thumbBox(s));
+      if(s.classList.contains('section')){const t=document.createElement('span');t.className='st';const h=s.querySelector('h2');t.textContent=((h&&h.textContent)||titleOf(s,i)).trim();b.prepend(t)}}
+    else b.textContent=(i+1)+'　'+titleOf(s,i);
+    if(s.classList.contains('section'))b.classList.add('sec');else if(inSec)b.classList.add('sub');
+    if(s.classList.contains('section'))inSec=true;
+    if(i===cur)b.classList.add('on');b.onclick=()=>go(i);nav.appendChild(b);
+  });
+}
+function fit(){
+  const k=Math.min(view.clientWidth/1280,view.clientHeight/720);
+  stage.style.transform='translate(-50%,-50%) scale('+k+')';stage.style.setProperty('--k',k);if(typeof placeSel==='function'&&typeof obj!=='undefined')placeSel();
+}
+const THUMB=new URLSearchParams(location.search).has('thumb');
+if(THUMB)document.body.classList.add('thumb');
+function go(i){
+  const all=slides();if(!all.length){$('pos').textContent='0 / 0';return}
+  cur=Math.max(0,Math.min(all.length-1,i));if(THUMB)cur=0;
+  const was=all.findIndex(s=>s.classList.contains('on'));if(typeof hideTip==='function'&&was!==cur)hideTip();
+  all.forEach((s,j)=>s.classList.toggle('on',j===cur));
+  // a live block starts again whenever its slide comes up
+  if(was!==cur&&was!==-1)all[cur].querySelectorAll('iframe[srcdoc]').forEach(f=>{f.srcdoc=withBridge(f.srcdoc)});
+  [...nav.children].forEach((t,j)=>t.classList.toggle('on',j===cur));
+  if(document.body.classList.contains('grid'))[...grid.querySelectorAll('.th')].forEach((t,j)=>{t.classList.toggle('on',j===cur);if(j===cur)t.scrollIntoView({block:'nearest'})});
+  $('pos').textContent=(cur+1)+' / '+all.length;
+  if(!THUMB)history.replaceState(null,'','#'+(cur+1));
+  if(nav.children[cur])nav.children[cur].scrollIntoView({block:'nearest'});
+}
+function toggleSide(){document.body.classList.toggle('wide');fit()}
+$('toggleSide').onclick=toggleSide;
+document.querySelectorAll('#sideMode button').forEach(b=>b.onclick=()=>setSideMode(b.dataset.m));
+addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'&&CFG.isOwner){e.preventDefault();save();return}
+  const inText=e.target.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+  if((e.metaKey||e.ctrlKey)&&!e.altKey&&CFG.isOwner&&editing()&&!inText&&(keyOf(e)==='z'||keyOf(e)==='y')){
+    e.preventDefault();keyOf(e)==='y'||e.shiftKey?redo():undo();return}
+  if(inText){if(e.key==='Escape')e.target.blur();return}
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(hotkey(keyOf(e)))e.preventDefault();
+});
+// With a Chinese input method on, a letter key reports the symbol it would type (or "Process"),
+// so letters are read from the physical key when the reported one is not a Latin letter.
+function keyOf(e){return /^[a-z]$/i.test(e.key)?e.key.toLowerCase():/^Key[A-Z]$/.test(e.code||'')?e.code.slice(3).toLowerCase():e.key}
+function hotkey(k){
+  if(['ArrowRight','PageDown',' '].includes(k))go(cur+1);
+  else if(['ArrowLeft','PageUp'].includes(k))go(cur-1);
+  else if(k==='Home')go(0);else if(k==='End')go(slides().length-1);
+  else if(k==='s')toggleSide();
+  else if(k==='g')setGrid(!document.body.classList.contains('grid'));
+  else if((k==='Escape'||k==='Enter')&&document.body.classList.contains('grid'))setGrid(false);
+  else if(k==='f'){const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}
+  else if(k==='e'&&CFG.isOwner)setEdit(!editing());
+  else return false;
+  return true;
+}
+// A frame that was clicked keeps the keyboard; give it back when the pointer returns to the slide.
+addEventListener('mouseover',e=>{const a=document.activeElement;if(a&&a.tagName==='IFRAME'&&e.target!==a)a.blur()});
+view.addEventListener('click',e=>{if(document.fullscreenElement)go(cur+(e.clientX>innerWidth/2?1:-1))});
+// deck keys reported by a live block that has the focus (see BRIDGE in embed.js)
+addEventListener('message',e=>{
+  const k=e.data&&e.data.slideKey;if(!k||![...stage.querySelectorAll('iframe')].some(f=>f.contentWindow===e.source))return;
+  if(typeof k==='string'&&/^(Arrow(Left|Right)|Page(Up|Down)|Home|End|Escape|[sgfe])$/.test(k))hotkey(k);
+});
+const BR=/<script data-slide-bridge>[\s\S]*?<\/script>/g;
+const withBridge=doc=>doc.replace(BR,'').trim()+CFG.bridge;
+addEventListener('resize',fit);document.addEventListener('fullscreenchange',()=>setTimeout(fit,50));
+addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+if(innerWidth<900)document.body.classList.add('wide');
+
+// ---- overview: thumbnails of every slide, grouped under the section slide they follow ----
+const grid=$('grid');
+function buildGrid(){
+  grid.textContent='';let row=null;
+  const group=(title,first)=>{
+    const h=document.createElement('h3');h.textContent=title;const n=document.createElement('small');h.appendChild(n);grid.appendChild(h);
+    row=document.createElement('div');row.className='row';row._count=n;row._n=0;grid.appendChild(row);
+  };
+  const all=slides();
+  all.forEach((s,i)=>{
+    if(s.classList.contains('section')){const h=s.querySelector('h2');group(((h&&h.textContent)||titleOf(s,i)).trim())}
+    else if(!row)group(all.some(x=>x.classList.contains('section'))?'開場':'全部頁面');
+    const b=document.createElement('button');b.type='button';b.className='th'+(i===cur?' on':'');b.title='第 '+(i+1)+' 頁';
+    const box=thumbBox(s);
+    const cap=document.createElement('span');cap.className='cap';const num=document.createElement('b');num.textContent=i+1;cap.append(num,titleOf(s,i));
+    b.append(box,cap);b.onclick=e=>{e.stopPropagation();setGrid(false);go(i)};row.appendChild(b);
+    row._n++;row._count.textContent=row._n+' 頁';
+  });
+  const on=grid.querySelector('.th.on');if(on)on.scrollIntoView({block:'center'});
+}
+function setGrid(on){document.body.classList.toggle('grid',on);if(on){if(typeof hideTip==='function')hideTip();buildGrid()}else grid.textContent=''}
+$('toggleGrid').onclick=()=>setGrid(!document.body.classList.contains('grid'));
+grid.addEventListener('click',e=>e.stopPropagation());
+
+// ---- pop-up explanations: an element with data-tip, or with a plain title (HTML attribute or an
+// SVG <title> child, which is what other tools tend to write), shows its text in a box on hover ----
+// The box lives in the stage so it scales with the slide; it is not a slide, so it is never saved.
+const tipbox=document.createElement('div');tipbox.id='tipbox';stage.appendChild(tipbox);let tipFor=null,tipStash=null;
+const svgTitle=n=>n instanceof SVGElement?[...n.children].find(c=>c.tagName.toLowerCase()==='title'&&c.textContent.trim()):null;
+function tipOwner(t){
+  for(let n=t;n&&n.nodeType===1&&n!==stage;n=n.parentNode){
+    if(n===tipFor)return n;
+    if(n.classList.contains('slide'))return null;
+    if(n.getAttribute('data-tip')||n.getAttribute('title')||svgTitle(n))return n;
+  }
+  return null;
+}
+function showTip(el){
+  hideTip();tipFor=el;
+  // take the native title away while our box is up, so the browser does not show its own as well
+  const st=svgTitle(el);let text=el.getAttribute('data-tip');
+  if(!text&&el.getAttribute('title')){text=el.getAttribute('title');tipStash={attr:text};el.removeAttribute('title')}
+  else if(!text&&st){text=st.textContent;tipStash={node:st};st.remove()}
+  tipbox.textContent=(text||'').trim();tipbox.style.display='block';
+  const k=stage.getBoundingClientRect().width/1280,s=stage.getBoundingClientRect(),r=el.getBoundingClientRect();
+  const x=(r.left-s.left)/k,y=(r.top-s.top)/k,w=tipbox.offsetWidth,h=tipbox.offsetHeight;
+  let left=Math.max(16,Math.min(1280-w-16,x+r.width/k/2-w/2)),top=y-h-12;
+  if(top<12)top=Math.max(12,Math.min(720-h-12,y+r.height/k+12)); // no room above: go below
+  tipbox.style.left=left+'px';tipbox.style.top=top+'px';
+}
+function hideTip(){
+  if(tipFor&&tipStash){if(tipStash.node)tipFor.prepend(tipStash.node);else tipFor.setAttribute('title',tipStash.attr)}
+  tipFor=null;tipStash=null;tipbox.style.display='none';
+}
+stage.addEventListener('mouseover',e=>{const el=tipOwner(e.target);if(el&&el!==tipFor)showTip(el)});
+stage.addEventListener('mouseout',e=>{if(tipFor&&!(e.relatedTarget&&tipFor.contains(e.relatedTarget)))hideTip()});
+// a click (or a tap on a touch screen) toggles it and does not turn the slide
+stage.addEventListener('click',e=>{const el=tipOwner(e.target);if(!el||editing())return;e.stopPropagation();tipFor===el&&e.pointerType!=='mouse'?hideTip():showTip(el)});
+
+// ---- jumps inside the deck: data-goto="5" (page number), a slide id, or next/prev/first/last; <a href="#5"> too ----
+function jumpIndex(v){
+  v=String(v||'').trim().replace(/^#/,'');const all=slides();if(!v)return -1;
+  if(/^\d+$/.test(v))return Math.min(all.length,Math.max(1,parseInt(v)))-1;
+  const w={next:cur+1,prev:cur-1,first:0,last:all.length-1}[v.toLowerCase()];if(w!==undefined)return Math.max(0,Math.min(all.length-1,w));
+  return all.findIndex(x=>x.id===v);
+}
+stage.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('[data-goto],a[href^="#"]');if(!el||editing())return;
+  const i=jumpIndex(el.getAttribute('data-goto')||el.getAttribute('href'));if(i<0)return;
+  e.preventDefault();e.stopPropagation();go(i);
+});
+
+// ---- editing (owner only) ----
+// In edit mode one click selects a block as an object (colors, border, drag to move) and a
+// double click starts editing its text. Outermost text blocks are marked data-ed; a list is one
+// block, so Enter adds an item. Only the block being typed in is contenteditable.
+let obj=null,editEl=null;
+function selectObj(el){
+  if(obj)obj.removeAttribute('data-sel');obj=el||null;if(obj)obj.setAttribute('data-sel','');
+  document.body.classList.toggle('objsel',!!obj);placeSel();fmtWhat();
+}
+const selbox=document.createElement('div');selbox.id='selbox';
+selbox.innerHTML='<b></b>'+[[0,0],[50,0],[100,0],[0,50],[100,50],[0,100],[50,100],[100,100]].map(p=>'<i style="left:'+p[0]+'%;top:'+p[1]+'%"></i>').join('');
+stage.appendChild(selbox);
+function objName(el){const t=el.tagName.toLowerCase();
+  return el.classList.contains('card')?'卡片':/^h[1-6]$/.test(t)?'標題':t==='p'?'段落':t==='ul'||t==='ol'?'清單':t==='img'?'圖片':t==='svg'?'圖形':t==='table'?'表格':t==='a'||el.classList.contains('btn')?'按鈕':'區塊'}
+// ---- tables: the table is one object; a double click edits one cell. "cell" is the cell the
+// row and column buttons act on: the one being typed in, or the one last clicked. ----
+let cell=null;
+const cellbox=document.createElement('div');cellbox.id='cellbox';stage.appendChild(cellbox);
+const isCell=el=>!!el&&/^T[DH]$/.test(el.tagName);
+function curTable(){const t=isCell(editEl)?editEl.closest('table'):obj&&obj.tagName==='TABLE'?obj:null;
+  if(!t||!cell||!cell.isConnected||cell.closest('table')!==t)cell=t?(isCell(editEl)?editEl:null):null;return t}
+function placeSel(){
+  const tb=curTable();cellbox.classList.toggle('at',!!(tb&&cell&&!editEl));
+  if(tb&&cell&&!editEl){const s=stage.getBoundingClientRect(),k=s.width/1280,r=cell.getBoundingClientRect();
+    Object.assign(cellbox.style,{left:(r.left-s.left)/k+'px',top:(r.top-s.top)/k+'px',width:r.width/k+'px',height:r.height/k+'px'})}
+  if(!obj||!obj.isConnected)return;
+  const s=stage.getBoundingClientRect(),k=s.width/1280,r=obj.getBoundingClientRect(),g=5;
+  Object.assign(selbox.style,{left:(r.left-s.left)/k-g+'px',top:(r.top-s.top)/k-g+'px',width:r.width/k+2*g+'px',height:r.height/k+2*g+'px'});
+  selbox.firstChild.textContent=objName(obj);
+}
+function stopText(){if(!editEl)return;editEl.removeAttribute('contenteditable');editEl.blur();editEl=null;getSelection().removeAllRanges();fmtWhat();placeSel();
+  if(typeof histSync==='function'){histSync();histText=null}}
+let fmtRefresh=()=>{};
+function fmtWhat(){fmtRefresh();const tb=curTable();document.body.classList.toggle('tblsel',!!tb);
+  document.querySelectorAll('#fmtTbl [data-cls]').forEach(b=>b.classList.toggle('primary',!!tb&&tb.classList.contains(b.dataset.cls)));
+  document.querySelectorAll('#fmtTbl [data-op]').forEach(b=>{b.disabled=!cell});
+  const w=$('fmtWhat');if(w)w.textContent=isCell(editEl)?'正在編輯儲存格：Tab 到下一格，Enter 換行，Esc 結束；沒有選取文字時，顏色套用到整格'
+  :editEl?'正在編輯文字：選取文字後可改顏色，按 Esc 結束'
+  :tb?'已選取表格：點兩下儲存格編輯文字，拖曳可移動，Delete 刪除整個表格'
+  :obj?'已選取區塊：拖曳或用方向鍵移動（Shift 一次 10px），點兩下編輯文字，Delete 刪除'
+  :'點一下選取區塊，點兩下編輯文字'}
+const TEXT_SEL='table,h1,h2,h3,p,ul,ol,blockquote,.kicker,.num,.by,.src,.cite,.node,.chip,.timeline b,.timeline span';
+function markEditable(on){
+  slides().forEach(s=>{
+    unmark(s);
+    if(!on)return;
+    s.querySelectorAll(TEXT_SEL).forEach(el=>{if(!el.closest('[data-ed]'))el.setAttribute('data-ed','')});
+  });
+  obj=null;editEl=null;cell=null;document.body.classList.remove('objsel');fmtWhat();
+}
+function setEdit(on){
+  document.body.classList.toggle('edit',on);
+  markEditable(on);fit();
+  if(on&&base===null){base=serialize();baseCur=cur;histButtons()}
+  if(!on){document.body.classList.remove('pick');stage.querySelectorAll('[data-ai-target]').forEach(x=>x.removeAttribute('data-ai-target'))}
+  if(!on&&dirty)save();
+}
+function setState(t){const el=$('state');if(el)el.textContent=t}
+// ---- undo / redo: snapshots of the whole deck, the last 20 steps. One stretch of typing in a
+// block is one step; while the caret is in a block the browser's own undo handles the typing. ----
+let hist=[],redoStack=[],base=null,baseCur=0,histText=null,stale=false,histMute=false;
+function histSync(){if(stale){base=serialize();baseCur=cur;stale=false}}
+function histPush(){
+  if(histMute||base===null)return;
+  if(editEl&&histText===editEl){stale=true;return}
+  hist.push({html:base,cur:baseCur});if(hist.length>20)hist.shift();redoStack=[];
+  histText=editEl;if(editEl)stale=true;else{base=serialize();baseCur=cur}
+  histButtons();
+}
+function histButtons(){const u=$('bUndo'),r=$('bRedo');if(u)u.disabled=!hist.length;if(r)r.disabled=!redoStack.length}
+function histStep(from,to){
+  stopText();histSync();if(!from.length||base===null)return;
+  to.push({html:base,cur});const st=from.pop();
+  histMute=true;
+  slides().forEach(x=>x.remove());const tpl=document.createElement('template');tpl.innerHTML=st.html;
+  tpl.content.querySelectorAll('iframe[srcdoc]').forEach(f=>f.setAttribute('srcdoc',withBridge(f.getAttribute('srcdoc'))));
+  stage.append(...tpl.content.children);markEditable(editing());buildSide();go(Math.min(st.cur,slides().length-1));
+  base=st.html;baseCur=cur;touch();histMute=false;histButtons();
+}
+const undo=()=>histStep(hist,redoStack),redo=()=>histStep(redoStack,hist);
+function touch(){
+  histPush();
+  dirty=true;setState('未儲存');
+  clearTimeout(timer);timer=setTimeout(save,2000);
+  clearTimeout(sideTimer);sideTimer=setTimeout(buildSide,400);
+}
+function serialize(){
+  hideTip(); // puts back a title that is set aside while its box is showing
+  return slides().map(s=>{
+    const c=s.cloneNode(true);c.classList.remove('on');
+    c.removeAttribute('contenteditable');
+    unmark(c);
+    c.removeAttribute('aria-label');c.removeAttribute('data-slide');c.querySelectorAll('[data-ai-target]').forEach(x=>x.removeAttribute('data-ai-target'));
+    c.querySelectorAll('script').forEach(e=>e.remove());
+    c.querySelectorAll('iframe[srcdoc]').forEach(f=>f.setAttribute('srcdoc',f.getAttribute('srcdoc').replace(BR,'').trim()));
+    [c,...c.querySelectorAll('[style]')].forEach(e=>{if(e.getAttribute('style')==='')e.removeAttribute('style')});
+    return c.outerHTML;
+  }).join('\n');
+}
+async function save(extra){
+  if(!CFG.isOwner||saving)return;
+  if(!dirty&&!extra)return;
+  clearTimeout(timer);saving=true;const body=Object.assign({},extra||{});
+  if(dirty)body.html=serialize();
+  dirty=false;setState('儲存中…');
+  try{
+    const r=await fetch('/api/'+CFG.user+'/decks/'+CFG.slug,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||('HTTP '+r.status));
+    setState(dirty?'未儲存':'已儲存');
+  }catch(err){dirty=true;setState('儲存失敗：'+err.message)}
+  saving=false;if(dirty){clearTimeout(timer);timer=setTimeout(save,2000)}
+}
+function insertSlide(html,at){
+  const tpl=document.createElement('template');tpl.innerHTML=html.trim();
+  const node=tpl.content.firstElementChild;const all=slides();
+  node.querySelectorAll('iframe[srcdoc]').forEach(f=>f.setAttribute('srcdoc',withBridge(f.getAttribute('srcdoc'))));
+  if(at>=all.length)stage.appendChild(node);else stage.insertBefore(node,all[at]);
+  if(editing())markEditable(true);
+  buildSide();go(at);touch();
+}
+if(CFG.isOwner){
+  document.querySelectorAll('#bar .cp').forEach(b=>b.onclick=async()=>{
+    if(!b.dataset.url){alert('這份簡報尚未發布到 GitHub，沒有公開連結。請先到簡報清單按「發布到 GitHub」。');return}
+    try{await navigator.clipboard.writeText(b.dataset.url)}catch(err){prompt('請手動複製：',b.dataset.url);return}
+    const t=b.textContent;b.textContent=b.dataset.stale==='1'?'已複製（公開版本較舊）':'已複製';setTimeout(()=>{b.textContent=t},1800);
+  });
+  $('bEdit').onclick=()=>setEdit(!editing());
+  $('bSave').onclick=()=>{dirty=true;save()};
+  $('bUndo').onclick=undo;$('bRedo').onclick=redo;histButtons();
+  // clicking a toolbar ends typing, so the text typed so far is one undo step of its own
+  addEventListener('mousedown',e=>{if(editEl&&!stage.contains(e.target)&&!(e.target.closest&&e.target.closest('#fmt')))stopText()},true);
+  $('bAdd').onchange=e=>{const l=CFG.layouts[e.target.value];e.target.value='';if(l)insertSlide(l.html,slides().length?cur+1:0)};
+  $('bDup').onclick=()=>{const s=slides()[cur];if(!s)return;const c=s.cloneNode(true);c.classList.remove('on');insertSlide(c.outerHTML,cur+1)};
+  $('bDel').onclick=()=>{const all=slides();if(!all[cur])return;if(!confirm('刪除第 '+(cur+1)+' 頁？'))return;all[cur].remove();buildSide();go(Math.min(cur,slides().length-1));touch()};
+  const move=d=>{const all=slides();const j=cur+d;if(j<0||j>=all.length)return;
+    if(d<0)stage.insertBefore(all[cur],all[j]);else stage.insertBefore(all[j],all[cur]);
+    cur=j;buildSide();go(cur);touch()};
+  $('bUp').onclick=()=>move(-1);$('bDown').onclick=()=>move(1);
+  $('bTheme').onchange=e=>{document.body.className=document.body.className.replace(/theme-\S+/,'theme-'+e.target.value);save({template:e.target.value});buildFmt()};
+  // ---- colors: theme swatches plus the owner's own palette ----
+  let palette=(CFG.palette||[]).slice(),lastRange=null;
+  const cssVar=n=>getComputedStyle(document.body).getPropertyValue('--s-'+n).trim();
+  const FG_VARS=['ink','muted','accent','fill','alt','onfill'],BG_VARS=['mark','markpale','soft','sunk','fill','ink'];
+  document.addEventListener('selectionchange',()=>{
+    const sel=getSelection();if(!sel.rangeCount)return;const r=sel.getRangeAt(0);
+    if(stage.contains(r.commonAncestorContainer))lastRange=r.cloneRange();
+  });
+  function objColor(kind,color){
+    const st=obj.style,ours=st.borderTopWidth==='2px'&&st.borderTopStyle==='solid'&&st.borderLeftWidth==='2px';
+    if(kind==='fg'){if(color)st.color=color;else st.removeProperty('color')}
+    else if(kind==='bg'){st.removeProperty('background-color');
+      if(color)st.backgroundColor=color;else if(!clear(getComputedStyle(obj).backgroundColor))st.backgroundColor='transparent'}
+    else if(!color){if(ours)st.removeProperty('border');else if(parseFloat(getComputedStyle(obj).borderTopWidth)>0)st.borderColor='transparent'}
+    else if(parseFloat(getComputedStyle(obj).borderTopWidth)>0)st.borderColor=color;else st.border='2px solid '+color; // keep a border the block already has
+    if(!obj.getAttribute('style'))obj.removeAttribute('style');
+    placeSel();touch();
+  }
+  function applyColor(kind,color){
+    if(obj&&!editEl){objColor(kind,color);return}
+    if(!lastRange||!editEl||kind==='bd')return;
+    const sel=getSelection();sel.removeAllRanges();sel.addRange(lastRange);
+    if(sel.isCollapsed&&isCell(editEl)){ // caret in a table cell, nothing selected: colour the cell itself
+      const p=kind==='fg'?'color':'background-color';if(color)editEl.style.setProperty(p,color);else editEl.style.removeProperty(p);
+      if(!editEl.getAttribute('style'))editEl.removeAttribute('style');touch();return}
+    if(sel.isCollapsed){ // no text selected: color the whole block the caret is in
+      const n=lastRange.startContainer,el=(n.nodeType===1?n:n.parentElement).closest('[contenteditable]');
+      if(!el)return;sel.selectAllChildren(el);
+    }
+    document.execCommand('styleWithCSS',false,true);
+    if(!color){ // no colour: drop this colour from everything in the selection
+      const r=sel.getRangeAt(0),root=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+      [root,...root.querySelectorAll('[style]')].forEach(e=>{if(e===editEl||!editEl.contains(e)||!sel.containsNode(e,true))return;
+        e.style.removeProperty(kind==='fg'?'color':'background-color');if(!e.getAttribute('style'))e.removeAttribute('style')})}
+    else document.execCommand(kind==='fg'?'foreColor':'hiliteColor',false,color);
+    if(sel.rangeCount)lastRange=sel.getRangeAt(0).cloneRange();
+    touch();
+  }
+  // ---- colour buttons and the pop-up picker ----
+  const cv=document.createElement('canvas').getContext('2d');
+  const clear=c=>!c||c==='transparent'||/rgba\([^)]*,\s*0\)$/.test(c);
+  function hex(c){if(clear(c))return '';cv.fillStyle='#000';cv.fillStyle=c;const v=cv.fillStyle;
+    if(v[0]==='#')return v;const m=v.match(/[\d.]+/g);return m?'#'+m.slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join(''):''}
+  function current(kind){ // the colour the selection has now, as #rrggbb, or '' for none
+    let el=obj&&!editEl?obj:null;
+    if(!el&&editEl&&lastRange){const n=lastRange.startContainer;el=n.nodeType===1?n:n.parentElement}
+    if(!el||!el.isConnected)return null;
+    const cs=getComputedStyle(el);
+    if(kind==='fg')return hex(cs.color);
+    if(kind==='bd')return parseFloat(cs.borderTopWidth)>0&&cs.borderTopStyle!=='none'?hex(cs.borderTopColor):'';
+    for(let n=el;n&&n!==stage;n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(!clear(c))return hex(c);if(n===obj||n===editEl)break}
+    return '';
+  }
+  let popKind=null,recent=[];try{recent=JSON.parse(localStorage.getItem('sm.recent')||'[]').filter(c=>/^#[0-9a-f]{6}$/.test(c)).slice(0,8)}catch(err){}
+  fmtRefresh=()=>{
+    const any=!!(obj||editEl);
+    document.querySelectorAll('#fmt .cb').forEach(b=>{const k=b.dataset.kind,c=any?current(k):null,bar=b.querySelector('i');
+      b.disabled=!any||(k==='bd'&&!!editEl);bar.style.background=c||'';bar.classList.toggle('none',any&&c==='')});
+    if(popKind&&(!any||(popKind==='bd'&&editEl)))closePop();
+  };
+  function deckColors(){ // colours written into the slides themselves, most used first
+    const n={},add=c=>{c=hex(c);if(c)n[c]=(n[c]||0)+1};
+    stage.querySelectorAll('.slide [style],.slide [fill],.slide [stroke]').forEach(e=>{
+      [e.style.color,e.style.backgroundColor,e.style.borderTopColor,e.style.fill,e.style.stroke,e.getAttribute('fill'),e.getAttribute('stroke')].forEach(c=>{if(c&&c!=='none'&&c!=='currentColor'&&!/^(var|url)\(/.test(c))add(c)})});
+    return Object.keys(n).sort((a,b)=>n[b]-n[a]).slice(0,16);
+  }
+  function swatch(color,now,mine){
+    const b=document.createElement('button');b.type='button';b.className='sw'+(mine?' mine':'')+(color===now?' cur':'');b.style.background=color;b.title=color;b.dataset.c=color;
+    b.onclick=e=>{if(e.target.classList.contains('x')){palette=palette.filter(c=>c!==color);savePalette();return}pick(color)};
+    if(mine){const x=document.createElement('span');x.className='x';x.textContent='×';x.title='從色系表移除';b.appendChild(x)}
+    return b;
+  }
+  function buildPop(){
+    if(!popKind)return;const now=current(popKind);
+    const fill=(id,list,mine)=>{const row=$(id);row.textContent='';list.forEach(c=>row.appendChild(swatch(c,now,mine)));
+      const h=row.previousElementSibling;h.hidden=row.hidden=!list.length};
+    fill('popRecent',recent);fill('popDeck',deckColors());
+    fill('popTheme',[...new Set([...FG_VARS,...BG_VARS].map(cssVar).map(hex).filter(Boolean))]);fill('popMine',palette.map(hex).filter(Boolean),true);
+    $('popNone').classList.toggle('cur',now==='');if(now)$('fmtPick').value=now;
+  }
+  const buildFmt=()=>{buildPop();fmtRefresh()};
+  function openPop(btn){
+    popKind=btn.dataset.kind;document.querySelectorAll('#fmt .cb').forEach(b=>b.classList.toggle('open',b===btn));
+    const pop=$('pop');pop.hidden=false;buildPop();
+    pop.style.left=Math.max(0,Math.min(btn.offsetLeft,$('fmt').clientWidth-pop.offsetWidth))+'px';
+  }
+  function closePop(){popKind=null;$('pop').hidden=true;document.querySelectorAll('#fmt .cb').forEach(b=>b.classList.remove('open'))}
+  function pick(color){
+    const kind=popKind;if(!kind)return;
+    if(color){color=hex(color);recent=[color,...recent.filter(c=>c!==color)].slice(0,8);try{localStorage.setItem('sm.recent',JSON.stringify(recent))}catch(err){}}
+    applyColor(kind,color);closePop();fmtRefresh();
+  }
+  async function savePalette(){
+    buildFmt();
+    try{const r=await fetch('/api/'+CFG.user+'/palette',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({colors:palette})});
+      if(!r.ok)throw new Error('HTTP '+r.status);palette=(await r.json()).colors;buildFmt()}
+    catch(err){setState('色系表儲存失敗：'+err.message)}
+  }
+  // nothing in the bar may take the caret away from the text being edited (the system colour picker is the one exception)
+  $('fmt').addEventListener('mousedown',e=>{if(e.target.id!=='fmtPick')e.preventDefault()});
+  document.querySelectorAll('#fmt .cb').forEach(b=>b.onclick=()=>popKind===b.dataset.kind?closePop():openPop(b));
+  $('popNone').onclick=()=>pick('');
+  $('fmtPick').onchange=e=>pick(e.target.value);
+  $('fmtAdd').onclick=()=>{const c=(popKind&&current(popKind))||$('fmtPick').value.toLowerCase();if(c&&!palette.map(hex).includes(c)){palette.push(c);savePalette()}};
+  addEventListener('mousedown',e=>{if(popKind&&!(e.target.closest&&e.target.closest('#fmt')))closePop()},true);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&popKind){closePop();e.stopImmediatePropagation()}},true); // the picker closes first; the selection stays
+  document.addEventListener('selectionchange',()=>{if(editEl)fmtRefresh()});
+  $('fmtUp').onclick=()=>{const p=obj&&obj.parentElement;if(p&&!p.classList.contains('slide')&&p!==stage)selectObj(p)};
+  // Delete or Backspace removes the selected block; Ctrl+Z brings it back
+  function removeObj(){if(!obj||editEl||!obj.isConnected||obj.classList.contains('slide'))return;const el=obj;selectObj(null);hideTip();el.remove();touch();loadSrc()}
+  $('fmtDel').onclick=removeObj;
+  $('fmtHome').onclick=()=>{if(!obj)return;obj.style.removeProperty('translate');if(!obj.getAttribute('style'))obj.removeAttribute('style');placeSel();touch()};
+  // ---- objects: click selects, drag or arrow keys move, double click edits the text ----
+  const picking=()=>document.body.classList.contains('pick');
+  function objAt(t){
+    const sl=slides()[cur];if(!sl||!t||t.nodeType!==1||!sl.contains(t)||t===sl)return null;
+    let svg=null;for(let n=t;n&&n!==sl;n=n.parentNode)if(n instanceof SVGSVGElement)svg=n; // a drawing moves as a whole
+    if(svg)t=svg;
+    return t.closest('[data-ed]')||t;
+  }
+  const shift=el=>{const m=(el.style.translate||'').match(/-?[\d.]+/g)||[];return[parseFloat(m[0])||0,parseFloat(m[1])||0]};
+  function moveTo(el,x,y){x=Math.round(x*10)/10;y=Math.round(y*10)/10;if(x||y)el.style.translate=x+'px '+y+'px';else{el.style.removeProperty('translate');if(!el.getAttribute('style'))el.removeAttribute('style')}}
+  // ---- grid and snapping ----
+  const GRID=20,NEAR=7; // snap step and how close (in slide px) an edge must be to snap
+  const gridlines=document.createElement('div');gridlines.id='gridlines';const guides=document.createElement('div');guides.id='guides';stage.append(gridlines,guides);
+  function setGridOn(on){document.body.classList.toggle('showgrid',on);$('fmtGrid').classList.toggle('primary',on);try{localStorage.setItem('sm.grid',on?'1':'0')}catch(err){}}
+  let gridPref='1';try{gridPref=localStorage.getItem('sm.grid')||'1'}catch(err){}
+  setGridOn(gridPref==='1');$('fmtGrid').onclick=()=>setGridOn(!document.body.classList.contains('showgrid'));
+  const box=el=>{const s=stage.getBoundingClientRect(),k=s.width/1280,r=el.getBoundingClientRect();
+    return{l:(r.left-s.left)/k,t:(r.top-s.top)/k,r:(r.right-s.left)/k,b:(r.bottom-s.top)/k}};
+  function snapLines(el){ // where an edge or centre of the dragged block may land: the page, its middle lines, other blocks
+    const sl=slides()[cur],xs=[0,640,1280],ys=[0,360,720];
+    [...sl.querySelectorAll('[data-ed],img,svg,table,iframe,.card')].forEach(o=>{
+      const sv=o.closest('svg');if(o===el||o.contains(el)||el.contains(o)||(sv&&sv!==o))return;
+      const b=box(o);if(b.r-b.l<2||b.b-b.t<2)return;
+      xs.push(b.l,(b.l+b.r)/2,b.r);ys.push(b.t,(b.t+b.b)/2,b.b)});
+    return{xs,ys};
+  }
+  function snapAxis(edges,lines,grid){ // edges: start, centre, end of the block after the move; returns [shift, guide line or null]
+    let best=null;
+    edges.forEach(e=>lines.forEach(l=>{const d=l-e;if(Math.abs(d)<=NEAR&&(!best||Math.abs(d)<Math.abs(best[0])))best=[d,l]}));
+    if(best)return best;
+    if(grid){const d=Math.round(edges[0]/GRID)*GRID-edges[0];return[d,null]}
+    return[0,null];
+  }
+  function showGuides(x,y){guides.textContent='';
+    if(x!==null){const i=document.createElement('i');i.className='v';i.style.left=x+'px';guides.appendChild(i)}
+    if(y!==null){const i=document.createElement('i');i.className='h';i.style.top=y+'px';guides.appendChild(i)}}
+  let drag=null;
+  stage.addEventListener('mousedown',e=>{
+    if(!editing()||picking()||e.button!==0)return;
+    if(editEl&&editEl.contains(e.target))return; // typing: the browser places the caret
+    const tc=e.target.closest&&e.target.closest('td,th');
+    if(isCell(editEl)&&tc&&tc.closest('table')===editEl.closest('table')){startCell(tc);return} // typing in a table: a click moves to that cell
+    stopText();const o=objAt(e.target);
+    if(!o){selectObj(null);return}
+    cell=o.tagName==='TABLE'&&tc&&tc.closest('table')===o?tc:null;
+    e.preventDefault();selectObj(o);const b=shift(o);
+    drag={el:o,x:e.clientX,y:e.clientY,bx:b[0],by:b[1],moved:false};
+  });
+  addEventListener('mousemove',e=>{
+    if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)<5)return; // a click, not a drag
+    drag.moved=true;const k=stage.getBoundingClientRect().width/1280;let mx=dx/k,my=dy/k;
+    if(!drag.box){drag.box=box(drag.el);drag.lines=snapLines(drag.el)}
+    if(e.altKey)showGuides(null,null);
+    else{const b=drag.box,g=document.body.classList.contains('showgrid'),
+        sx=snapAxis([b.l+mx,(b.l+b.r)/2+mx,b.r+mx],drag.lines.xs,g),sy=snapAxis([b.t+my,(b.t+b.b)/2+my,b.b+my],drag.lines.ys,g);
+      mx+=sx[0];my+=sy[0];showGuides(sx[1],sy[1])}
+    moveTo(drag.el,drag.bx+mx,drag.by+my);placeSel();
+  });
+  addEventListener('mouseup',()=>{if(drag&&drag.moved)touch();drag=null;guides.textContent=''});
+  stage.addEventListener('dblclick',e=>{
+    if(!editing()||picking())return;const el=e.target.closest&&e.target.closest('[data-ed]');
+    if(!el||el===editEl)return;
+    if(el.tagName==='TABLE'){const c=e.target.closest('td,th');if(c&&c.closest('table')===el&&c!==editEl){startCell(c);const sel=getSelection();sel.selectAllChildren(c);if(!c.textContent)sel.collapseToStart()}return}
+    stopText();selectObj(null);editEl=el;el.setAttribute('contenteditable','true');el.focus();
+    const r=document.caretRangeFromPoint?document.caretRangeFromPoint(e.clientX,e.clientY):null;
+    if(r&&el.contains(r.startContainer)){const sel=getSelection();sel.removeAllRanges();sel.addRange(r);if(sel.modify){sel.modify('move','backward','word');sel.modify('extend','forward','word')}}
+    fmtWhat();
+  });
+  // ---- table cells, rows and columns ----
+  function startCell(c){stopText();selectObj(null);editEl=c;cell=c;c.setAttribute('contenteditable','true');c.focus();fmtWhat();placeSel()}
+  // the table as a grid: m[row][column] is the cell that covers that square, so merged cells are counted right
+  function tableMap(t){const rows=[...t.rows],m=rows.map(()=>[]);
+    rows.forEach((tr,r)=>{let c=0;[...tr.cells].forEach(x=>{while(m[r][c])c++;
+      for(let i=0;i<x.rowSpan&&r+i<rows.length;i++)for(let j=0;j<x.colSpan;j++)m[r+i][c+j]=x;c+=x.colSpan})});
+    return{rows,m,n:Math.max(0,...m.map(a=>a.length))}}
+  function tableOp(op){
+    const t=curTable(),me=cell;if(!t||!me)return;
+    const {rows,m,n}=tableMap(t),r=rows.indexOf(me.parentElement),c=m[r]?m[r].indexOf(me):-1;if(r<0||c<0)return;
+    const typing=!!editEl,done=new Set(),inHead=tr=>tr.parentElement.tagName==='THEAD',mk=tag=>document.createElement(tag);let next=me;
+    stopText(); // what was typed so far stays an undo step of its own
+    if(op==='rowAbove'||op==='rowBelow'){
+      const below=op==='rowBelow',k=below?r+me.rowSpan:r,ref=rows[below?k-1:r];
+      let model=ref;if(below&&inHead(ref))model=rows[k]&&!inHead(rows[k])?rows[k]:null; // below the header starts the body
+      const mi=model?rows.indexOf(model):-1,tr=mk('tr');
+      for(let j=0;j<n;j++){const U=k>0?m[k-1][j]:null,D=k<rows.length?m[k][j]:null;
+        if(U&&U===D){if(!done.has(U)){done.add(U);U.rowSpan++}continue}
+        const like=model&&m[mi][j];tr.appendChild(mk(model&&(inHead(model)||(like&&like.tagName==='TH'))?'th':'td'))}
+      if(model===ref)ref[below?'after':'before'](tr);else if(model)model.before(tr);
+      else{const b=t.tBodies[0]||t.appendChild(mk('tbody'));b.prepend(tr)}
+      next=tr.cells[Math.min(c,tr.cells.length-1)]||me;
+    }else if(op==='colLeft'||op==='colRight'){
+      const k=op==='colRight'?c+me.colSpan:c;let mine=null;
+      rows.forEach((tr,i)=>{const L=k>0?m[i][k-1]:null,R=m[i][k];
+        if(L&&L===R){if(!done.has(L)){done.add(L);L.colSpan++}return}
+        const x=mk(inHead(tr)||[...tr.cells].every(y=>y.tagName==='TH')?'th':'td');
+        tr.insertBefore(x,[...tr.cells].find(y=>m[i].indexOf(y)>=k)||null);if(i===r)mine=x});
+      next=mine||me;
+    }else if(op==='rowDel'){
+      if(rows.length<2){alert('表格至少要有一列。要移除整個表格，請按 Esc 選取表格後按 Delete。');if(typing)startCell(me);return}
+      const tr=rows[r],nx=rows[r+1],to=rows[r+1]||rows[r-1];next=m[rows.indexOf(to)][c]||to.cells[0];
+      for(let j=0;j<n;j++){const x=m[r][j];if(!x||done.has(x))continue;done.add(x);
+        if(x.parentElement!==tr){x.rowSpan--;continue}
+        if(x.rowSpan>1&&nx){x.rowSpan--;nx.insertBefore(x,[...nx.cells].find(y=>m[r+1].indexOf(y)>j)||null)}}
+      const sec=tr.parentElement;tr.remove();if(sec!==t&&!sec.rows.length)sec.remove();
+      if(next===me||!next.isConnected)next=t.rows[Math.min(r,t.rows.length-1)].cells[0];
+    }else if(op==='colDel'){
+      if(n<2){alert('表格至少要有一欄。');if(typing)startCell(me);return}
+      next=m[r][c+me.colSpan]||m[r][c-1]||null;
+      rows.forEach((tr,i)=>{const x=m[i][c];if(!x||done.has(x))return;done.add(x);if(x.colSpan>1)x.colSpan--;else x.remove()});
+      [...t.rows].forEach(tr=>{if(!tr.cells.length){const sec=tr.parentElement;tr.remove();if(sec!==t&&!sec.rows.length)sec.remove()}});
+      if(!next||!next.isConnected)next=t.rows[0]&&t.rows[0].cells[0];
+    }
+    [...t.querySelectorAll('[rowspan="1"],[colspan="1"]')].forEach(x=>{if(x.rowSpan===1)x.removeAttribute('rowspan');if(x.colSpan===1)x.removeAttribute('colspan')});
+    cell=next||null;touch();
+    if(typing&&cell)startCell(cell);else{fmtWhat();placeSel()}
+  }
+  $('fmtTbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.op){tableOp(b.dataset.op);return}
+    const t=curTable();if(!t)return;t.classList.toggle(b.dataset.cls);if(!t.getAttribute('class'))t.removeAttribute('class');touch();fmtWhat();placeSel()});
+  $('fmtTable').onclick=()=>{
+    const sl=slides()[cur];if(!sl)return;stopText();
+    const tpl=document.createElement('template');
+    tpl.innerHTML='<table><thead><tr><th>項目</th><th>甲</th><th>乙</th></tr></thead><tbody><tr><th>第一列</th><td>內容</td><td>內容</td></tr><tr><th>第二列</th><td>內容</td><td>內容</td></tr></tbody></table>';
+    const t=tpl.content.firstElementChild;let after=obj;while(after&&after.parentElement!==sl)after=after.parentElement;
+    const last=sl.lastElementChild,cite=last&&last.classList.contains('cite')&&last.parentElement===sl?last:null;
+    if(after)after.after(t);else if(cite)cite.before(t);else sl.appendChild(t);
+    markEditable(true);cell=t.rows[1].cells[1];selectObj(t);touch();
+  };
+  // links must not open while editing
+  stage.addEventListener('click',e=>{if(editing()&&e.target.closest&&e.target.closest('a'))e.preventDefault()});
+  addEventListener('keydown',e=>{
+    if(!editing()||e.isComposing)return;
+    if(e.key==='Escape'&&editEl){const el=editEl;stopText();if(isCell(el))cell=el;selectObj(isCell(el)?el.closest('table'):el);e.stopPropagation();return}
+    if(isCell(editEl)&&e.key==='Tab'){e.preventDefault();e.stopPropagation();
+      const t=editEl.closest('table'),all=()=>[...t.querySelectorAll('td,th')].filter(c=>c.closest('table')===t);let cs=all(),i=cs.indexOf(editEl)+(e.shiftKey?-1:1);
+      if(i<0)return;if(i>=cs.length){const n=cs.length;tableOp('rowBelow');cs=all();i=Math.min(n,cs.length-1)} // Tab in the last cell adds a row
+      startCell(cs[i]);const sel=getSelection();sel.selectAllChildren(cs[i]);if(!cs[i].textContent)sel.collapseToStart();return}
+    if(isCell(editEl)&&e.key==='Enter'&&!e.metaKey&&!e.ctrlKey){e.preventDefault();e.stopPropagation();document.execCommand('insertLineBreak');return}
+    if(!obj||editEl||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='Escape'){selectObj(null);e.stopPropagation();return}
+    if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();e.stopPropagation();removeObj();return}
+    const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;
+    e.preventDefault();e.stopPropagation();const n=e.shiftKey?10:1,b=shift(obj);moveTo(obj,b[0]+d[0]*n,b[1]+d[1]*n);placeSel();touch();
+  },true);
+  // pop-up explanation on the selected words: add, change, or (with empty text) remove
+  // jump on click: on the selected block, or on the selected words while typing
+  $('fmtGo').onclick=()=>{
+    const ask=old=>prompt('放映時按下後要跳到第幾頁？可填頁碼、next、prev，或該頁的 id（清空即移除）',old||'');
+    if(obj&&!editEl){const t=ask(obj.getAttribute('data-goto'));if(t===null)return;
+      if(t.trim())obj.setAttribute('data-goto',t.trim());else obj.removeAttribute('data-goto');touch();return}
+    if(!lastRange||!editEl){alert('請先點一下選取區塊，或點兩下文字區塊並選取要變成連結的文字。');return}
+    const n=lastRange.startContainer,old=(n.nodeType===1?n:n.parentElement).closest('[data-goto]');
+    if(old&&editEl.contains(old)){const t=ask(old.getAttribute('data-goto'));if(t===null)return;
+      if(t.trim())old.setAttribute('data-goto',t.trim());else if(old.tagName==='SPAN'&&old.attributes.length===1){const par=old.parentNode;old.replaceWith(...old.childNodes);par.normalize();lastRange=null}else old.removeAttribute('data-goto');
+      touch();return}
+    if(lastRange.collapsed){alert('請先選取要變成連結的文字。');return}
+    const t=ask('');if(!t||!t.trim())return;
+    const sp=document.createElement('span');sp.setAttribute('data-goto',t.trim());
+    try{lastRange.surroundContents(sp)}catch(err){alert('請選取同一段文字內的範圍（不要跨越段落或項目）。');return}
+    touch();
+  };
+  $('fmtTip').onclick=()=>{
+    if(obj&&!editEl){
+      const t=prompt('滑鼠移到這個區塊上時要顯示的說明（清空即移除）',obj.getAttribute('data-tip')||'');if(t===null)return;
+      if(t.trim())obj.setAttribute('data-tip',t.trim());else obj.removeAttribute('data-tip');hideTip();touch();return;
+    }
+    if(!lastRange||!editEl){alert('請先點兩下文字區塊並選取要加上說明的文字，或點一下選取整個區塊。');return}
+    const n=lastRange.startContainer,at=(n.nodeType===1?n:n.parentElement),picked=n.nodeType===1?n.childNodes[lastRange.startOffset]:null;
+    const old=(picked&&picked.nodeType===1&&picked.hasAttribute('data-tip'))?picked:(at&&at.closest('[data-tip]'));
+    if(old&&stage.contains(old)){
+      const t=prompt('說明文字（清空即移除說明框）',old.getAttribute('data-tip'));if(t===null)return;
+      if(t.trim())old.setAttribute('data-tip',t.trim());
+      else if(old.tagName==='SPAN'&&old.attributes.length===1){const par=old.parentNode;old.replaceWith(...old.childNodes);par.normalize();lastRange=null}else old.removeAttribute('data-tip');
+      hideTip();touch();return;
+    }
+    if(lastRange.collapsed){alert('請先選取要加上說明的文字。');return}
+    const t=prompt('滑鼠移到這段文字上時要顯示的說明');if(!t||!t.trim())return;
+    const sp=document.createElement('span');sp.setAttribute('data-tip',t.trim());
+    try{lastRange.surroundContents(sp)}catch(err){alert('請選取同一段文字內的範圍（不要跨越段落或項目）。');return}
+    sp.parentNode.normalize();const r=document.createRange();r.selectNodeContents(sp);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);lastRange=r.cloneRange();
+    touch();
+  };
+  buildFmt();
+  // ---- AI chat: circle elements, send the deck and the instruction, apply the answer ----
+  const aiLog=$('aiLog'),aiText=$('aiText');let aiBusy=false,aiLoaded=false;
+  const chatUrl='/api/'+CFG.user+'/decks/'+CFG.slug+'/chat';
+  async function aiLoad(){ // the conversation saved with this deck
+    if(aiLoaded)return;aiLoaded=true;
+    try{const r=await fetch(chatUrl);if(!r.ok)return;const d=await r.json();
+      d.messages.forEach(m=>{const el=say(m.role==='user'?'u':'a',m.content);
+        if(m.changed){const meta=document.createElement('div');meta.className='meta';meta.textContent='已修改第 '+m.changed.split(',').join('、')+' 頁 · '+m.at.slice(0,10);el.appendChild(meta)}});
+    }catch(e){aiLoaded=false}
+  }
+  const PICK_SEL='h1,h2,h3,p,li,blockquote,img,.card,.node,.chip,.num,.kicker,.timeline > div';
+  const targets=()=>[...stage.querySelectorAll('[data-ai-target]')];
+  function aiCtx(){
+    const n=targets().length;
+    $('aiCtx').textContent=n?('第 '+(cur+1)+' 頁，已圈選 '+n+' 個區塊'):('對象：第 '+(cur+1)+' 頁（可在指示中指定其他頁碼）');
+    $('aiUnpick').style.display=n?'':'none';
+  }
+  function unpick(){targets().forEach(e=>e.removeAttribute('data-ai-target'));aiCtx()}
+  function setPick(on){document.body.classList.toggle('pick',on);$('aiPick').classList.toggle('on',on);
+    $('aiPick').textContent=on?'圈選中…（拖曳或點選）':'圈選區塊'}
+  function say(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;aiLog.appendChild(d);aiLog.scrollTop=aiLog.scrollHeight;return d}
+  function aiIntro(){
+    aiLog.textContent='';const t=document.createElement('div');t.className='tip';
+    t.textContent=CFG.ai.length?'告訴我想怎麼改。預設修改目前這一頁；按「圈選區塊」後在頁面上拖曳或點選，可以只改被圈起來的部分；也可以在指示中寫明頁碼，例如「第 2、3 頁」。每次修改都能復原。'
+      :'尚未設定 AI 金鑰。請在終端機執行 npx wrangler secret put OPENAI_API_KEY 後重新整理此頁。';
+    aiLog.appendChild(t);
+  }
+  $('aiProvider').innerHTML='';CFG.ai.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;$('aiProvider').appendChild(o)});
+  if(CFG.ai.length<2)$('aiProvider').disabled=true;
+  $('bAi').onclick=()=>{document.body.classList.toggle('ai');if(!document.body.classList.contains('ai'))setPick(false);else aiLoad();fit();aiCtx();aiText.focus()};
+  $('aiClear').onclick=async()=>{if(!confirm('清除這份簡報的全部對話紀錄？簡報內容不受影響。'))return;
+    try{const r=await fetch(chatUrl,{method:'DELETE'});if(!r.ok)throw new Error('HTTP '+r.status);aiIntro()}catch(err){alert(err.message)}};
+  $('aiClose').onclick=()=>{document.body.classList.remove('ai');setPick(false);fit()};
+  $('aiPick').onclick=()=>setPick(!document.body.classList.contains('pick'));
+  $('aiUnpick').onclick=unpick;
+  // rubber band on the stage while picking
+  let bandStart=null;const band=$('band');
+  view.addEventListener('mousedown',e=>{
+    if(!document.body.classList.contains('pick')||e.button!==0)return;
+    e.preventDefault();bandStart={x:e.clientX,y:e.clientY};
+    Object.assign(band.style,{display:'block',left:e.clientX+'px',top:e.clientY+'px',width:'0px',height:'0px'});
+  },true);
+  addEventListener('mousemove',e=>{
+    if(!bandStart)return;
+    const x=Math.min(e.clientX,bandStart.x),y=Math.min(e.clientY,bandStart.y);
+    Object.assign(band.style,{left:x+'px',top:y+'px',width:Math.abs(e.clientX-bandStart.x)+'px',height:Math.abs(e.clientY-bandStart.y)+'px'});
+  });
+  addEventListener('mouseup',e=>{
+    if(!bandStart)return;
+    const r={l:Math.min(e.clientX,bandStart.x),t:Math.min(e.clientY,bandStart.y),r:Math.max(e.clientX,bandStart.x),b:Math.max(e.clientY,bandStart.y)};
+    bandStart=null;band.style.display='none';
+    const sl=slides()[cur];if(!sl)return;
+    if(!e.shiftKey)targets().forEach(x=>x.removeAttribute('data-ai-target'));
+    let hits=[];
+    if(r.r-r.l<6&&r.b-r.t<6){ // a click: the block under the pointer
+      const el=document.elementFromPoint(e.clientX,e.clientY);const hit=el&&sl.contains(el)&&el.closest(PICK_SEL);
+      if(hit&&sl.contains(hit))hits=[hit];
+    }else{
+      hits=[...sl.querySelectorAll(PICK_SEL)].filter(el=>{
+        const b=el.getBoundingClientRect();if(!b.width||!b.height)return false;
+        const ix=Math.max(0,Math.min(b.right,r.r)-Math.max(b.left,r.l)),iy=Math.max(0,Math.min(b.bottom,r.b)-Math.max(b.top,r.t));
+        return ix*iy>=0.5*b.width*b.height;
+      });
+      hits=hits.filter(el=>!hits.some(o=>o!==el&&o.contains(el))); // keep the outermost
+    }
+    hits.forEach(el=>el.setAttribute('data-ai-target','1'));
+    if(hits.length)setPick(false);aiCtx();
+  });
+  // click must not place a caret or follow links while picking
+  view.addEventListener('click',e=>{if(document.body.classList.contains('pick')){e.preventDefault();e.stopPropagation()}},true);
+  function slideHtml(sl,keepTargets){
+    const c=sl.cloneNode(true);c.classList.remove('on');['aria-label','data-slide','contenteditable'].forEach(a=>c.removeAttribute(a));
+    unmark(c);
+    if(!keepTargets)c.querySelectorAll('[data-ai-target]').forEach(x=>x.removeAttribute('data-ai-target'));
+    return c.outerHTML;
+  }
+  function restore(htmls,at){
+    slides().forEach(x=>x.remove());const tpl=document.createElement('template');tpl.innerHTML=htmls.join('');
+    stage.append(...tpl.content.children);markEditable(true);buildSide();go(at);touch();aiCtx();
+  }
+  async function aiSend(){
+    const text=aiText.value.trim();if(!text||aiBusy||!CFG.ai.length)return;
+    aiBusy=true;$('aiSend').disabled=true;aiText.value='';say('u',text);const wait=say('a','思考中…');
+    const all=slides(),before=all.map(x=>slideHtml(x,false)),at=cur;
+    try{
+      const r=await fetch('/api/'+CFG.user+'/decks/'+CFG.slug+'/ai',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({instruction:text,current:cur+1,slides:all.map((x,i)=>slideHtml(x,i===cur)),provider:$('aiProvider').value})});
+      const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('HTTP '+r.status));
+      wait.textContent=d.reply||(d.changes.length?'已修改。':'沒有修改。');
+      if(d.changes.length){
+        const now=slides();
+        d.changes.forEach(c=>{const tpl=document.createElement('template');tpl.innerHTML=c.html;const node=tpl.content.firstElementChild;
+          if(node&&now[c.slide-1])now[c.slide-1].replaceWith(node)});
+        markEditable(true);buildSide();go(at);touch();
+        const meta=document.createElement('div');meta.className='meta';
+        meta.append('已修改第 '+d.changes.map(c=>c.slide).join('、')+' 頁');
+        const undo=document.createElement('button');undo.textContent='復原';
+        undo.onclick=()=>{restore(before,at);undo.disabled=true;undo.textContent='已復原'};meta.appendChild(undo);wait.appendChild(meta);
+      }
+      if(d.skipped&&d.skipped.length)say('e','有部分修改未套用：'+d.skipped.join('；'));
+      aiCtx();
+    }catch(err){wait.remove();say('e','失敗：'+err.message);aiText.value=text}
+    aiBusy=false;$('aiSend').disabled=false;aiText.focus();
+  }
+  $('aiSend').onclick=aiSend;
+  aiText.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();aiSend()}});
+  aiIntro();
+
+  // ---- HTML source of the current slide (also the easiest surface for browser AI assistants) ----
+  // The source panel shows a live block as <template class="live">raw html</template>,
+  // which is easier to edit than the escaped srcdoc it is stored as.
+  const LIVE_SB='allow-scripts allow-forms allow-pointer-lock',EXT_SB='allow-scripts allow-same-origin allow-forms allow-popups allow-presentation';
+  function cleanHtml(sl){
+    const c=sl.cloneNode(true);c.classList.remove('on');['aria-label','data-slide','contenteditable'].forEach(a=>c.removeAttribute(a));
+    unmark(c);
+    c.querySelectorAll('iframe[srcdoc]').forEach(f=>{
+      const t=document.createElement('template');t.className=f.className||'live';if(f.style.height)t.style.height=f.style.height;
+      t.innerHTML='\n'+f.getAttribute('srcdoc').replace(BR,'').trim()+'\n';f.replaceWith(t);
+    });
+    return c.outerHTML;
+  }
+  function frames(node){
+    node.querySelectorAll('template').forEach(t=>{
+      if(!t.classList.contains('live')){t.remove();return}
+      const f=document.createElement('iframe');f.className=t.className;if(t.style.height)f.style.height=t.style.height;
+      f.setAttribute('sandbox',LIVE_SB);f.setAttribute('loading','lazy');f.setAttribute('srcdoc',withBridge(t.innerHTML));t.replaceWith(f);
+    });
+    node.querySelectorAll('iframe').forEach(f=>{
+      if(f.hasAttribute('srcdoc')){f.setAttribute('sandbox',LIVE_SB);f.removeAttribute('src');return}
+      let u=null;try{u=new URL(f.getAttribute('src')||'')}catch(e){}
+      if(!u||u.protocol!=='https:'||u.host===location.host){f.remove();return}
+      f.setAttribute('sandbox',EXT_SB);f.setAttribute('loading','lazy');
+    });
+  }
+  function loadSrc(){
+    if(!document.body.classList.contains('src'))return;const sl=slides()[cur];if(!sl)return;
+    $('srcTitle').textContent='Slide '+(cur+1)+' HTML';$('srcText').value=cleanHtml(sl);
+  }
+  $('bSrc').onclick=()=>{document.body.classList.toggle('src');loadSrc()};
+  $('srcClose').onclick=()=>document.body.classList.remove('src');
+  // ---- Version snapshots ----
+  const verApi=(m,b)=>fetch('/api/'+CFG.user+'/decks/'+CFG.slug+'/versions',{method:m,headers:{'content-type':'application/json'},body:b?JSON.stringify(b):undefined})
+    .then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j});
+  async function verLoad(){
+    const box=$('verList');box.textContent='載入中…';
+    try{
+      const {versions}=await verApi('GET');box.textContent='';
+      if(!versions.length){box.textContent='目前沒有已儲存的版本。';return}
+      versions.forEach(v=>{
+        const row=document.createElement('div');row.className='v';const d=document.createElement('div');
+        d.textContent=new Date(v.at).toLocaleString('zh-TW',{hour12:false});
+        const sm=document.createElement('small');sm.textContent=(v.note||'版本')+'　'+v.slides+' 頁';d.appendChild(sm);
+        const b=document.createElement('button');b.className='t';b.textContent='還原';
+        b.onclick=async()=>{
+          if(!confirm('把簡報還原到這個版本？目前的內容會先存成一個版本。'))return;
+          b.disabled=true;
+          try{if(dirty)await save();await verApi('POST',{id:v.id});dirty=false;location.reload()}catch(err){b.disabled=false;alert('還原失敗：'+err.message)}
+        };
+        row.append(d,b);box.appendChild(row);
+      });
+    }catch(err){box.textContent='載入失敗：'+err.message}
+  }
+  $('bVer').onclick=()=>{document.body.classList.toggle('ver');if(document.body.classList.contains('ver'))verLoad()};
+  $('verClose').onclick=()=>document.body.classList.remove('ver');
+  $('verSave').onclick=async()=>{try{if(dirty)await save();await verApi('POST',{});verLoad()}catch(err){alert(err.message)}};
+  $('srcApply').onclick=()=>{
+    const tpl=document.createElement('template');tpl.innerHTML=$('srcText').value.trim();
+    const node=tpl.content.firstElementChild;
+    if(!node||tpl.content.children.length!==1||node.tagName!=='SECTION'||!node.classList.contains('slide')){alert('內容必須是一個 <section class="slide">…</section>');return}
+    frames(node);
+    node.querySelectorAll('script,style,object,embed,link,meta,base,form').forEach(e=>e.remove());
+    [node,...node.querySelectorAll('*')].forEach(e=>[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)}));
+    slides()[cur].replaceWith(node);markEditable(true);buildSide();go(cur);touch();loadSrc();
+  };
+  const go0=go;go=function(i){const was=cur;go0(i);if(cur!==was){stopText();selectObj(null)}if(cur!==was)targets().forEach(x=>x.removeAttribute('data-ai-target'));loadSrc();aiCtx()};
+  stage.addEventListener('input',()=>{touch();if(document.activeElement!==$('srcText'))loadSrc()});
+  // Paste as plain text so foreign styles do not leak into the slide.
+  stage.addEventListener('paste',e=>{e.preventDefault();
+    const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+  addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+}
+buildSide();fit();go((parseInt(location.hash.slice(1))||1)-1);
+if(CFG.isOwner&&new URLSearchParams(location.search).has('edit'))setEdit(true);
+</script></body></html>
