@@ -36,12 +36,12 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
   <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss-sna/?edit=1">在 SlideMaker 編輯</a></div></div></article></main>
 <dialog id="dlg"><form method="dialog"><h2>新增簡報</h2><input id="title" placeholder="簡報標題" required>
 <div class="themes"><label><input type="radio" name="tpl" value="ciel" checked><span style="--a:#1f66d6;--s:#dfecfb"><i></i>普羅旺斯藍</span></label><label><input type="radio" name="tpl" value="sable"><span style="--a:#1c1b19;--s:#e9f5f3"><i></i>暖沙</span></label></div>
-<button value="cancel" formnovalidate>取消</button> <button class="primary" value="ok">建立</button></form></dialog>
+<button type="button" onclick="this.closest('dialog').close('cancel')">取消</button> <button class="primary" value="ok">建立</button></form></dialog>
 <dialog id="ren"><form method="dialog"><h2>代號、描述與網址</h2>
 <label>代號（簡報名稱，例如 AISS-SNA）<input id="renName" required maxlength="60" autocomplete="off"></label>
 <label>描述（完整的中文標題或說明）<textarea id="renDesc" rows="3" maxlength="300"></textarea></label>
 <div class="urls"><div>平台網址　<code id="renUrl"></code></div><div>GitHub 網址　<code id="renPub"></code></div><div class="note" id="renNote"></div></div>
-<button value="cancel" formnovalidate>取消</button> <button class="primary" value="ok" id="renOk">儲存</button></form></dialog>
+<button type="button" onclick="this.closest('dialog').close('cancel')">取消</button> <button class="primary" value="ok" id="renOk">儲存</button></form></dialog>
 <!--<script>
 const user="jirlong";
 const api=(m,p,b)=>fetch('/api/'+user+'/decks'+p,{method:m,headers:{'content-type':'application/json'},body:b?JSON.stringify(b):undefined}).then(async r=>{if(!r.ok)throw new Error((await r.json()).error||r.status);return r.json()});
