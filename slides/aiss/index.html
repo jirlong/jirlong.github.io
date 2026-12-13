@@ -43,16 +43,11 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
 </style></head><body>
 <header><h1>jirlong 的簡報</h1><span class="count">共 3 份</span><span class="sp"></span>
 <a class="btn" href="https://slides.ntujour.org/jirlong/?edit=1">在 SlideMaker 管理</a></header>
-<main><nav class="crumb"><a id="crumbHome" data-folder="" href="../">← 所有簡報</a><i>／</i><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3a1.5 1.5 0 0 1 1.1.5L11.3 7h8.2A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg><b>AISS</b><span>3 份</span></nav><div class="grid"><article class="deck" data-pub="draft" data-slug="aiss01-from-llm-to-agents" data-name="AISS01-From LLM to Agents" data-desc="" data-in="AISS" data-live="0">
+<main><nav class="crumb"><a id="crumbHome" data-folder="" href="../">← 所有簡報</a><i>／</i><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3a1.5 1.5 0 0 1 1.1.5L11.3 7h8.2A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg><b>AISS</b><span>2 份</span></nav><div class="grid"><article class="deck" data-pub="draft" data-slug="aiss01-from-llm-to-agents" data-name="AISS01-From LLM to Agents" data-desc="" data-in="AISS" data-live="0">
   <a class="thumb" href="./aiss01-from-llm-to-agents/"><iframe src="./aiss01-from-llm-to-agents/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
   <div class="info"><a class="t" href="./aiss01-from-llm-to-agents/">AISS01-From LLM to Agents</a>
   <div class="m">32 頁 · 2026-12-13</div>
   <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss01-from-llm-to-agents/?edit=1">在 SlideMaker 編輯</a></div></div></article>
-<article class="deck" data-pub="draft" data-slug="aiss-sna" data-name="AISS-SNA" data-desc="社會網絡分析入門：立委共同提案與營利事業政治獻金" data-in="AISS" data-live="0">
-  <a class="thumb" href="./aiss-sna/"><iframe src="./aiss-sna/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
-  <div class="info"><a class="t" href="./aiss-sna/">AISS-SNA</a><div class="desc">社會網絡分析入門：立委共同提案與營利事業政治獻金</div>
-  <div class="m">44 頁 · 2026-12-13</div>
-  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss-sna/?edit=1">在 SlideMaker 編輯</a></div></div></article>
 <article class="deck" data-pub="draft" data-slug="aiss02-using-ai-agents" data-name="AISS02-Using-AI-Agents" data-desc="" data-in="AISS" data-live="0">
   <a class="thumb" href="./aiss02-using-ai-agents/"><iframe src="./aiss02-using-ai-agents/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
   <div class="info"><a class="t" href="./aiss02-using-ai-agents/">AISS02-Using-AI-Agents</a>
@@ -65,7 +60,7 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
 <label>代號（簡報名稱，例如 AISS-SNA）<input id="renName" required maxlength="60" autocomplete="off"></label>
 <label>描述（完整的中文標題或說明）<textarea id="renDesc" rows="3" maxlength="300"></textarea></label>
 <label>資料夾（選現有的，或輸入新名稱建立；留空為未分類）<input id="renFolder" list="renFolders" maxlength="40" autocomplete="off"></label>
-<datalist id="renFolders"><option value="AISS"></datalist>
+<datalist id="renFolders"><option value="AISS"><option value="AISS-Topics"></datalist>
 <div class="urls"><div>平台網址　<code id="renUrl"></code></div><div>GitHub 網址　<code id="renPub"></code></div><div class="note" id="renNote"></div></div>
 <button type="button" onclick="this.closest('dialog').close('cancel')">取消</button> <button class="primary" value="ok" id="renOk">儲存</button></form></dialog>
 <!--<script>
@@ -81,7 +76,7 @@ async function copyLink(b){
   const t=b.textContent;b.textContent=b.dataset.stale==='1'?'已複製（公開版本較舊）':'已複製';setTimeout(()=>{b.textContent=t},1800);
 }
 // name, description and the addresses that follow from the name
-const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss01-from-llm-to-agents","aiss-sna","aiss02-using-ai-agents"];let renFor=null;
+const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss-sna","aiss01-from-llm-to-agents","aiss02-using-ai-agents"];let renFor=null;
 const slugOf=n=>n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 function renPreview(){
   const s=slugOf(document.getElementById('renName').value),old=renFor.dataset.slug,note=document.getElementById('renNote');
