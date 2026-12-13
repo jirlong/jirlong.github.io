@@ -29,11 +29,11 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
 </style></head><body>
 <header><h1>jirlong 的簡報</h1><span class="count">共 1 份</span><span class="sp"></span>
 <a class="btn" href="https://slides.ntujour.org/jirlong/?edit=1">在 SlideMaker 管理</a></header>
-<main><article class="deck" data-slug="deck-0w04" data-name="社會網絡分析入門：立委共同提案與營利事業政治獻金" data-desc="" data-live="0">
-  <a class="thumb" href="./deck-0w04/"><iframe src="./deck-0w04/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
-  <div class="info"><a class="t" href="./deck-0w04/">社會網絡分析入門：立委共同提案與營利事業政治獻金</a>
+<main><article class="deck" data-slug="aiss-sna" data-name="AISS-SNA" data-desc="社會網絡分析入門：立委共同提案與營利事業政治獻金" data-live="0">
+  <a class="thumb" href="./aiss-sna/"><iframe src="./aiss-sna/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
+  <div class="info"><a class="t" href="./aiss-sna/">AISS-SNA</a><div class="desc">社會網絡分析入門：立委共同提案與營利事業政治獻金</div>
   <div class="m">44 頁 · 2026-12-13</div>
-  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/deck-0w04/?edit=1">在 SlideMaker 編輯</a></div></div></article></main>
+  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss-sna/?edit=1">在 SlideMaker 編輯</a></div></div></article></main>
 <dialog id="dlg"><form method="dialog"><h2>新增簡報</h2><input id="title" placeholder="簡報標題" required>
 <div class="themes"><label><input type="radio" name="tpl" value="ciel" checked><span style="--a:#1f66d6;--s:#dfecfb"><i></i>普羅旺斯藍</span></label><label><input type="radio" name="tpl" value="sable"><span style="--a:#1c1b19;--s:#e9f5f3"><i></i>暖沙</span></label></div>
 <button value="cancel" formnovalidate>取消</button> <button class="primary" value="ok">建立</button></form></dialog>
@@ -55,7 +55,7 @@ async function copyLink(b){
   const t=b.textContent;b.textContent=b.dataset.stale==='1'?'已複製（公開版本較舊）':'已複製';setTimeout(()=>{b.textContent=t},1800);
 }
 // name, description and the addresses that follow from the name
-const ren=document.getElementById('ren'),PAGES="",SLUGS=["deck-0w04"];let renFor=null;
+const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss-sna"];let renFor=null;
 const slugOf=n=>n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 function renPreview(){
   const s=slugOf(document.getElementById('renName').value),old=renFor.dataset.slug,note=document.getElementById('renNote');
