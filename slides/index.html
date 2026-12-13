@@ -34,11 +34,11 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
 </style></head><body>
 <header><h1>jirlong 的簡報</h1><span class="count">共 2 份</span><span class="sp"></span>
 <a class="btn" href="https://slides.ntujour.org/jirlong/?edit=1">在 SlideMaker 管理</a></header>
-<main><details class="folder" open data-folder="AISS"><summary>AISS<span>2 份</span></summary><div class="grid"><article class="deck" data-pub="draft" data-slug="aiss" data-name="AISS｜從大型語言模型到代理" data-desc="" data-in="AISS" data-live="0">
-  <a class="thumb" href="./aiss/aiss/"><iframe src="./aiss/aiss/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
-  <div class="info"><a class="t" href="./aiss/aiss/">AISS｜從大型語言模型到代理</a>
+<main><details class="folder" open data-folder="AISS"><summary>AISS<span>2 份</span></summary><div class="grid"><article class="deck" data-pub="draft" data-slug="aiss01-from-llm-to-agents" data-name="AISS01-From LLM to Agents" data-desc="" data-in="AISS" data-live="0">
+  <a class="thumb" href="./aiss/aiss01-from-llm-to-agents/"><iframe src="./aiss/aiss01-from-llm-to-agents/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
+  <div class="info"><a class="t" href="./aiss/aiss01-from-llm-to-agents/">AISS01-From LLM to Agents</a>
   <div class="m">32 頁 · 2026-12-13</div>
-  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss/?edit=1">在 SlideMaker 編輯</a></div></div></article>
+  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss01-from-llm-to-agents/?edit=1">在 SlideMaker 編輯</a></div></div></article>
 <article class="deck" data-pub="draft" data-slug="aiss-sna" data-name="AISS-SNA" data-desc="社會網絡分析入門：立委共同提案與營利事業政治獻金" data-in="AISS" data-live="0">
   <a class="thumb" href="./aiss/aiss-sna/"><iframe src="./aiss/aiss-sna/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
   <div class="info"><a class="t" href="./aiss/aiss-sna/">AISS-SNA</a><div class="desc">社會網絡分析入門：立委共同提案與營利事業政治獻金</div>
@@ -67,7 +67,7 @@ async function copyLink(b){
   const t=b.textContent;b.textContent=b.dataset.stale==='1'?'已複製（公開版本較舊）':'已複製';setTimeout(()=>{b.textContent=t},1800);
 }
 // name, description and the addresses that follow from the name
-const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss","aiss-sna"];let renFor=null;
+const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss01-from-llm-to-agents","aiss-sna"];let renFor=null;
 const slugOf=n=>n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 function renPreview(){
   const s=slugOf(document.getElementById('renName').value),old=renFor.dataset.slug,note=document.getElementById('renNote');
