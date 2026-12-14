@@ -93,7 +93,7 @@ async function copyLink(b){
   toast(b.dataset.ai?'已複製 AI 連結，貼給 Claude 或 ChatGPT 即可請它修改這份簡報。':b.dataset.stale==='1'?'已複製公開連結。提醒：公開版本比平台上的舊，按「更新發布版」可更新。':'已複製公開連結。',b.dataset.stale==='1'&&!b.dataset.ai?'warn':'');
 }
 // name, description and the addresses that follow from the name
-const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss02-using-ai-agents","aiss01-from-llm-to-agents","aiss-sna"];let renFor=null;
+const ren=document.getElementById('ren'),PAGES="",SLUGS=["using-ai-agents","aiss01-from-llm-to-agents","aiss-sna"];let renFor=null;
 const slugOf=n=>n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 function renPreview(){
   const s=slugOf(document.getElementById('renName').value),old=renFor.dataset.slug,note=document.getElementById('renNote');
