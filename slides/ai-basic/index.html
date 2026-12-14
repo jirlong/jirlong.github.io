@@ -54,16 +54,16 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
 </style></head><body>
 <header><h1>jirlong 的簡報</h1><span class="count">共 3 份</span><span class="sp"></span>
 <a class="btn" href="https://slides.ntujour.org/jirlong/?edit=1">在 SlideMaker 管理</a></header>
-<main><nav class="crumb"><a id="crumbHome" data-folder="" href="../">← 所有簡報</a><i>／</i><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3a1.5 1.5 0 0 1 1.1.5L11.3 7h8.2A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg><b>AI-Basic</b><span>2 份</span></nav><div class="grid"><article class="deck" data-pub="draft" data-slug="using-ai-agents" data-name="Using-AI-Agents" data-desc="" data-in="AI-Basic" data-live="0">
+<main><nav class="crumb"><a id="crumbHome" data-folder="" href="../">← 所有簡報</a><i>／</i><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3a1.5 1.5 0 0 1 1.1.5L11.3 7h8.2A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg><b>AI-Basic</b><span>2 份</span></nav><div class="grid"><article class="deck" data-pub="draft" data-slug="from-llm-to-agents" data-name="From LLM to Agents" data-desc="" data-in="AI-Basic" data-live="0">
+  <a class="thumb" href="../from-llm-to-agents/"><iframe src="../from-llm-to-agents/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
+  <div class="info"><div class="head"><a class="t" href="../from-llm-to-agents/">From LLM to Agents</a></div>
+  <div class="m">32 頁 · 2026-12-14</div>
+  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/from-llm-to-agents/?edit=1">在 SlideMaker 編輯</a></div></div></article>
+<article class="deck" data-pub="draft" data-slug="using-ai-agents" data-name="Using-AI-Agents" data-desc="" data-in="AI-Basic" data-live="0">
   <a class="thumb" href="../using-ai-agents/"><iframe src="../using-ai-agents/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
   <div class="info"><div class="head"><a class="t" href="../using-ai-agents/">Using-AI-Agents</a></div>
   <div class="m">41 頁 · 2026-12-14</div>
-  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/using-ai-agents/?edit=1">在 SlideMaker 編輯</a></div></div></article>
-<article class="deck" data-pub="draft" data-slug="aiss01-from-llm-to-agents" data-name="AISS01-From LLM to Agents" data-desc="" data-in="AI-Basic" data-live="0">
-  <a class="thumb" href="../aiss01-from-llm-to-agents/"><iframe src="../aiss01-from-llm-to-agents/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
-  <div class="info"><div class="head"><a class="t" href="../aiss01-from-llm-to-agents/">AISS01-From LLM to Agents</a></div>
-  <div class="m">32 頁 · 2026-12-13</div>
-  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss01-from-llm-to-agents/?edit=1">在 SlideMaker 編輯</a></div></div></article></div></main>
+  <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/using-ai-agents/?edit=1">在 SlideMaker 編輯</a></div></div></article></div></main>
 <dialog id="dlg"><form method="dialog"><h2>新增簡報</h2><input id="title" placeholder="簡報標題" required>
 <div class="themes"><label><input type="radio" name="tpl" value="ciel" checked><span style="--a:#1f66d6;--s:#dfecfb"><i></i>普羅旺斯藍</span></label><label><input type="radio" name="tpl" value="sable"><span style="--a:#1c1b19;--s:#e9f5f3"><i></i>暖沙</span></label></div>
 <button type="button" onclick="this.closest('dialog').close('cancel')">取消</button> <button class="primary" value="ok">建立</button></form></dialog>
@@ -98,7 +98,7 @@ async function copyLink(b){
   toast(b.dataset.ai?'已複製 AI 連結，貼給 Claude 或 ChatGPT 即可請它修改這份簡報。':b.dataset.stale==='1'?'已複製公開連結。提醒：公開版本比平台上的舊，按「更新發布版」可更新。':'已複製公開連結。',b.dataset.stale==='1'&&!b.dataset.ai?'warn':'');
 }
 // name, description and the addresses that follow from the name
-const ren=document.getElementById('ren'),PAGES="",SLUGS=["using-ai-agents","aiss01-from-llm-to-agents","aiss-sna"];let renFor=null;
+const ren=document.getElementById('ren'),PAGES="",SLUGS=["from-llm-to-agents","using-ai-agents","aiss-sna"];let renFor=null;
 const slugOf=n=>n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 function renPreview(){
   const s=slugOf(document.getElementById('renName').value),old=renFor.dataset.slug,note=document.getElementById('renNote');
