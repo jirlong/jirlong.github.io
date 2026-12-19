@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Using-AI-Agents · SlideMaker</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201024%201024%22%20width%3D%221024%22%20height%3D%221024%22%3E%3Crect%20width%3D%221024%22%20height%3D%221024%22%20rx%3D%22200%22%20fill%3D%22%23f5f5f3%22%2F%3E%3Cg%3E%3Cpolygon%20points%3D%22575.5%2C541.3%20854.8%2C702.6%20854.8%2C243.2%20575.5%2C81.9%22%20fill%3D%22%23bdbdbd%22%2F%3E%3Cpolygon%20points%3D%22643.2%2C336.1%20795.6%2C424%20795.6%2C253%20643.2%2C165%22%20fill%3D%22%230a0a0a%22%2F%3E%3Cpolygon%20points%3D%22643.2%2C336.1%20600.9%2C360.5%20592.7%2C365.6%20584.7%2C371.4%20576.8%2C377.9%20569%2C385%20561.4%2C392.7%20553.8%2C401%20546.3%2C409.8%20538.9%2C419%20531.6%2C428.8%20524.3%2C438.9%20517.1%2C449.5%20509.8%2C460.4%20502.6%2C471.6%20495.4%2C483.1%20488.2%2C494.8%20481%2C506.8%20473.8%2C518.9%20466.5%2C531.2%20459.1%2C543.6%20451.7%2C556.1%20444.2%2C568.6%20436.6%2C581.2%20428.9%2C593.7%20421.1%2C606.2%20413.1%2C618.6%20405.1%2C630.8%20396.8%2C642.9%20388.5%2C654.8%20379.9%2C666.5%20371.1%2C677.9%20362.2%2C689%20353%2C699.8%20343.6%2C710.2%20334%2C720.2%20324.2%2C729.8%20314%2C738.9%20303.7%2C747.5%20293%2C755.6%20282%2C763.1%20270.7%2C770%20169.2%2C828.7%20169.2%2C793.5%20270.7%2C734.9%20282%2C727.9%20293%2C720.4%20303.7%2C712.3%20314%2C703.7%20324.2%2C694.6%20334%2C685%20343.6%2C675%20353%2C664.6%20362.2%2C653.8%20371.1%2C642.7%20379.9%2C631.3%20388.5%2C619.6%20396.8%2C607.7%20405.1%2C595.6%20413.1%2C583.4%20421.1%2C571%20428.9%2C558.5%20436.6%2C546%20444.2%2C533.5%20451.7%2C520.9%20459.1%2C508.4%20466.5%2C496%20473.8%2C483.7%20481%2C471.6%20488.2%2C459.6%20495.4%2C447.9%20502.6%2C436.4%20509.8%2C425.2%20517.1%2C414.3%20524.3%2C403.7%20531.6%2C393.6%20538.9%2C383.9%20546.3%2C374.6%20553.8%2C365.8%20561.4%2C357.5%20569%2C349.8%20576.8%2C342.7%20584.7%2C336.2%20592.7%2C330.4%20600.9%2C325.3%20643.2%2C300.9%22%20fill%3D%22%230a0a0a%22%2F%3E%3Cpolygon%20points%3D%22643.2%2C336.1%20600.9%2C360.5%20592.7%2C365.6%20584.7%2C371.4%20576.8%2C377.9%20569%2C385%20561.4%2C392.7%20553.8%2C401%20546.3%2C409.8%20538.9%2C419%20531.6%2C428.8%20524.3%2C438.9%20517.1%2C449.5%20509.8%2C460.4%20502.6%2C471.6%20495.4%2C483.1%20488.2%2C494.8%20481%2C506.8%20473.8%2C518.9%20466.5%2C531.2%20459.1%2C543.6%20451.7%2C556.1%20444.2%2C568.6%20436.6%2C581.2%20428.9%2C593.7%20421.1%2C606.2%20413.1%2C618.6%20405.1%2C630.8%20396.8%2C642.9%20388.5%2C654.8%20379.9%2C666.5%20371.1%2C677.9%20362.2%2C689%20353%2C699.8%20343.6%2C710.2%20334%2C720.2%20324.2%2C729.8%20314%2C738.9%20303.7%2C747.5%20293%2C755.6%20282%2C763.1%20270.7%2C770%20169.2%2C828.7%20321.5%2C916.7%20423.1%2C858%20434.4%2C851.1%20445.4%2C843.6%20456%2C835.5%20466.4%2C826.9%20476.5%2C817.8%20486.4%2C808.2%20496%2C798.2%20505.4%2C787.7%20514.6%2C777%20523.5%2C765.8%20532.3%2C754.4%20540.8%2C742.8%20549.2%2C730.9%20557.4%2C718.8%20565.5%2C706.5%20573.5%2C694.2%20581.3%2C681.7%20589%2C669.2%20596.6%2C656.6%20604.1%2C644.1%20611.5%2C631.6%20618.8%2C619.2%20626.1%2C606.9%20633.4%2C594.7%20640.6%2C582.8%20647.8%2C571%20655%2C559.5%20662.2%2C548.3%20669.4%2C537.4%20676.7%2C526.9%20684%2C516.7%20691.3%2C507%20698.7%2C497.7%20706.2%2C489%20713.7%2C480.7%20721.4%2C473%20729.2%2C465.9%20737%2C459.4%20745.1%2C453.6%20753.3%2C448.5%20795.6%2C424%22%20fill%3D%22%23fcc10a%22%2F%3E%3Cpolygon%20points%3D%22795.6%2C388.8%20753.3%2C413.3%20745.1%2C418.4%20737%2C424.2%20729.2%2C430.7%20721.4%2C437.8%20713.7%2C445.5%20706.2%2C453.8%20698.7%2C462.5%20691.3%2C471.8%20684%2C481.6%20676.7%2C491.7%20669.4%2C502.2%20662.2%2C513.1%20655%2C524.3%20647.8%2C535.8%20640.6%2C547.6%20633.4%2C559.6%20626.1%2C571.7%20618.8%2C584%20611.5%2C596.4%20604.1%2C608.9%20596.6%2C621.4%20589%2C634%20581.3%2C646.5%20573.5%2C659%20565.5%2C671.3%20557.4%2C683.6%20549.2%2C695.7%20540.8%2C707.6%20532.3%2C719.3%20523.5%2C730.7%20514.6%2C741.8%20505.4%2C752.6%20496%2C763%20486.4%2C773%20476.5%2C782.6%20466.4%2C791.7%20456%2C800.3%20445.4%2C808.4%20434.4%2C815.9%20423.1%2C822.8%20321.5%2C881.5%20321.5%2C942.1%20423.1%2C883.4%20434.4%2C876.5%20445.4%2C869%20456%2C860.9%20466.4%2C852.3%20476.5%2C843.2%20486.4%2C833.6%20496%2C823.6%20505.4%2C813.2%20514.6%2C802.4%20523.5%2C791.3%20532.3%2C779.9%20540.8%2C768.2%20549.2%2C756.3%20557.4%2C744.2%20565.5%2C731.9%20573.5%2C719.6%20581.3%2C707.1%20589%2C694.6%20596.6%2C682%20604.1%2C669.5%20611.5%2C657%20618.8%2C644.6%20626.1%2C632.3%20633.4%2C620.2%20640.6%2C608.2%20647.8%2C596.4%20655%2C584.9%20662.2%2C573.7%20669.4%2C562.8%20676.7%2C552.3%20684%2C542.2%20691.3%2C532.4%20698.7%2C523.2%20706.2%2C514.4%20713.7%2C506.1%20721.4%2C498.4%20729.2%2C491.3%20737%2C484.8%20745.1%2C479%20753.3%2C473.9%20795.6%2C449.4%22%20fill%3D%22%230a0a0a%22%2F%3E%3Cpolygon%20points%3D%22169.2%2C854.1%20321.5%2C942.1%20321.5%2C916.7%20169.2%2C828.7%22%20fill%3D%22%230a0a0a%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet"><style>
+<title>Using-AI-Agents · SlideMaker</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201024%201024%22%20width%3D%221024%22%20height%3D%221024%22%3E%3Crect%20x%3D%2232.0%22%20y%3D%2232.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%2356a7da%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3Crect%20x%3D%2232.0%22%20y%3D%22576.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3Crect%20x%3D%22576.0%22%20y%3D%2232.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%23f4d793%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3Crect%20x%3D%22576.0%22%20y%3D%22576.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%23c3c6cb%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3C%2Fsvg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet"><style>
 :root{--ink:#0b1533;--muted:#4a5672;--line:#c9d2e0;--bg:#f5f7fa;--accent:#1f66d6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Helvetica Neue",Helvetica,"PingFang TC",Arial,sans-serif}
@@ -11,11 +11,11 @@ input,select{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;bord
 
 .theme-ciel{--s-bg:#f5f7fa;--s-raised:#ffffff;--s-sunk:#e8edf4;--s-line:#c9d2e0;--s-ink:#0b1533;--s-muted:#4a5672;--s-accent:#000091;--s-fill:#1f66d6;--s-onfill:#ffffff;--s-soft:#dfecfb;--s-mark:#ffe03a;--s-markpale:#fff6c2;--s-alt:#c8000d;--s-mark2:#a9efc5;--s-mark3:#ffc4d2;--s-cover:#1f66d6;--s-oncover:#ffffff;--s-section:#ffe03a;--s-onsection:#0b1533;--s-c1:#1f66d6;--s-c2:#c8000d;--s-c3:#c28600;--s-c4:#0b7a75;--s-c5:#6a3fb5;--s-c6:#4a5672}
 .theme-sable{--s-bg:#ffffff;--s-raised:#ffffff;--s-sunk:#f0eee9;--s-line:#e4e2dc;--s-ink:#1c1b19;--s-muted:#6f6c66;--s-accent:#0b6b63;--s-fill:#1c1b19;--s-onfill:#ffffff;--s-soft:#e9f5f3;--s-mark:#ffe08a;--s-markpale:#fdf3ea;--s-alt:#b4530f;--s-mark2:#bfe8d2;--s-mark3:#f6c9c0;--s-cover:#1c1b19;--s-oncover:#ffffff;--s-section:#ffe08a;--s-onsection:#1c1b19;--s-c1:#0b6b63;--s-c2:#b4530f;--s-c3:#a07c00;--s-c4:#3b5ba9;--s-c5:#8a3f6f;--s-c6:#6f6c66}
-.slide{position:relative;isolation:isolate;width:1280px;height:720px;box-sizing:border-box;padding:40px 140px 36px;
+.slide{position:relative;isolation:isolate;width:1280px;height:720px;box-sizing:border-box;padding:var(--s-top,40px) var(--s-side,140px) var(--s-bottom,36px);
   background:var(--s-bg);color:var(--s-ink);overflow:hidden;display:flex;flex-direction:column;justify-content:safe center;
   --s-sans:"Helvetica Neue",Helvetica,Arial,"Noto Sans TC","PingFang TC",sans-serif;
   --s-serif:"Times New Roman",Times,"Songti TC","Noto Serif TC",PMingLiU,"BiauKai TC",DFKai-SB,serif;
-  font-family:var(--s-sans);font-size:24px;line-height:1.55;font-weight:400}
+  font-family:var(--s-sans);font-size:var(--s-body,24px);line-height:1.55;font-weight:400}
 /* Reading in serif: a reader's choice on the deck page (button 襯線 or T), kept in the browser, never
    saved in the deck and off while editing. Body text turns serif; titles stay sans-serif. Latin
    letters come from the first font of each list and Chinese falls through to the next ones. */
@@ -27,32 +27,42 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide ul,.slide ol{margin:0 0 12px;padding-left:1.2em}
 .slide li{margin-bottom:8px}
 .slide li::marker{color:var(--s-accent)}
-.slide a{color:var(--s-accent)}
+.slide a{color:var(--s-link,var(--s-accent))}
+.slide a[href]{text-decoration-line:var(--s-linkline,underline);text-decoration-color:var(--s-rule,currentColor)}
+.slide a[href]:hover{color:var(--s-linkhc,var(--s-link,var(--s-accent)));text-decoration-line:var(--s-linkhover,underline)}
 
 /* question bubble + reply */
 .slide > h2{align-self:flex-end;max-width:92%;margin:0 0 22px;padding:8px 22px;border-radius:14px;
-  background:var(--s-sunk);font-size:32px;line-height:1.3;font-weight:700}
+  background:var(--s-titlebg,var(--s-sunk));color:var(--s-title,inherit);font-size:var(--s-h2,32px);line-height:1.3;font-weight:var(--s-titlewt,700)}
 
 /* small text: explanatory text is read from the back of a classroom, so nothing but the
    source line (.cite) goes below 22px */
-.slide .kicker{font-size:22px;letter-spacing:2px;font-weight:500;color:var(--s-accent);margin-bottom:10px}
+.slide .kicker{font-size:var(--s-small,22px);letter-spacing:2px;font-weight:500;color:var(--s-accent);margin-bottom:10px}
 .slide .cite{color:var(--s-muted);font-size:17px}
-.slide .meta{color:var(--s-muted);font-size:22px}
+.slide .meta{color:var(--s-foot,var(--s-muted));font-size:var(--s-small,22px)}
 .slide .mark{background:linear-gradient(transparent 58%,var(--s-mark) 58%);font-weight:700}
 .slide blockquote,.slide .quote{font-family:Georgia,"Times New Roman","Noto Serif TC",serif;font-style:italic;
-  border-left:5px solid var(--s-accent);padding:2px 0 2px 18px;margin:12px 0}
+  border-left:5px solid var(--s-rule,var(--s-accent));padding:2px 0 2px 18px;margin:12px 0}
 
 /* two columns */
 .slide .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .slide .cols.three{grid-template-columns:repeat(3,1fr)}
 .slide .card{border-radius:12px;padding:16px 20px;background:var(--s-raised);border:1px solid var(--s-line)}
-.slide .card h3{margin:0 0 6px;font-size:24px;font-weight:700;color:var(--s-accent)}
-.slide .card p{margin:0 0 8px;font-size:22px}
-.slide .shape{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:var(--s-fill);color:var(--s-onfill);font-size:22px;line-height:1.35}
+.slide .card h3{margin:0 0 6px;font-size:var(--s-body,24px);font-weight:var(--s-subwt,700);color:var(--s-cardtitle,var(--s-accent))}
+.slide .card p{margin:0 0 8px;font-size:var(--s-small,22px)}
+.slide .shape{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:var(--s-fill);color:var(--s-onfill);font-size:var(--s-small,22px);line-height:1.35}
 .slide .shape.round{border-radius:50%}
-.slide .shape.ln{padding:0;height:14px;color:var(--s-ink);background:linear-gradient(currentColor,currentColor) left center/100% 3px no-repeat}
-.slide .shape.ln.arrow{background-size:calc(100% - 10px) 3px}
-.slide .shape.ln.arrow::after{content:"";position:absolute;right:0;top:50%;translate:0 -50%;border:7px solid transparent;border-left:13px solid currentColor;border-right:0}
+.slide .shape.ln{--w:3px;--hl:13px;--hh:7px;padding:0;height:14px;color:var(--s-ink);border:0;background:linear-gradient(currentColor,currentColor) left center/100% var(--w) no-repeat}
+.slide .shape.ln.thin{--w:1.5px;--hl:10px;--hh:5px}
+.slide .shape.ln.thick{--w:6px;--hl:20px;--hh:11px}
+.slide .shape.ln.dash{background-image:repeating-linear-gradient(90deg,currentColor 0 calc(var(--w)*3),transparent 0 calc(var(--w)*5))}
+.slide .shape.ln.arrow{background-size:calc(100% - var(--hl) + 3px) var(--w)}
+.slide .shape.ln.arrow2{background-position:right center;background-size:calc(100% - var(--hl) + 3px) var(--w)}
+.slide .shape.ln.arrow.arrow2{background-position:center;background-size:calc(100% - var(--hl)*2 + 6px) var(--w)}
+.slide .shape.ln.arrow::after,.slide .shape.ln.arrow2::before{content:"";position:absolute;top:50%;translate:0 -50%;border:var(--hh) solid transparent}
+.slide .shape.ln.arrow::after{right:0;border-left:var(--hl) solid currentColor;border-right:0}
+.slide .shape.ln.arrow2::before{left:0;border-right:var(--hl) solid currentColor;border-left:0}
+.slide .shape.ln:is(.c1,.c2,.c3,.c4,.c5,.c6){color:var(--c)}
 .slide .card.fill{background:var(--s-fill);color:var(--s-onfill);border-color:transparent}
 .slide .card.fill h3{color:var(--s-onfill)}
 .slide .card.soft{background:var(--s-soft);border-color:transparent}
@@ -60,12 +70,13 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide .card.warm h3{color:var(--s-alt)}
 
 /* tables: a real <table>; rules above the header, below it and at the end, after academic tables */
-.slide table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:22px;line-height:1.4;font-variant-numeric:tabular-nums;
+.slide table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:var(--s-table,var(--s-small,22px));line-height:1.4;font-variant-numeric:tabular-nums;
   border-top:2.5px solid var(--s-ink);border-bottom:2.5px solid var(--s-ink)}
 .slide th,.slide td{padding:9px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--s-line);min-width:2em;height:1.4em}
-.slide th{font-weight:700}
-.slide thead th{background:var(--s-sunk);border-bottom:1.5px solid var(--s-ink);vertical-align:bottom}
-.slide tbody th{color:var(--s-accent)}
+.slide td{color:var(--s-tdfg,inherit)}
+.slide th{font-weight:var(--s-thwt,700)}
+.slide thead th{background:var(--s-thbg,var(--s-sunk));color:var(--s-thfg,inherit);border-bottom:1.5px solid var(--s-ink);vertical-align:bottom}
+.slide tbody th{color:var(--s-rowhead,var(--s-accent))}
 .slide tbody tr:last-child > *,.slide table > tr:last-child > *{border-bottom:0}
 .slide tfoot td,.slide tfoot th{border-top:1.5px solid var(--s-ink);border-bottom:0;font-weight:700}
 .slide caption{caption-side:bottom;text-align:left;padding-top:8px;color:var(--s-muted);font-size:17px}
@@ -74,7 +85,9 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide table.striped tbody tr:nth-child(even){background:color-mix(in srgb,var(--s-sunk) 60%,transparent)}
 .slide table.lines th,.slide table.lines td{border:1px solid var(--s-line)}
 .slide table.compact th,.slide table.compact td{padding:4px 12px}
-.slide table.fit{width:auto}
+.slide table.fit{width:auto;align-self:flex-start}
+/* column widths set by hand live in a <colgroup>; the table then keeps them whatever the cells hold */
+.slide table:has(> colgroup):not(.fit){table-layout:fixed}
 .slide tr.hl > *,.slide td.hl,.slide th.hl{background:var(--s-markpale)}
 
 /* timeline */
@@ -82,7 +95,7 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide .timeline > div{border-top:4px solid var(--s-ink);padding-top:12px;position:relative}
 .slide .timeline > div::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--s-ink)}
 .slide .timeline b{display:block;line-height:1.3;margin-bottom:6px}
-.slide .timeline span{display:block;font-size:22px;line-height:1.4;color:var(--s-muted)}
+.slide .timeline span{display:block;font-size:var(--s-small,22px);line-height:1.4;color:var(--s-muted)}
 .slide .timeline span + span{margin-top:10px}
 
 /* flow diagram and chips */
@@ -103,47 +116,75 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide.cover h1{font-size:60px;line-height:1.2;font-weight:500;margin:0 0 18px;max-width:920px}
 .slide.cover .kicker{color:var(--s-oncover)}
 .slide.cover .by{font-size:28px;margin:0}
-.slide.cover .src{font-size:22px;opacity:.85;margin:26px 0 0}
+.slide.cover .src{font-size:var(--s-small,22px);opacity:.85;margin:26px 0 0}
 
 /* section opener */
 .slide.section{background:var(--s-section);color:var(--s-onsection)}
-.slide.section .num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:190px;line-height:1;margin:0 0 4px;font-variant-numeric:lining-nums}
-.slide.section .num::after{content:"";display:block;width:120px;height:8px;background:var(--s-accent);margin-top:14px}
-.slide.section > h2{align-self:flex-start;background:none;padding:0;font-size:60px;font-weight:500;margin:18px 0 8px}
+/* the big number is a heavy sans-serif in a tint close to the page: there to be noticed, not read */
+.slide.section .num{font-family:"Helvetica Neue",Helvetica,"Arial Black",Arial,sans-serif;font-weight:900;font-size:var(--s-secnumsz,200px);line-height:1;letter-spacing:-6px;margin:0 0 4px;
+  font-variant-numeric:lining-nums;color:var(--s-secnum,color-mix(in srgb,var(--s-onsection) 16%,var(--s-section)))}
+.slide.section .num::after{content:"";display:block;width:120px;height:8px;background:var(--s-secbar,var(--s-accent));margin-top:14px}
+.slide.section > h2{align-self:flex-start;background:var(--s-sectitlebg,none);color:var(--s-sectitle,inherit);padding:0;font-size:var(--s-sech2,60px);font-weight:500;margin:18px 0 8px}
 .slide img{max-width:100%;max-height:100%}
 
 /* ---- design system ----
    Text roles: .slide > h2 page title, h3 subtitle, .kicker eyebrow, .note remark, .cite source.
    Ordered block colours: c1..c6 on a .card, .box, .node, .chip, .shape or table cell give a pale fill
    and a border of the same hue; add .solid for a full fill or .line for the border alone. */
-.slide h3{margin:0 0 8px;font-size:26px;line-height:1.35;font-weight:700;color:var(--s-accent)}
-.slide .note{font-size:22px;line-height:1.5;color:var(--s-muted);border-left:4px solid var(--s-line);padding:2px 0 2px 14px;margin:0 0 12px}
-.slide .note.key{color:var(--s-ink);background:var(--s-markpale);border-left-color:var(--s-mark);padding:8px 14px;border-radius:0 8px 8px 0}
+.slide h3{margin:0 0 8px;font-size:26px;line-height:1.35;font-weight:var(--s-subwt,700);color:var(--s-sub,var(--s-accent))}
+.slide .note{font-size:var(--s-small,22px);line-height:1.5;color:var(--s-foot,var(--s-muted));border-left:4px solid var(--s-notebar,var(--s-line));padding:2px 0 2px 14px;margin:0 0 12px}
+/* footnote line at the foot of a slide: grey, small, its links in the link colour; items separated by a thin bar */
+.slide .foot{font-size:var(--s-small,22px);line-height:1.5;color:var(--s-foot,var(--s-muted));margin:auto 0 0;padding-top:10px;border-top:1px solid var(--s-line)}
+.slide .foot > * + *{margin-left:14px;padding-left:14px;border-left:1.5px solid var(--s-line)}
+/* code block: <pre class="code">...</pre> */
+.slide pre.code{margin:0 0 14px;padding:14px 20px;border-radius:10px;background:var(--s-codebg,var(--s-ink));color:var(--s-codefg,var(--s-bg));font:500 20px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow:hidden}
+.slide :not(pre) > code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--s-sunk);border-radius:5px;padding:1px 6px}
+.slide .note.key{color:var(--s-ink);background:var(--s-notebg,var(--s-markpale));border-left-color:var(--s-rule,var(--s-mark));padding:8px 14px;border-radius:0 8px 8px 0}
 .slide .mark.m2{background:linear-gradient(transparent 58%,var(--s-mark2) 58%)}
 .slide .mark.m3{background:linear-gradient(transparent 58%,var(--s-mark3) 58%)}
 .slide .btn.ghost{background:transparent}
 .slide .box{border-radius:12px;padding:12px 18px;border:1.5px solid var(--s-line);background:var(--s-raised)}
 .slide .c1{--c:var(--s-c1)}.slide .c2{--c:var(--s-c2)}.slide .c3{--c:var(--s-c3)}
 .slide .c4{--c:var(--s-c4)}.slide .c5{--c:var(--s-c5)}.slide .c6{--c:var(--s-c6)}
-.slide :is(.card,.box,.node,.chip,.shape,td,th):is(.c1,.c2,.c3,.c4,.c5,.c6){
+.slide :is(.card,.box,.node,.chip,.shape:not(.ln),td,th):is(.c1,.c2,.c3,.c4,.c5,.c6){
   background:color-mix(in srgb,var(--c) 12%,var(--s-raised));border:1.5px solid var(--c);color:var(--s-ink)}
 .slide :is(.card,.box):is(.c1,.c2,.c3,.c4,.c5,.c6) h3{color:var(--c)}
-.slide :is(.card,.box,.node,.chip,.shape,td,th):is(.c1,.c2,.c3,.c4,.c5,.c6).solid{background:var(--c);color:#fff}
+.slide :is(.card,.box,.node,.chip,.shape:not(.ln),td,th):is(.c1,.c2,.c3,.c4,.c5,.c6).solid{background:var(--c);color:#fff}
 .slide :is(.card,.box):is(.c1,.c2,.c3,.c4,.c5,.c6).solid h3{color:#fff}
-.slide :is(.card,.box,.node,.chip,.shape,td,th):is(.c1,.c2,.c3,.c4,.c5,.c6).line{background:var(--s-raised)}
+.slide :is(.card,.box,.node,.chip,.shape:not(.ln),td,th):is(.c1,.c2,.c3,.c4,.c5,.c6).line{background:var(--s-raised)}
 .slide :is(span,b,strong,em,p,li,h3).c1,.slide :is(span,b,strong,em,p,li,h3).c2,.slide :is(span,b,strong,em,p,li,h3).c3,
 .slide :is(span,b,strong,em,p,li,h3).c4,.slide :is(span,b,strong,em,p,li,h3).c5,.slide :is(span,b,strong,em,p,li,h3).c6{color:var(--c)}
+/* Type sizes: the deck sets --s-body (24px), --s-small (22px) and --s-h2 (32px); a block steps away from
+   its own size with a class instead of a px value, so it still follows the deck: sz-s small, sz-l and sz-xl larger. */
+.slide .sz-s{font-size:var(--s-small,22px)}.slide .sz-l{font-size:calc(var(--s-body,24px) * 1.25)}.slide .sz-xl{font-size:calc(var(--s-body,24px) * 1.6)}
 /* page backgrounds: plain (--s-bg), .alt (tinted), .cover (--s-cover), .section (--s-section) */
 .slide.alt{background:var(--s-sunk)}
 .slide.alt > h2{background:var(--s-raised)}
 
+/* Content box and spacing. The slide's padding is the content box (--s-top, --s-bottom, --s-side; a deck
+   can set its own). Main blocks, meaning direct children of the slide or of a plain wrapper <div>, are
+   --s-gap apart and the title a little more. When a slide's stack would leave the box, the page script
+   (FIT_JS) marks the slide data-fit="1".."4" and the gap steps down; "over" means it still does not fit. */
+.slide{--gap:var(--s-gap,24px)}
+.slide[data-fit="1"]{--gap:min(var(--s-gap,24px),18px)}.slide[data-fit="2"]{--gap:min(var(--s-gap,24px),12px)}
+.slide[data-fit="3"]{--gap:min(var(--s-gap,24px),8px)}.slide[data-fit="4"],.slide[data-fit="over"]{--gap:min(var(--s-gap,24px),4px)}
+.slide > :is(p,ul,ol,table,blockquote,.quote,.note,.cols,.flow,.chips,.timeline,.card,.box,iframe),
+.slide > div:not([class]) > :is(p,ul,ol,table,blockquote,.quote,.note,.cols,.flow,.chips,.timeline,.card,.box,iframe){margin-bottom:var(--gap)}
+.slide > h2,.slide > div:not([class]) > h2{margin-bottom:calc(var(--gap) * 1.6)}
+/* a title inside a plain wrapper block is the page title too */
+.slide:not(.section):not(.cover) > div:not([class]) > h2{width:fit-content;max-width:92%;margin-top:0;margin-left:auto;padding:8px 22px;border-radius:14px;
+  background:var(--s-titlebg,var(--s-sunk));color:var(--s-title,inherit);font-size:var(--s-h2,32px);line-height:1.3;font-weight:var(--s-titlewt,700)}
+.slide .note > p{margin:0;font-size:inherit;line-height:inherit}
+.slide.section > h2{margin-bottom:8px}
+.slide > :is(.cite,.meta),.slide > div:not([class]) > :is(.cite,.meta){margin-bottom:0}
+
 /* a term with a pop-up explanation: <span data-tip="...">term</span>; the viewer shows the box */
-.slide [data-tip]{border-bottom:3px dotted var(--s-accent);cursor:help}
+.slide [data-tip]{border-bottom:3px dotted var(--s-rule,var(--s-accent));cursor:help}
 .slide.cover [data-tip],.slide .card.fill [data-tip]{border-bottom-color:currentColor}
 /* jumps inside the deck: data-goto="5" | a slide id | next | prev; class btn draws a button */
 .slide [data-goto],.slide a[href^="#"]{cursor:pointer}
-.slide span[data-goto],.slide a[href^="#"]{color:var(--s-accent);text-decoration:underline;text-underline-offset:5px}
-.slide .btn{display:inline-block;padding:7px 22px;border-radius:999px;background:var(--s-soft);color:var(--s-accent)!important;font-size:22px;font-weight:500;
+.slide span[data-goto],.slide a[href^="#"]{color:var(--s-link,var(--s-accent));text-decoration:underline;text-underline-offset:5px}
+.slide .btn{display:inline-block;padding:7px 22px;border-radius:999px;background:var(--s-soft);color:var(--s-accent)!important;font-size:var(--s-small,22px);font-weight:500;
   text-decoration:none!important;border:1.5px solid color-mix(in srgb,var(--s-accent) 45%,transparent);font-family:inherit;line-height:1.4}
 .slide .btn:hover{border-color:var(--s-accent)}
 
@@ -191,36 +232,70 @@ body.pick #stage .slide{cursor:crosshair}body.pick #stage .slide *{cursor:crossh
 .sidefoot{color:var(--s-muted);padding:12px 10px 0;border-top:1px solid var(--s-line);font-size:12.5px;line-height:1.7}
 .sidefoot a{color:var(--s-muted)}
 main{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);min-width:0;height:100vh}
-#bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 18px;font-size:14px;color:var(--s-muted);white-space:nowrap;min-height:48px}
-#bar .ttl{color:var(--s-ink);font-weight:600;overflow:hidden;text-overflow:ellipsis}#bar .sp{flex:1}
+#bar{display:flex;align-items:center;gap:6px 10px;padding:8px 18px;font-size:14px;color:var(--s-muted);white-space:nowrap;min-height:48px}
+#bar .ttl{color:var(--s-ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;min-width:60px;flex:0 1 auto}#bar .sp{flex:1}
+@media (max-width:900px){#bar{flex-wrap:wrap}}
+.menu{position:relative;display:inline-flex}
+.mp{position:absolute;top:calc(100% + 6px);left:0;z-index:30;display:flex;flex-direction:column;gap:2px;min-width:150px;background:#fff;border:1px solid var(--s-line);border-radius:10px;box-shadow:0 10px 32px #0b153330;padding:5px;box-sizing:border-box}
+.mp[hidden]{display:none}.mp.up{top:auto;bottom:calc(100% + 8px)}.mp.end{left:auto;right:0}
+#bar .mp button{border:0;background:none;text-align:left;padding:6px 10px;border-radius:6px;color:var(--s-ink)}#bar .mp button:hover{background:var(--s-sunk)}
+#fmt .mp{padding:9px 11px;gap:7px;min-width:0}#fmtArr{left:50%;translate:-50% 0}#fmt .mp label.n input{width:50px}#fmt .mp .mr{display:flex;align-items:center;gap:5px;white-space:nowrap}#fmt .mp .lb{font-size:12px;font-weight:600;color:var(--s-muted);min-width:52px}
+#bHelp{border-radius:50%!important;width:26px;height:26px;padding:0!important;font-weight:600;color:var(--s-muted);flex:none}
+/* notices above the slide: a save that failed, a deck changed elsewhere, a draft kept in this browser */
+#note{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:10px;max-width:calc(100% - 28px);background:#fff;border:1px solid var(--s-line);border-left:5px solid #c8000d;
+  border-radius:10px;box-shadow:0 8px 28px #0b153330;padding:9px 12px 9px 14px;font-size:14px;color:#0b1533;line-height:1.5}
+#note[hidden]{display:none}#note.info{border-left-color:#1f66d6}#note span{flex:1;min-width:0}#note button{font-size:13px;padding:4px 10px;white-space:nowrap}
+/* presenting: progress, page number, blank screen, pointer, jump to a page */
+#hud{display:none;position:absolute;left:0;right:0;bottom:0;z-index:6;pointer-events:none}
+:fullscreen body:not(.nohud) #hud{display:block}
+#prog{display:block;height:4px;width:0;background:var(--s-fill);opacity:.5;transition:width .2s}
+#pnum{position:absolute;right:16px;bottom:12px;font-size:15px;line-height:1.5;color:var(--s-muted);background:color-mix(in srgb,var(--s-bg) 75%,transparent);padding:0 9px;border-radius:6px;font-variant-numeric:tabular-nums}
+#blank{display:none;position:absolute;inset:0;z-index:10}body.blank-b #blank{display:block;background:#000}body.blank-w #blank{display:block;background:#fff}
+#laser{display:none;position:fixed;z-index:11;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#e1000f;box-shadow:0 0 0 5px #e1000f44,0 0 18px 4px #e1000f99;pointer-events:none}
+body.laser #laser{display:block}body.laser #view,body.laser #view *{cursor:none!important}
+#jump{position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:11;background:#0b1533e0;color:#fff;border-radius:10px;padding:7px 16px;font-size:16px;pointer-events:none}#jump[hidden]{display:none}
+#help{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:#0b153355}#help[hidden]{display:none}
+#help .card{background:#fff;color:#0b1533;border-radius:14px;box-shadow:0 20px 60px #0b153355;padding:22px 26px;max-width:min(860px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
+#help h2{font-size:17px;margin:0 0 4px;display:flex;align-items:center}#help h2 button{margin-left:auto;font-size:12px;padding:3px 9px}
+#help .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 34px}
+#help h3{font-size:13px;color:#4a5672;margin:16px 0 6px;font-weight:600}
+#help dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;align-items:baseline}#help dt{white-space:nowrap}#help dd{margin:0;color:#4a5672}
+#help kbd{display:inline-block;min-width:22px;text-align:center;font:inherit;font-size:12.5px;background:#eef1f6;border:1px solid #c9d2e0;border-bottom-width:2px;border-radius:5px;padding:0 6px;color:#0b1533}
 #bar button,#bar select{font-size:13px;padding:5px 10px;border-color:var(--s-line)}
 #bSerif{font-family:"Times New Roman",Times,"Songti TC","Noto Serif TC",PMingLiU,serif;font-size:14px!important;padding:4px 10px!important}
 #bSerif[aria-pressed=true]{background:var(--s-ink);color:var(--s-bg);border-color:var(--s-ink)}body.edit #bSerif{opacity:.45}
 #toggleSide{border:0!important;background:none;font-size:18px!important;padding:2px 8px!important;color:var(--s-muted)}
 #toggleSide:hover{background:var(--s-sunk)}
 button.primary{background:var(--s-fill);border-color:var(--s-fill)!important;color:var(--s-onfill)}
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.etools{display:none;flex-wrap:wrap;align-items:center;gap:6px}
+.tools{display:flex;align-items:center;gap:6px}.etools{display:none;align-items:center;gap:6px}
+@media (max-width:900px){.tools,.etools{flex-wrap:wrap}}
 body.edit .etools{display:flex}body.edit #bEdit{background:var(--s-ink);color:var(--s-bg);border-color:var(--s-ink)}
 #state{font-size:12px;color:var(--s-muted);min-width:48px}
 #view{position:relative;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}
-#stage .slide{display:none;position:absolute;inset:0}#stage .slide.on{display:flex}
+#stage .slide{display:none;position:absolute;inset:0}#stage .slide.on{display:flex}#stage.measuring > .slide{display:flex!important;visibility:hidden!important}
+body.edit:not(.grid) #stage::after{content:"";position:absolute;inset:var(--s-top,40px) var(--s-side,140px) var(--s-bottom,36px);pointer-events:none;z-index:3;
+  border:calc(1.5px / var(--k,1)) dashed #1f66d6aa;border-left-color:#1f66d644;border-right-color:#1f66d644}
+body.edit #stage:has(> .slide.on.cover)::after{display:none}
+body.edit #stage:has(> .slide.on[data-fit="over"])::after{border-color:#c8000d}
 body.edit #stage{outline:2px dashed color-mix(in srgb,var(--s-fill) 45%,transparent);outline-offset:-2px}
 body.edit:not(.pick) #stage .slide [data-ed]{cursor:default}
-body.edit:not(.pick) #stage .slide [data-ed]:hover{outline:1.5px dashed color-mix(in srgb,var(--s-fill) 45%,transparent);outline-offset:4px}
+/* the hover hint stands 4px off the block; a selected block shows its frame on the edge only */
+body.edit:not(.pick) #stage .slide [data-ed]:not([data-sel]):hover{outline:1.5px dashed color-mix(in srgb,var(--s-fill) 45%,transparent);outline-offset:4px}
 body.edit #stage .slide [data-sel]{cursor:move!important;user-select:none}
 /* selection frame: drawn above the slide so nothing clips it; sizes are divided by the stage scale */
-/* editing grid: 40px squares, the page border and the two middle lines; guides appear while a block snaps */
-#gridlines{display:none;position:absolute;inset:0;z-index:2;pointer-events:none;box-sizing:border-box;border:calc(1.5px / var(--k,1)) solid #1f66d655;
-  background-image:linear-gradient(to right,transparent calc(640px - 1px / var(--k,1)),#1f66d680 0,#1f66d680 calc(640px + 1px / var(--k,1)),transparent 0),
-    linear-gradient(to bottom,transparent calc(360px - 1px / var(--k,1)),#1f66d680 0,#1f66d680 calc(360px + 1px / var(--k,1)),transparent 0),
-    linear-gradient(to right,#1f66d61f calc(1px / var(--k,1)),transparent 0),linear-gradient(to bottom,#1f66d61f calc(1px / var(--k,1)),transparent 0);
-  background-size:100% 100%,100% 100%,40px 40px,40px 40px}
-body.edit.showgrid:not(.grid) #gridlines{display:block}
+/* editing frame: the page border, always there in edit mode. The 40px squares come with the 格線 switch (off until asked for). The two middle lines are not drawn here: they appear as guides only while a moved or resized block snaps to them */
+#gridlines{display:none;position:absolute;inset:0;z-index:2;pointer-events:none;box-sizing:border-box;border:calc(1.5px / var(--k,1)) solid #1f66d655}
+body.edit:not(.grid) #gridlines{display:block}
+body.showgrid #gridlines{background-image:linear-gradient(to right,#1f66d61f calc(1px / var(--k,1)),transparent 0),linear-gradient(to bottom,#1f66d61f calc(1px / var(--k,1)),transparent 0);background-size:40px 40px,40px 40px}
 #guides i{position:absolute;z-index:3;pointer-events:none;background:#e6007e}
+#guides i.gap{z-index:4;background:none;box-sizing:border-box;border:0 solid #e6007e}
+#guides i.gap.x{height:calc(9px / var(--k,1));margin-top:calc(-4.5px / var(--k,1));border-width:0 calc(1.5px / var(--k,1));background:linear-gradient(#e6007e,#e6007e) center/100% calc(1.5px / var(--k,1)) no-repeat}
+#guides i.gap.y{width:calc(9px / var(--k,1));margin-left:calc(-4.5px / var(--k,1));border-width:calc(1.5px / var(--k,1)) 0;background:linear-gradient(#e6007e,#e6007e) center/calc(1.5px / var(--k,1)) 100% no-repeat}
+#guides i.gap b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e6007e;color:#fff;font:600 calc(11px / var(--k,1))/1.3 "Noto Sans TC","Helvetica Neue",sans-serif;padding:0 calc(4px / var(--k,1));border-radius:calc(3px / var(--k,1));white-space:nowrap}
 #guides i.v{top:0;height:720px;width:calc(1.5px / var(--k,1))}#guides i.h{left:0;width:1280px;height:calc(1.5px / var(--k,1))}
 #marq{display:none;position:absolute;z-index:3;pointer-events:none;box-sizing:border-box;border:calc(1px / var(--k,1)) solid #1f66d6;background:#1f66d61a}
-body.edit.multi #stage .slide [data-sel]{outline:calc(1.5px / var(--k,1)) solid #1f66d6!important;outline-offset:3px}
+body.edit.multi #stage .slide [data-sel]{outline:calc(1.5px / var(--k,1)) solid #1f66d6!important;outline-offset:0!important}
 #selbox{display:none;position:absolute;z-index:3;pointer-events:none;box-sizing:border-box;border:calc(1.5px / var(--k,1)) solid #1f66d6}
 body.edit.objsel #selbox{display:block}
 #selbox i{position:absolute;width:calc(9px / var(--k,1));height:calc(9px / var(--k,1));margin:calc(-5px / var(--k,1));background:#fff;border:calc(1.5px / var(--k,1)) solid #1f66d6;box-sizing:border-box}
@@ -236,7 +311,7 @@ body.edit #stage{touch-action:none}
   padding:0 calc(7px / var(--k,1));border-radius:calc(4px / var(--k,1)) calc(4px / var(--k,1)) 0 0;white-space:nowrap}
 body.edit #stage .slide [contenteditable]{cursor:text!important;outline:2px dashed var(--s-mark,#ffe03a)!important;outline-offset:4px}
 #fmt .o{display:none}body.objsel #fmt button.o{display:inline-block}
-#fmtWhat{font-size:12px;white-space:nowrap}
+#fmtWhat{display:none}
 #toggleGrid{border:0!important;background:none;font-size:18px!important;padding:2px 8px!important;color:var(--s-muted)}
 #toggleGrid:hover,body.grid #toggleGrid{background:var(--s-sunk)}
 #nav button.sec{font-weight:700;margin-top:10px}#nav button.sub{padding-left:22px}
@@ -263,35 +338,49 @@ body.grid #grid{display:block}
 #grid .th .cap{display:block;font-size:13px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--s-muted)}
 #grid .th .cap b{color:var(--s-ink);margin-right:6px}
 .box .ph{display:flex;align-items:center;justify-content:center;width:100%;height:420px;border-radius:12px;background:var(--s-sunk);color:var(--s-muted);font-size:40px;margin:0 0 12px}
-#tipbox{display:none;position:absolute;z-index:4;max-width:600px;padding:9px 16px;border-radius:10px;background:color-mix(in srgb,var(--s-ink) 72%,transparent);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);text-shadow:0 1px 2px #0008;color:var(--s-bg);
+#tipbox,.slide .tipdemo{display:none;position:absolute;z-index:4;max-width:600px;padding:9px 16px;border-radius:10px;background:color-mix(in srgb,var(--s-tipbg,var(--s-ink)) var(--s-tipalpha,72%),transparent);border:1px solid var(--s-tipline,transparent);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);text-shadow:0 1px 2px #0008;color:var(--s-tipfg,var(--s-bg));
   font-size:17px;line-height:1.5;font-weight:400;white-space:pre-line;box-shadow:0 8px 28px #0b153340;pointer-events:none;text-align:left}
 body.thumb{grid-template-columns:1fr}body.thumb #side,body.thumb #bar{display:none!important}body.thumb main{grid-template-rows:1fr}
 #fmt{display:none;position:absolute;left:14px;right:14px;margin:0 auto;width:fit-content;bottom:14px;z-index:5;background:#fff;border:1px solid var(--s-line);
   border-radius:12px;box-shadow:0 6px 24px #0b153322;padding:7px 12px;font-size:12.5px;color:var(--s-muted);flex-direction:column;gap:5px;max-width:calc(100% - 28px);box-sizing:border-box}
 body.edit #fmt{display:flex}
 #fmt .main{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#fmt .cb{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid transparent;border-radius:8px;padding:3px 9px 4px;font-size:12px;color:var(--s-muted);background:none;cursor:pointer}
+#fmt .cb{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid transparent;border-radius:8px;padding:4px 6px 5px;font-size:12px;color:var(--s-muted);background:none;cursor:pointer}
 #fmt .cb:hover,#fmt .cb.open{border-color:#1f66d6;background:#eef4fd}
 #fmt .cb:disabled{opacity:.35;cursor:default;border-color:transparent;background:none}
 #fmt .cb b{font-size:16px;font-weight:600;color:var(--s-ink);line-height:1}
 #fmt .cb i{display:block;width:32px;height:6px;border-radius:3px;border:1px solid #0b153333;box-sizing:border-box}
 #fmt .none{background:linear-gradient(135deg,#fff 44%,#c8000d 45%,#c8000d 55%,#fff 56%)!important}
 #fmt .sep{width:1px;height:28px;background:var(--s-line);margin:0 3px}
-#fmt .tbl{display:none;align-items:center;gap:7px;flex-wrap:wrap}body.edit.tblsel #fmt .tbl{display:flex}
-#fmt .arr{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-#fmt .arr label.n{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--s-muted)}
-#fmt .arr label.n input{width:58px;padding:3px 4px;border:1px solid var(--s-line);border-radius:6px;font:inherit;font-size:12px;color:var(--s-ink);background:#fff}
-#fmt .arr label.n input:disabled{opacity:.45;pointer-events:none}
-#fmt .arr .nums{display:inline-flex;align-items:center;gap:5px}
-body.insvg #selbox u{display:none}#fmt button.t:disabled{opacity:.4;cursor:default}
+#fmt .tbl{display:none}body.edit.tblsel #fmt .tbl{display:inline-flex}
+#fmt .arr{display:flex;align-items:center;gap:5px;flex-wrap:wrap}#fmt button.t:disabled{opacity:.4;cursor:default}
+#fmt label.n{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--s-muted)}
+#fmt label.n input{width:58px;padding:3px 4px;border:1px solid var(--s-line);border-radius:6px;font:inherit;font-size:12px;color:var(--s-ink);background:#fff}
+#fmt label.n input:disabled{opacity:.45;pointer-events:none}
+#fmt .nums{display:inline-flex;align-items:center;gap:5px}
+body.insvg #selbox u{display:none}
+#ends,#anch{display:none;position:absolute;inset:0;z-index:4;pointer-events:none}
+body.edit.conn #ends,body.edit #anch{display:block}body.edit.objsel.conn #selbox{display:none}
+#ends i{position:absolute;width:calc(13px / var(--k,1));height:calc(13px / var(--k,1));margin:calc(-6.5px / var(--k,1));border-radius:50%;background:#fff;border:calc(1.5px / var(--k,1)) solid #1f66d6;box-sizing:border-box;cursor:crosshair;pointer-events:auto}
+#ends i.on{background:#1f66d6;box-shadow:inset 0 0 0 calc(2px / var(--k,1)) #fff}
+#anch i{position:absolute;width:calc(9px / var(--k,1));height:calc(9px / var(--k,1));margin:calc(-4.5px / var(--k,1));border-radius:50%;background:#fff;border:calc(1.5px / var(--k,1)) solid #e6007e;box-sizing:border-box}
+#anch i.on{background:#e6007e}
+#fmtLn{display:none;align-items:center;gap:4px}body.lnsel #fmtLn{display:inline-flex}#fmtLn button.t,#fmtConv{padding:5px 6px;line-height:0}#fmtLn svg,#fmtConv svg{display:block}
+#fmtConv{display:none}body.svgarrow #fmtConv{display:inline-block}
 #fmt .arr .lb{font-size:12px;font-weight:600;color:var(--s-muted)}#fmt button[data-shape]{padding:3px 8px;font-size:14px;line-height:1.2}#fmt button[data-tx]{min-width:26px}#fmt .arr .sep{height:20px}#fmt .arr button.t{padding:3px 7px}
 #fmt .tbl .lb{font-size:12px;font-weight:600;color:var(--s-muted)}#fmt .tbl .sep{height:20px}
 #cellbox{display:none;position:absolute;z-index:3;pointer-events:none;box-sizing:border-box;border:calc(2px / var(--k,1)) solid #e6007e}
 body.edit.objsel.tblsel #cellbox.at{display:block}
+#colbox{display:none;position:absolute;z-index:4;pointer-events:none}body.edit.tblsel #colbox{display:block}
+#colbox i{position:absolute;width:calc(12px / var(--k,1));margin-left:calc(-6px / var(--k,1));cursor:col-resize;pointer-events:auto}
+#colbox i::after{content:"";position:absolute;left:50%;top:0;bottom:0;margin-left:calc(-1px / var(--k,1));border-left:calc(2px / var(--k,1)) solid #1f66d6;opacity:.22}
+#colbox i:hover::after,#colbox i.on::after{opacity:1}body.coldrag,body.coldrag *{cursor:col-resize!important;user-select:none}
 #fmt button.t{font-size:12px;padding:4px 9px;border-radius:6px;white-space:nowrap}
 #pop{position:absolute;bottom:calc(100% + 8px);left:0;width:286px;background:#fff;border:1px solid var(--s-line);border-radius:12px;box-shadow:0 10px 32px #0b153330;padding:11px 13px;box-sizing:border-box}
 #pop[hidden]{display:none}
 #pop h4{margin:9px 0 6px;font-size:11.5px;font-weight:600;color:var(--s-muted)}#pop h4:first-child{margin-top:0}
+#pop .cust{margin:12px -13px 0;padding:8px 13px 0;border-top:1px solid var(--s-line);font-size:11.5px;color:var(--s-muted)}
+#pop .sw.role{border-radius:7px}
 #pop .row{display:flex;flex-wrap:wrap;gap:7px}
 #pop .sw{position:relative;width:24px;height:24px;border-radius:50%;border:1px solid #0b153333;padding:0;cursor:pointer;flex:none;box-sizing:border-box}
 #pop .sw:hover{transform:scale(1.15)}#pop .sw.cur{outline:2px solid #1f66d6;outline-offset:2px}
@@ -300,7 +389,7 @@ body.edit.objsel.tblsel #cellbox.at{display:block}
 #pop .foot{display:flex;align-items:center;gap:7px;margin-top:11px;border-top:1px solid var(--s-line);padding-top:9px}
 #pop .foot label{display:flex;align-items:center;gap:5px;cursor:pointer}
 #pop input[type=color]{width:26px;height:24px;padding:0;border:1px solid var(--s-line);border-radius:6px;background:none;cursor:pointer}
-:fullscreen #fmt,:fullscreen #srcPanel,:fullscreen #verPanel{display:none!important}
+:fullscreen #note{display:none!important}
 #srcPanel{display:none;position:absolute;right:14px;top:14px;bottom:14px;width:min(46%,560px);z-index:6;background:#fff;border:1px solid var(--s-line);
   border-radius:12px;box-shadow:0 6px 24px #0b153322;padding:10px 12px;flex-direction:column;gap:8px;font-size:13px}
 body.edit.src #srcPanel{display:flex}
@@ -317,36 +406,36 @@ body.ver #verPanel{display:flex}
 :fullscreen #fmt,:fullscreen #srcPanel,:fullscreen #verPanel{display:none!important}
 body.grid #fmt,body.grid #srcPanel{display:none!important}
 :fullscreen body{grid-template-columns:1fr}:fullscreen #side,:fullscreen #bar{display:none!important}:fullscreen main{grid-template-rows:1fr}
-</style><style id="tok"></style></head><body class="theme-ciel">
+</style><style id="tok">#stage,body[class*="theme-"]{--s-title:#b94c0c;--s-sub:#215a83;--s-cardtitle:#215a83;--s-notebar:#4382ad;--s-rule:#4382ad;--s-notebg:#e8f4fc}</style></head><body class="theme-ciel">
 <aside id="side"><div class="brand"><span class="dot"></span><span>Using-AI-Agents</span></div>
 <div class="label">頁面<span id="sideMode"><button type="button" data-m="title">標題</button><button type="button" data-m="thumb">縮圖</button></span></div><nav id="nav"></nav>
-<div class="sidefoot"><a href="../">← 所有簡報</a>　<a href="https://slides.ntujour.org/jirlong/using-ai-agents/?edit=1">在 SlideMaker 編輯</a><br>← → 翻頁　S 側欄　G 總覽　F 全螢幕　T 襯線</div></aside>
-<main><header id="bar"><button id="toggleSide" title="側邊欄 (S)">☰</button><button id="toggleGrid" title="頁面總覽 (G)">▦</button><span class="ttl">Using-AI-Agents</span><span class="sp"></span><button id="bSerif" aria-pressed="false" title="內文改用襯線體閱讀（Times New Roman、宋體），標題維持非襯線體；只影響這個瀏覽器的閱覽，不會改到簡報 (T)">襯線</button><span id="pos"></span></header>
+<div class="sidefoot"><a href="../">← 所有簡報</a>　<a href="https://slides.ntujour.org/jirlong/using-ai-agents/?edit=1">在 SlideMaker 編輯</a><br>← → 翻頁　S 側欄　G 總覽　F 全螢幕　T 襯線　? 全部快捷鍵</div></aside>
+<main><header id="bar"><button id="toggleSide" title="側邊欄 (S)">☰</button><button id="toggleGrid" title="頁面總覽 (G)">▦</button><span class="ttl">Using-AI-Agents</span><span class="sp"></span><button id="bSerif" aria-pressed="false" title="內文改用襯線體閱讀（Times New Roman、宋體），標題維持非襯線體；只影響這個瀏覽器的閱覽，不會改到簡報 (T)">襯線</button><span id="pos"></span><button id="bHelp" type="button" title="快捷鍵一覽（?）">?</button></header>
 <div id="view"><div id="stage"><section class="slide cover"><h1 style="color:#ffe03a">使用 AI 代理</h1><p class="by">從研究室週報開始：選工具、查來源、留下可重跑的流程</p><p class="src">JOUR5025｜AI 的社會科學應用｜第 2、3 週</p></section>
-<section class="slide"><h2 style="color:#b94c0c">研究室週報，哪些工作可以交給代理？</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:18px"><div class="card soft"><h3><a style="color:#205e94" data-goto="tools">01　工具的三個層次</a></h3><p>先辨認哪一步要生成文字，哪一步須讀檔或執行。</p></div><div class="card fill"><h3><a style="color:#205e94" data-goto="skills">02　Skill 與 MCP</a></h3><p>把週報格式存成 Skill；用 MCP 查到可開啟的報導。</p></div><div class="card soft"><h3><a style="color:#205e94" data-goto="project">03　開始一個專案</a></h3><p>把問卷欄位定義、檢查程式、輸出放進專案。</p></div><div class="card fill"><h3><a style="color:#205e94" data-goto="local">04　地端模型</a></h3><p>資料若須留在受控環境，就用實測挑選在地工具。</p></div></div><p><a style="color:#205e94" data-goto="literacy">05　AI 素養</a>：確認資料能否外傳、引文能否核對。</p></section>
-<section class="slide" id="tools"><div class="kicker">SECTION 01 · Models, Chatbots and Agents</div><h2 style="color:#b94c0c">01｜先分清模型、聊天工具和代理</h2><p>研究室要交出含來源的新聞週報，另用問卷核對讀者意見。聊天工具能先擬格式；要查報導、操作問卷檔案，得先確定介面開放哪些工具。</p><ul><li>沿著一次交辦，認出生成、對話與執行的三個層次。</li><li>讀型號規格，判斷是否要長脈絡、推理或搜尋。</li><li>比較一段草稿、一次性交付，和下週還能重跑的專案。</li></ul></section>
-<section class="slide"><h2 style="color:#b94c0c">同一則週報請求，三個層次分別做什麼？</h2><div class="timeline"><div><b>模型（Model）</b><span>把問題和資料轉成文字或其他輸出。GPT、Claude 和 Llama 是模型家族；實際使用還要選型號。</span></div><div><b>聊天工具（Chatbot）</b><span>讓人提問、補資料與查看回答，可以擬格式或寫摘要；是否能讀檔，要看產品開放哪些功能。</span></div><div><b>代理（Agent）</b><span>依交辦目標與權限選步驟、用工具查原文、讀檔或跑程式，再交回可核對的成果。例：Codex、Cowork、Claude Code。</span></div></div><p>ChatGPT 是產品，GPT 是模型家族。Claude 可指產品或模型家族；Opus、Sonnet、Haiku 是不同型號系列。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">規格表上，哪些欄位會左右週報品質？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">維度</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">怎麼選</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">規模（如標準、mini、nano）</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">同一世代內，小型通常較省且快；批次分類可從小型試起，以樣本驗證。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">推理模式</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">數學、程式或多步規劃可試強化推理；留意延遲與推理詞元的費用。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">用途</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">程式、即時語音、影像各有專用型號；embedding 輸出向量，供相似度與 RAG，不產生聊天回答。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">脈絡長度</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">看輸入、輸出上限與系統如何處理長對話。有些工具會摘要前文，摘要可能漏細節。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">知識截止日</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">要查新資料，需搭配搜尋或提供現行原文。</td></tr></table><p>例：300 則短文先用小模型試標；跨文件比對則檢查脈絡和推理需求。今日發稿須另外查來源，換大模型仍不能取代查詢。</p><p class="cite"><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/models/compare">OpenAI 官方型號比較；規格隨版本更新</a></p></section>
-<section class="slide"><h2 style="color:#b94c0c">擬草稿、查資料、重跑分析，分別適合哪種工具？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">類型</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">人怎麼交辦</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">拿到什麼</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">聊天工具</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先在聊天裡試做週報標題與摘要，逐輪調整。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可審閱的文字或圖片草稿。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Cowork（協作代理）</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">交代查哪些報導、交付到哪裡；只用已授權的來源和應用。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">含來源清單的文件或草稿。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Code（程式代理）</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">指定問卷欄位、統計規則、驗收條件，讓代理寫程式並用小樣本試跑。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">程式、可重跑指令、測試與輸出檔。</td></tr></table><p>同一產品可能同時有三種工作方式。只需兩段草稿就先用聊天；下週要換資料重跑，才做成專案。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">下週換人接手，這週要留下什麼？</h2><div class="timeline"><div><b>可載入（Reloadability）</b><span>助教開啟專案先讀 README 和代理規則；不必翻完昨天的對話才知道資料與輸出位置。</span></div><div><b>可追溯（Traceability）</b><span>週報寫「三成受訪者同意」，須能從表格回查分母、選項對照、清理方式和原始欄位。</span></div><div><b>可重製（Reproducibility）</b><span>留下程式、環境與執行方式。同一批資料能核對；換一批資料能重跑，並辨認差別來自資料還是規則。</span></div></div><p>驗收：請另一組只讀專案說明，找出一筆比例的來源，並從樣本資料重做一張表。</p></section>
-<section class="slide" id="skills"><div class="kicker">SECTION 02 · Skills and the Model Context Protocol</div><h2 style="color:#b94c0c">02｜相同格式存成 Skill，需要的工具另外接</h2><p>每週整理的報導不同，但摘要欄位與來源檢查不變。把固定步驟寫成 Skill；要取得一篇指定報導，或者存入草稿區時，才使用相應的工具。</p><ul><li>把一條長提示拆成適用情境、步驟和交稿檢查。</li><li>辨認 Host、Client 與 Server 在查詢裡的分工。</li><li>從中央社原文和執行紀錄核對代理實際做了什麼。</li></ul></section>
-<section class="slide"><h2 style="color:#b94c0c">每週換新聞，摘要規格可以留在哪裡？</h2><p>助教每週開新工作階段，有一次少附來源，另一次把背景當成重點。將交付要求寫成一份可重用的做法。</p><div class="card soft" style="background:#e8f4fc;border-left:5px solid #4382ad;padding:16px 22px;margin:10px 0"><p style="margin:0"><b>每週沿用的交辦：</b>「以繁體中文先寫結論、再列依據；每則附日期與可開啟的原文網址。」</p></div><div style="color:#205e94;text-align:center;font-size:25px;line-height:1.25;margin:9px 0 13px"><b>↓　那可以怎麼處理？</b></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px"><div class="card soft" style="background:#e8f4fc;padding:14px 19px"><h3 style="color:#215a83;margin:0 0 6px">說明何時用</h3><p style="margin:0">收到多篇報導要做週報時使用，單獨翻譯或找新聞時不用整套。</p></div><div class="card soft" style="background:#e8f4fc;padding:14px 19px"><h3 style="color:#215a83;margin:0 0 6px">寫成操作步驟</h3><p style="margin:0">先擷取主要發現，再核對日期與支持段落。沒有原文就標待確認。</p></div><div class="card soft" style="background:#e8f4fc;padding:14px 19px"><h3 style="color:#215a83;margin:0 0 6px">備妥範例與檢查點</h3><p style="margin:0">附一份合格摘要。交稿前抽查引用與出處。</p></div></div><p>把三項整理成 <span style="border-bottom:4px solid #d87528" data-tip="適用時才由代理載入的重複做法，包含步驟、範例與檢查。">Skill</span>。下週改報導即可；標準更動才更新 Skill。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">要求整理新聞時，代理何時讀到 Skill？</h2><div class="timeline"><div><b>① 先看簡介</b><span>介面先提供可用的名稱和描述，不必把所有流程寫進每一次對話。</span></div><div><b>② 需要才讀</b><span>「整理本週新聞」符合用途，才載入正文和有關範例；使用者也可直接指定。</span></div><div><b>③ 按清單做</b><span>先確認報導範圍，再填結論、依據與日期，最後抽查引用前後文。</span></div><div><b>④ 視需要用工具</b><span>缺原文就用已授權的查詢工具。Skill 描述做法，不新增查詢或寫入權限。</span></div></div><p>觀察一次執行：在進度裡找載入的 Skill，在成品裡找格式和來源檢查。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">整理週報和只查一則新聞，會觸發同一個 Skill 嗎？</h2><div class="cols"><div class="card soft"><h3>開頭：寫清楚適用情境</h3><p>在 SKILL.md 的開頭寫 name: news-digest；description 指明「將多篇已取得報導整理成週報」。</p><p>也可說明單獨翻譯或只查日期時不套用完整流程。</p></div><div class="card fill"><h3>正文：適用後才讀步驟</h3><p>正文放欄位、改寫順序、檢查方法，視需要連到 scripts/ 和 references/。</p><p>試兩個請求：前者應載入並按步驟執行，後者只需查詢。</p></div></div><p><span style="border-bottom:4px solid #d87528" data-tip="先知道有哪些程序，按工作需要再讀細節。">漸進式揭露</span>可縮短平時使用的脈絡。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">週報寫好了，如何確認它真的查過、存過？</h2><p>代理交回「根據中央社報導」的摘要，也說草稿已經整理好。驗收時分開查：引用有沒有原件？草稿有沒有存到指定位置？</p><div class="card soft" style="background:#e8f4fc;border-left:5px solid #4382ad;padding:16px 22px;margin:10px 0"><p style="margin:0"><b>目前缺少的證據：</b>　摘要沒有篇名和日期；存檔也沒有頁面網址與回傳結果。</p></div><div style="color:#205e94;text-align:center;font-size:25px;line-height:1.25;margin:9px 0 13px"><b>↓　那可以怎麼處理？</b></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px"><div class="card soft" style="background:#e8f4fc;padding:14px 19px"><h3 style="color:#215a83;margin:0 0 6px">先讀到原文</h3><p style="margin:0">用已授權的新聞查詢取得原文，核對日期、段落與主張，再把來源附回週報。</p></div><div class="card soft" style="background:#e8f4fc;padding:14px 19px"><h3 style="color:#215a83;margin:0 0 6px">再寫入工作系統</h3><p style="margin:0">確認 Notion 的草稿區；經授權建立後，讀回頁面、內容及網址。</p></div><div class="card soft" style="background:#e8f4fc;padding:14px 19px"><h3 style="color:#215a83;margin:0 0 6px">把可操作範圍說清楚</h3><p style="margin:0">模型提出工具和參數，應用檢查授權，服務執行後才回傳結果。</p></div></div><p><span style="border-bottom:4px solid #d87528" data-tip="應用連接資料和工具的共同協定；操作仍受授權及服務能力限制。">MCP</span> 讓應用接到服務；是否完成，要看實際回傳的資料或寫入結果。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">代理查中央社時，請求怎麼到達新聞服務？</h2><p>研究者在代理應用（Host）要求查報導；應用內的 Client 用共同協定連到新聞服務（Server）。</p><div class="timeline"><div><b>① 發布能力</b><span>Server 可提供工具、資源或提示。例如新聞搜尋工具，不必三種能力都有。</span></div><div><b>② 配對工具</b><span>應用把工具用途和參數交給模型；模型提出檢索關鍵詞、日期和範圍。</span></div><div><b>③ 執行與回傳</b><span>Client 送出請求；Server 在允許的範圍搜尋，將資料回傳給 Host。</span></div></div><p>開啟回傳的原文，再核對日期、來源及段落。不同應用可接同一服務，仍受帳號權限限制。</p><p class="cite"><a target="_blank" rel="noopener" href="https://modelcontextprotocol.io/">MCP 官方文件</a></p></section>
-<section class="slide"><h2 style="color:#b94c0c">課堂討論：查一則報導、重跑一張表，分開怎麼做？</h2><ul><li>週報寫「上週機關更正了公告」。應回到哪則原文，才能核對日期及用詞？若原文與歸納不符，該怎麼改？</li><li>一邊要同時看幾個代理的進度，一邊要用固定參數重跑交叉表。Claude Code 的桌面介面和終端機，各適合哪項？</li></ul><p>記下兩種驗收證據：一個是原文段落，一個是可重跑指令與表格。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">引用消息前，訓練中看過和本次查到差在哪？</h2><div class="cols"><div class="card soft"><h3>說得像一篇報導</h3><p>模型權重不是可檢索的新聞目錄，可能寫對大意卻編錯篇名、日期、作者，還不一定知道今日消息。</p><p>同一個問題再問一次，措辭可能變動；這不能當成資料庫查詢證明。</p></div><div class="card fill"><h3>能打開同一篇報導</h3><p>實際查詢後，存下報導識別、日期、網址與版本。組員可以再開原文、重跑查詢。</p><p>查不查得到今日新聞，取決於服務授權、索引更新與保存方式，不取決於知識截止日。</p></div></div><p>查到真的報導只是第一步；引用的段落必須直接支持週報裡的主張。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">同一個 Claude Code 專案，何時換到終端機？</h2><div class="cols"><div class="card soft"><h3>終端機：留下可重跑的命令</h3><p>重跑交叉表時，可指定 Python、參數與執行路徑，看終端輸出，再用 Git 和測試核對差異。</p><p>數個工作階段同時進行，終端畫面不一定集中呈現進度；操作也須熟悉 CLI。</p></div><div class="card fill"><h3>桌面 App：同時管理多項交辦</h3><p>同時看新聞查證、問卷清理和週報草稿時，桌面介面可集中看對話、進度、diff 和等待確認的項目。</p><p>串複雜命令或須指定環境時回到終端機；兩種介面的權限仍須分別核對。</p></div></div><p>先確認變更範圍，執行後讀差異和測試，再交付可重跑的命令。</p><p class="cite"><a target="_blank" rel="noopener" href="https://code.claude.com/docs/">Anthropic：Claude Code 文件</a></p></section>
-<section class="slide" id="project"><div class="kicker">SECTION 03 · Starting a Project</div><h2 style="color:#b94c0c">03｜從一份去識別問卷開始規劃</h2><p>要在週報加一張交叉表，但同組只有作答 CSV、沒有固定做法。先交代目的、輸入、輸出與何時停下，請代理提出檔案結構，暫不碰原始資料。</p><ul><li>寫一段明確停在規劃階段的開場提示。</li><li>弄清楚程式從哪層啟動，到哪個位置讀檔。</li><li>將 CSV、JSON、代碼簿接成可重跑的 Python 檢查流程。</li></ul></section>
-<section class="slide"><h2 style="color:#b94c0c">只有作答 CSV 時，怎麼請代理先規劃、不先分析？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">成分</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">campus-survey 範例</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">1. 起點</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">資料夾目前是空的；手上有已去識別的問卷 CSV。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">2. 範圍</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">用 Python 做描述統計與交叉分析；現在不做建模。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">3. 暫時不要做</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先規劃，不安裝套件、不跑程式、不讀資料內容。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">4. 產出</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先提議 README.md、data/、src/、output/ 的檔案樹。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">5. 規則</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">請加入 CLAUDE.md；資料不得外傳、用相對路徑、寫到 output/。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">6. 停止與交棒</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">逐項說明並等確認；再問要用哪一份資料，不自行開始分析。</td></tr></table><p>六項交辦一起寫，避免規劃時就讀資料或裝套件。收到檔案樹後，先核對輸出位置與規則，再授權第一個小步驟。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">同學換一台電腦，怎麼避免找不到問卷？</h2><div class="cols"><div class="card soft"><h3>絕對路徑</h3><p><code>/Users/example/campus-survey/data/survey.csv</code> 從根目錄起算，換啟動位置仍指同一檔。</p><p>換電腦時，家目錄與磁碟名可能不同；公開程式也不宜暴露本機帳號。</p></div><div class="card fill"><h3>相對路徑</h3><p><code>data/survey.csv</code> 從工作目錄起算。<code>./</code> 表示目前一層，<code>../</code> 先退一層。</p><p>在 README 說明從專案根目錄啟動，否則可能遇到 <code>FileNotFoundError</code>。</p></div></div><p>用 <code>pwd</code> 查起點；<code>~</code> 是家目錄。Windows 常見反斜線；Python 可用 pathlib 組合。相對路徑本身不限制權限。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">假訊息問卷專案：從哪個檔案追一張表？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">位置</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">用途與例子</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">根目錄</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">README.md 給使用者；CLAUDE.md 給代理（可引用 MEMORY.md）；MEMORY.md 留決策與陷阱；LOG.md 留過程；.gitignore 排除敏感或衍生檔。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">data/</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">原始問卷作答 CSV、問卷全文 DOCX 不進 Git；codebook.json 定義題項；crosstabs_results.json 是交叉分析衍生資料。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">src/</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">survey_data.py 共用載入和分組；analyze_crosstabs.py 等負責分析；verify_codebook.py 檢查對照；其他腳本匯出表格。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">outputs/</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">crosstabs.html、crosstabs.csv、codebook 對照表與檢查報告，以及 LaTeX 表格；由腳本重建。</td></tr></table><p>在 <code>FakeNews2025-0811/</code>，先找到 README 的重跑指令，再沿 <code>outputs/ → src/ → data/</code> 回查產出、運算與欄位定義。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">進到 src/ 才執行時，問卷路徑怎麼寫？</h2><div class="cols"><div class="card soft"><h3>A：在專案根目錄</h3><p>工作目錄是 <code>campus-survey/</code>，用 <code>data/survey.csv</code>，直接從根目錄進資料夾。</p></div><div class="card fill"><h3>B：在 src/ 裡</h3><p>工作目錄是 <code>campus-survey/src/</code>，用 <code>../data/survey.csv</code>，先退回根目錄再進 data/。</p></div></div><p>絕對路徑 <code>/Users/example/campus-survey/data/survey.csv</code> 不隨工作目錄變動，但不適合組員直接照抄。</p><p>遇到找不到檔案，先以 <code>pwd</code> 查程式的起點，別只看指令稿放在哪一層。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">同一組欄位，為什麼可存成 CSV 也可存成 JSON？</h2><div class="cols"><div class="card soft"><h3>CSV：欄名集中在第一列</h3><p><pre style="font:22px/1.18 monospace;white-space:pre-wrap;margin:8px 0">id,name,age,city
+<section class="slide"><h2>研究室週報，哪些工作可以交給代理？</h2><div class="cols"><div class="card soft"><h3><a style="color:#205e94" data-goto="tools">01　工具的三個層次</a></h3><p>先辨認哪一步要生成文字，哪一步須讀檔或執行。</p></div><div class="card fill"><h3><a style="color:#205e94" data-goto="skills">02　Skill 與 MCP</a></h3><p>把週報格式存成 Skill；用 MCP 查到可開啟的報導。</p></div><div class="card soft"><h3><a style="color:#205e94" data-goto="project">03　開始一個專案</a></h3><p>把問卷欄位定義、檢查程式、輸出放進專案。</p></div><div class="card fill"><h3><a style="color:#205e94" data-goto="local">04　地端模型</a></h3><p>資料若須留在受控環境，就用實測挑選在地工具。</p></div></div><p><a style="color:#205e94" data-goto="literacy">05　AI 素養</a>：確認資料能否外傳、引文能否核對。</p></section>
+<section class="slide" id="tools"><div class="kicker">SECTION 01 · Models, Chatbots and Agents</div><h2>01｜先分清模型、聊天工具和代理</h2><p>研究室要交出含來源的新聞週報，另用問卷核對讀者意見。聊天工具能先擬格式；要查報導、操作問卷檔案，得先確定介面開放哪些工具。</p><ul><li>沿著一次交辦，認出生成、對話與執行的三個層次。</li><li>讀型號規格，判斷是否要長脈絡、推理或搜尋。</li><li>比較一段草稿、一次性交付，和下週還能重跑的專案。</li></ul></section>
+<section class="slide"><h2>同一則週報請求，三個層次分別做什麼？</h2><div class="timeline"><div><b>模型（Model）</b><span>把問題和資料轉成文字或其他輸出。GPT、Claude 和 Llama 是模型家族；實際使用還要選型號。</span></div><div><b>聊天工具（Chatbot）</b><span>讓人提問、補資料與查看回答，可以擬格式或寫摘要；是否能讀檔，要看產品開放哪些功能。</span></div><div><b>代理（Agent）</b><span>依交辦目標與權限選步驟、用工具查原文、讀檔或跑程式，再交回可核對的成果。例：Codex、Cowork、Claude Code。</span></div></div><p>ChatGPT 是產品，GPT 是模型家族。Claude 可指產品或模型家族；Opus、Sonnet、Haiku 是不同型號系列。</p></section>
+<section class="slide"><h2>規格表上，哪些欄位會左右週報品質？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">維度</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">怎麼選</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">規模（如標準、mini、nano）</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">同一世代內，小型通常較省且快；批次分類可從小型試起，以樣本驗證。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">推理模式</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">數學、程式或多步規劃可試強化推理；留意延遲與推理詞元的費用。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">用途</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">程式、即時語音、影像各有專用型號；embedding 輸出向量，供相似度與 RAG，不產生聊天回答。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">脈絡長度</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">看輸入、輸出上限與系統如何處理長對話。有些工具會摘要前文，摘要可能漏細節。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">知識截止日</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">要查新資料，需搭配搜尋或提供現行原文。</td></tr></table><p>例：300 則短文先用小模型試標；跨文件比對則檢查脈絡和推理需求。今日發稿須另外查來源，換大模型仍不能取代查詢。</p><p class="cite"><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/models/compare">OpenAI 官方型號比較；規格隨版本更新</a></p></section>
+<section class="slide"><h2>擬草稿、查資料、重跑分析，分別適合哪種工具？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">類型</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">人怎麼交辦</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">拿到什麼</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">聊天工具</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先在聊天裡試做週報標題與摘要，逐輪調整。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可審閱的文字或圖片草稿。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Cowork（協作代理）</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">交代查哪些報導、交付到哪裡；只用已授權的來源和應用。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">含來源清單的文件或草稿。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Code（程式代理）</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">指定問卷欄位、統計規則、驗收條件，讓代理寫程式並用小樣本試跑。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">程式、可重跑指令、測試與輸出檔。</td></tr></table><p>同一產品可能同時有三種工作方式。只需兩段草稿就先用聊天；下週要換資料重跑，才做成專案。</p></section>
+<section class="slide"><h2>下週換人接手，這週要留下什麼？</h2><div class="timeline"><div><b>可載入（Reloadability）</b><span>助教開啟專案先讀 README 和代理規則；不必翻完昨天的對話才知道資料與輸出位置。</span></div><div><b>可追溯（Traceability）</b><span>週報寫「三成受訪者同意」，須能從表格回查分母、選項對照、清理方式和原始欄位。</span></div><div><b>可重製（Reproducibility）</b><span>留下程式、環境與執行方式。同一批資料能核對；換一批資料能重跑，並辨認差別來自資料還是規則。</span></div></div><p>驗收：請另一組只讀專案說明，找出一筆比例的來源，並從樣本資料重做一張表。</p></section>
+<section class="slide" id="skills"><div class="kicker">SECTION 02 · Skills and the Model Context Protocol</div><h2>02｜相同格式存成 Skill，需要的工具另外接</h2><p>每週整理的報導不同，但摘要欄位與來源檢查不變。把固定步驟寫成 Skill；要取得一篇指定報導，或者存入草稿區時，才使用相應的工具。</p><ul><li>把一條長提示拆成適用情境、步驟和交稿檢查。</li><li>辨認 Host、Client 與 Server 在查詢裡的分工。</li><li>從中央社原文和執行紀錄核對代理實際做了什麼。</li></ul></section>
+<section class="slide"><h2>每週換新聞，摘要規格可以留在哪裡？</h2><p>助教每週開新工作階段，有一次少附來源，另一次把背景當成重點。將交付要求寫成一份可重用的做法。</p><div class="card soft" style="background:#e8f4fc;border-left:5px solid #4382ad"><p><b>每週沿用的交辦：</b>「以繁體中文先寫結論、再列依據；每則附日期與可開啟的原文網址。」</p></div><div style="color:#205e94;text-align:center"><b>↓　那可以怎麼處理？</b></div><div class="cols three"><div class="card soft" style="background:#e8f4fc"><h3>說明何時用</h3><p>收到多篇報導要做週報時使用，單獨翻譯或找新聞時不用整套。</p></div><div class="card soft" style="background:#e8f4fc"><h3>寫成操作步驟</h3><p>先擷取主要發現，再核對日期與支持段落。沒有原文就標待確認。</p></div><div class="card soft" style="background:#e8f4fc"><h3>備妥範例與檢查點</h3><p>附一份合格摘要。交稿前抽查引用與出處。</p></div></div><p>把三項整理成 <span style="border-bottom:4px solid #d87528" data-tip="適用時才由代理載入的重複做法，包含步驟、範例與檢查。">Skill</span>。下週改報導即可；標準更動才更新 Skill。</p></section>
+<section class="slide"><h2>要求整理新聞時，代理何時讀到 Skill？</h2><div class="timeline"><div><b>① 先看簡介</b><span>介面先提供可用的名稱和描述，不必把所有流程寫進每一次對話。</span></div><div><b>② 需要才讀</b><span>「整理本週新聞」符合用途，才載入正文和有關範例；使用者也可直接指定。</span></div><div><b>③ 按清單做</b><span>先確認報導範圍，再填結論、依據與日期，最後抽查引用前後文。</span></div><div><b>④ 視需要用工具</b><span>缺原文就用已授權的查詢工具。Skill 描述做法，不新增查詢或寫入權限。</span></div></div><p>觀察一次執行：在進度裡找載入的 Skill，在成品裡找格式和來源檢查。</p></section>
+<section class="slide"><h2>整理週報和只查一則新聞，會觸發同一個 Skill 嗎？</h2><div class="cols"><div class="card soft"><h3>開頭：寫清楚適用情境</h3><p>在 SKILL.md 的開頭寫 name: news-digest；description 指明「將多篇已取得報導整理成週報」。</p><p>也可說明單獨翻譯或只查日期時不套用完整流程。</p></div><div class="card fill"><h3>正文：適用後才讀步驟</h3><p>正文放欄位、改寫順序、檢查方法，視需要連到 scripts/ 和 references/。</p><p>試兩個請求：前者應載入並按步驟執行，後者只需查詢。</p></div></div><p><span style="border-bottom:4px solid #d87528" data-tip="先知道有哪些程序，按工作需要再讀細節。">漸進式揭露</span>可縮短平時使用的脈絡。</p></section>
+<section class="slide"><h2>週報寫好了，如何確認它真的查過、存過？</h2><p>代理交回「根據中央社報導」的摘要，也說草稿已經整理好。驗收時分開查：引用有沒有原件？草稿有沒有存到指定位置？</p><div class="card soft" style="background:#e8f4fc;border-left:5px solid #4382ad"><p><b>目前缺少的證據：</b>　摘要沒有篇名和日期；存檔也沒有頁面網址與回傳結果。</p></div><div style="color:#205e94;text-align:center"><b>↓　那可以怎麼處理？</b></div><div class="cols three"><div class="card soft" style="background:#e8f4fc"><h3>先讀到原文</h3><p>用已授權的新聞查詢取得原文，核對日期、段落與主張，再把來源附回週報。</p></div><div class="card soft" style="background:#e8f4fc"><h3>再寫入工作系統</h3><p>確認 Notion 的草稿區；經授權建立後，讀回頁面、內容及網址。</p></div><div class="card soft" style="background:#e8f4fc"><h3>把可操作範圍說清楚</h3><p>模型提出工具和參數，應用檢查授權，服務執行後才回傳結果。</p></div></div><p><span style="border-bottom:4px solid #d87528" data-tip="應用連接資料和工具的共同協定；操作仍受授權及服務能力限制。">MCP</span> 讓應用接到服務；是否完成，要看實際回傳的資料或寫入結果。</p></section>
+<section class="slide"><h2>代理查中央社時，請求怎麼到達新聞服務？</h2><p>研究者在代理應用（Host）要求查報導；應用內的 Client 用共同協定連到新聞服務（Server）。</p><div class="timeline"><div><b>① 發布能力</b><span>Server 可提供工具、資源或提示。例如新聞搜尋工具，不必三種能力都有。</span></div><div><b>② 配對工具</b><span>應用把工具用途和參數交給模型；模型提出檢索關鍵詞、日期和範圍。</span></div><div><b>③ 執行與回傳</b><span>Client 送出請求；Server 在允許的範圍搜尋，將資料回傳給 Host。</span></div></div><p>開啟回傳的原文，再核對日期、來源及段落。不同應用可接同一服務，仍受帳號權限限制。</p><p class="cite"><a target="_blank" rel="noopener" href="https://modelcontextprotocol.io/">MCP 官方文件</a></p></section>
+<section class="slide"><h2>課堂討論：查一則報導、重跑一張表，分開怎麼做？</h2><ul><li>週報寫「上週機關更正了公告」。應回到哪則原文，才能核對日期及用詞？若原文與歸納不符，該怎麼改？</li><li>一邊要同時看幾個代理的進度，一邊要用固定參數重跑交叉表。Claude Code 的桌面介面和終端機，各適合哪項？</li></ul><p>記下兩種驗收證據：一個是原文段落，一個是可重跑指令與表格。</p></section>
+<section class="slide"><h2>引用消息前，訓練中看過和本次查到差在哪？</h2><div class="cols"><div class="card soft"><h3>說得像一篇報導</h3><p>模型權重不是可檢索的新聞目錄，可能寫對大意卻編錯篇名、日期、作者，還不一定知道今日消息。</p><p>同一個問題再問一次，措辭可能變動；這不能當成資料庫查詢證明。</p></div><div class="card fill"><h3>能打開同一篇報導</h3><p>實際查詢後，存下報導識別、日期、網址與版本。組員可以再開原文、重跑查詢。</p><p>查不查得到今日新聞，取決於服務授權、索引更新與保存方式，不取決於知識截止日。</p></div></div><p>查到真的報導只是第一步；引用的段落必須直接支持週報裡的主張。</p></section>
+<section class="slide"><h2>同一個 Claude Code 專案，何時換到終端機？</h2><div class="cols"><div class="card soft"><h3>終端機：留下可重跑的命令</h3><p>重跑交叉表時，可指定 Python、參數與執行路徑，看終端輸出，再用 Git 和測試核對差異。</p><p>數個工作階段同時進行，終端畫面不一定集中呈現進度；操作也須熟悉 CLI。</p></div><div class="card fill"><h3>桌面 App：同時管理多項交辦</h3><p>同時看新聞查證、問卷清理和週報草稿時，桌面介面可集中看對話、進度、diff 和等待確認的項目。</p><p>串複雜命令或須指定環境時回到終端機；兩種介面的權限仍須分別核對。</p></div></div><p>先確認變更範圍，執行後讀差異和測試，再交付可重跑的命令。</p><p class="cite"><a target="_blank" rel="noopener" href="https://code.claude.com/docs/">Anthropic：Claude Code 文件</a></p></section>
+<section class="slide" id="project"><div class="kicker">SECTION 03 · Starting a Project</div><h2>03｜從一份去識別問卷開始規劃</h2><p>要在週報加一張交叉表，但同組只有作答 CSV、沒有固定做法。先交代目的、輸入、輸出與何時停下，請代理提出檔案結構，暫不碰原始資料。</p><ul><li>寫一段明確停在規劃階段的開場提示。</li><li>弄清楚程式從哪層啟動，到哪個位置讀檔。</li><li>將 CSV、JSON、代碼簿接成可重跑的 Python 檢查流程。</li></ul></section>
+<section class="slide"><h2>只有作答 CSV 時，怎麼請代理先規劃、不先分析？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">成分</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">campus-survey 範例</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">1. 起點</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">資料夾目前是空的；手上有已去識別的問卷 CSV。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">2. 範圍</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">用 Python 做描述統計與交叉分析；現在不做建模。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">3. 暫時不要做</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先規劃，不安裝套件、不跑程式、不讀資料內容。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">4. 產出</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先提議 README.md、data/、src/、output/ 的檔案樹。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">5. 規則</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">請加入 CLAUDE.md；資料不得外傳、用相對路徑、寫到 output/。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">6. 停止與交棒</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">逐項說明並等確認；再問要用哪一份資料，不自行開始分析。</td></tr></table><p>六項交辦一起寫，避免規劃時就讀資料或裝套件。收到檔案樹後，先核對輸出位置與規則，再授權第一個小步驟。</p></section>
+<section class="slide"><h2>同學換一台電腦，怎麼避免找不到問卷？</h2><div class="cols"><div class="card soft"><h3>絕對路徑</h3><p><code>/Users/example/campus-survey/data/survey.csv</code> 從根目錄起算，換啟動位置仍指同一檔。</p><p>換電腦時，家目錄與磁碟名可能不同；公開程式也不宜暴露本機帳號。</p></div><div class="card fill"><h3>相對路徑</h3><p><code>data/survey.csv</code> 從工作目錄起算。<code>./</code> 表示目前一層，<code>../</code> 先退一層。</p><p>在 README 說明從專案根目錄啟動，否則可能遇到 <code>FileNotFoundError</code>。</p></div></div><p>用 <code>pwd</code> 查起點；<code>~</code> 是家目錄。Windows 常見反斜線；Python 可用 pathlib 組合。相對路徑本身不限制權限。</p></section>
+<section class="slide"><h2>假訊息問卷專案：從哪個檔案追一張表？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">位置</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">用途與例子</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">根目錄</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">README.md 給使用者；CLAUDE.md 給代理（可引用 MEMORY.md）；MEMORY.md 留決策與陷阱；LOG.md 留過程；.gitignore 排除敏感或衍生檔。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">data/</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">原始問卷作答 CSV、問卷全文 DOCX 不進 Git；codebook.json 定義題項；crosstabs_results.json 是交叉分析衍生資料。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">src/</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">survey_data.py 共用載入和分組；analyze_crosstabs.py 等負責分析；verify_codebook.py 檢查對照；其他腳本匯出表格。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">outputs/</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">crosstabs.html、crosstabs.csv、codebook 對照表與檢查報告，以及 LaTeX 表格；由腳本重建。</td></tr></table><p>在 <code>FakeNews2025-0811/</code>，先找到 README 的重跑指令，再沿 <code>outputs/ → src/ → data/</code> 回查產出、運算與欄位定義。</p></section>
+<section class="slide"><h2>進到 src/ 才執行時，問卷路徑怎麼寫？</h2><div class="cols"><div class="card soft"><h3>A：在專案根目錄</h3><p>工作目錄是 <code>campus-survey/</code>，用 <code>data/survey.csv</code>，直接從根目錄進資料夾。</p></div><div class="card fill"><h3>B：在 src/ 裡</h3><p>工作目錄是 <code>campus-survey/src/</code>，用 <code>../data/survey.csv</code>，先退回根目錄再進 data/。</p></div></div><p>絕對路徑 <code>/Users/example/campus-survey/data/survey.csv</code> 不隨工作目錄變動，但不適合組員直接照抄。</p><p>遇到找不到檔案，先以 <code>pwd</code> 查程式的起點，別只看指令稿放在哪一層。</p></section>
+<section class="slide"><h2>同一組欄位，為什麼可存成 CSV 也可存成 JSON？</h2><div class="cols"><div class="card soft"><h3>CSV：欄名集中在第一列</h3><p><pre class="code" style="font:22px/1.18 monospace">id,name,age,city
 1,王小明,28,台北
 2,陳美玲,35,高雄
-3,林志豪,22,台中</pre></p></div><div class="card fill"><h3>JSON：每筆物件自己帶欄位名稱</h3><p><pre style="font:22px/1.18 monospace;white-space:pre-wrap;margin:8px 0">[
+3,林志豪,22,台中</pre></p></div><div class="card fill"><h3>JSON：每筆物件自己帶欄位名稱</h3><p><pre class="code" style="font:22px/1.18 monospace">[
  {&quot;id&quot;:1,&quot;name&quot;:&quot;王小明&quot;,
   &quot;age&quot;:28,&quot;city&quot;:&quot;台北&quot;},
  {&quot;id&quot;:2,&quot;name&quot;:&quot;陳美玲&quot;,
@@ -354,34 +443,88 @@ body.grid #fmt,body.grid #srcPanel{display:none!important}
  {&quot;id&quot;:3,&quot;name&quot;:&quot;林志豪&quot;,
   &quot;age&quot;:22,&quot;city&quot;:&quot;台中&quot;}
 ]</pre></p></div></div><p>先拿三筆教學資料試流程。每人都有 id、姓名、年齡、城市；CSV 按欄位位置讀，JSON 按鍵名找值。轉檔後以 id 核對三筆是否都在、型別是否一致。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">要加地址和同住成員，如何避免一張表變得難維護？</h2><div class="cols"><div class="card soft"><h3>JSON 把層次留在同一筆</h3><p><pre style="font:22px/1.18 monospace;white-space:pre-wrap;margin:8px 0">{&quot;id&quot;:1,&quot;name&quot;:&quot;王小明&quot;,&quot;age&quot;:28,
+<section class="slide"><h2>要加地址和同住成員，如何避免一張表變得難維護？</h2><div class="cols"><div class="card soft"><h3>JSON 把層次留在同一筆</h3><p><pre class="code" style="font:22px/1.18 monospace">{&quot;id&quot;:1,&quot;name&quot;:&quot;王小明&quot;,&quot;age&quot;:28,
  &quot;address&quot;:{&quot;city&quot;:&quot;台北&quot;,
   &quot;district&quot;:&quot;大安區&quot;,
   &quot;street&quot;:&quot;和平東路一段&quot;},
  &quot;household&quot;:[
   {&quot;relation&quot;:&quot;配偶&quot;,&quot;name&quot;:&quot;王小華&quot;,&quot;age&quot;:27},
   {&quot;relation&quot;:&quot;子女&quot;,&quot;name&quot;:&quot;王小宇&quot;,&quot;age&quot;:3}]}</pre></p></div><div class="card fill"><h3>硬塞進一張 CSV 會怎樣？</h3><p>地址可以拆成城市、區與街道欄。成員數量不同時，若改成 member1、member2……，將有很多空欄，表也得隨最大人數成長。</p><p>要保留一筆人的完整結構，可把成員放進 JSON 陣列；要逐位統計成員，就另外做一張成員表，以 id 連回受訪者。</p></div></div></section>
-<section class="slide"><h2 style="color:#b94c0c">作答檔只有 1 和 2，哪裡查它們代表什麼？</h2><p>同一個 1，在年齡與居住地題目代表不同答案。把題號、原題、欄名、選項文字和順序放在 codebook，分析和人工抽查才用同一套定義。</p><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">區塊：性別年齡居住地</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">欄位與題目</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">代碼例子</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Q44</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">columns: [Q44]；性別？</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">1：男性，2：女性。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Q45</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">columns: [Q45]；年齡？<br>ordinal: true 表示選項有順序。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">1：20～24，2：25～29，依此類推。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Q43</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">columns: [Q43]；請問目前居住在哪一個縣市？</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">1：基隆市，2：台北市，依此類推。</td></tr></table><p>可用 questions 陣列逐題記錄，labels 把代碼連到選項；有排序的年齡組才標 ordinal。再把每題欄位與作答 CSV 比對。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">交叉分析前，如何發現代碼簿和作答檔沒對上？</h2><p>從專案根目錄執行：<code>python src/verify_codebook.py</code>。先驗證欄位及代碼，再跑交叉分析。</p><div class="timeline"><div><b>輸入</b><span>讀 data/codebook.json 的欄位與選項定義，以及 data/ 內的合併作答 CSV。</span></div><div><b>處理</b><span>用 pandas 比對：① 定義欄位都在 CSV？② CSV 欄位都有定義？③ 單選與矩陣值符合代碼？④ 複選欄位值和選項文字一致？</span></div><div><b>輸出</b><span>終端機列印摘要，並寫出 outputs/codebook_alignment_report.txt，標明對齊或落差。</span></div></div><p>如果新一批 CSV 有沒定義的欄位或代碼，先修資料與代碼簿的對照，再重跑檢查。將報告留在 outputs/，讓組員知道哪些條件已核對。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">換電腦執行後缺 pandas，import 怎麼幫著找原因？</h2><p><code>import json</code>；<code>from pathlib import Path</code>；<code>import pandas as pd</code></p><div class="timeline"><div><b>json｜標準庫</b><span>把 codebook.json 的文字解析成 Python 字典和串列，程式才能依鍵名與層次取值。</span></div><div><b>pathlib｜標準庫</b><span>組合、定位檔案路徑；比自己用斜線拼接更適合跨作業系統。</span></div><div><b>pandas｜第三方套件</b><span>把 CSV 讀成 DataFrame，供讀欄位、去除重複值和比對；先裝在專案使用的 Python 環境。</span></div></div><p>json、pathlib 隨 Python 安裝；pandas 要裝在實際執行專案的環境。先確認目前用哪個 Python，再補依賴，不必反覆改分析程式。</p></section>
-<section class="slide" id="local"><div class="kicker">SECTION 04 · Local Models</div><h2 style="color:#b94c0c">04｜問卷不能送雲端，先算地端能做哪些事</h2><p>同一份週報可拆開處理：新聞是公開來源，受限的問卷資料只在受控環境使用。先畫資料流向，再檢查地端模型的記憶體、速度和輸入長度。</p><ul><li>比較自架和線上服務的資料、維護及成本。</li><li>讀型號、量化檔和推論框架，估算機器能否載入。</li><li>逐項測試地端搜索與工具呼叫，追查請求有沒有外傳。</li></ul></section>
-<section class="slide"><h2 style="color:#b94c0c">在地端跑問卷，在雲端擬公開摘要，兩邊差在哪？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">面向</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">地端／自架</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">雲端／線上 API</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">資料流向</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">權重與推論可留在內部；要查外掛、日誌或搜尋工具是否會送資料出去。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">資料送至服務提供者；看機構合約、服務條款、保存與存取規則。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">成本</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先買設備；再算電力、升級與自己維護的時間。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">通常按用量或方案付費，不用自行維護推論機器。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">能力</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">能裝哪些模型看權重、量化、記憶體與框架。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可快速試大型或多模態模型；依方案和授權可用。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">維護</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">自管更新、帳號、工具與備份。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">供應商維護平台；使用者仍要管理授權與資料。</td></tr></table><p>同一個專案可以混用：受限問卷留在受控地端；經允許外傳的公開素材才考慮雲端。是否外傳要逐項核對推論、日誌、外掛、搜尋和備份。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">都寫 256 GB，兩台 Spark 和一台 Mac 為何不能直接換算？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">面向</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">DGX Spark ×2</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Mac Studio 256 GB</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">記憶體</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">128 GB ×2，分布在兩節點；需要分散式推論，非單一位址空間。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">256 GB 統一記憶體，單機設定較直觀。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">頻寬／互連</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">課堂例：每節點 273 GB/s；ConnectX-7 200 Gb/s、RDMA。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">課堂例：單機約 1.2 TB/s；沒有跨機記憶體池。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">工具與用途</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">CUDA、TensorRT-LLM、vLLM；適合把開發流程對齊 CUDA 或比較長提示的預填吞吐。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">MLX、llama.cpp；兼作工作站，適合想簡化部署、測單機生成。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先前價格例</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">按當時美國定價估約 US$8,000（兩台）。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">按當時美國定價估約 US$9,499（含記憶體選配）。</td></tr></table><p>兩台的總記憶體由分散式框架管理，不是一個位址空間，跨節點還要傳資料。先用相同模型與脈絡量生成速度，再看瓶頸是容量、頻寬還是互連。</p><p class="cite">2026 年 9 月比較例；精確型號、價格、供貨與實效請另查；<a target="_blank" rel="noopener" href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/">NVIDIA DGX Spark</a>；<a target="_blank" rel="noopener" href="https://www.apple.com/mac-studio/">Apple Mac Studio</a></p></section>
-<section class="slide"><h2 style="color:#b94c0c">比較模型前，如何讓兩個測試真的公平？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">家族</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">比較方向；以同一組實測題核對</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">OpenAI（GPT）</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">型號分工、圖像／語音與工具生態；看需要的模式是否在同一工作流程。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Anthropic（Claude）</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">長文、程式、工具與代理；檢查長文件來源、執行紀錄和輸出品質。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Google（Gemini）</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">脈絡、語影音與 Google 服務接合；可用額度依方案與時點。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">DeepSeek</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可下載的模型、R 系列推理；要確認個別版本權重、授權與成本。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Llama／Qwen／Mistral／Gemma</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">部分權重可自架或微調；依牌照與版本比對，不把開放權重等同於無限制。</td></tr></table><p>用同一批新聞與問卷樣本、相同提示、上下文、工具與評分標準。先評估授權和資料邊界；測完才比較正確率與修正成本，別把家族印象當成結果。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">8B 量化檔只有幾 GB，為什麼仍需要更多記憶體？</h2><p>題例 Llama-3.1-8B-Instruct-Q4_K_M.gguf：家族、版本、8B 參數、指令版、量化方法與 GGUF 格式。Base 常用於續寫，Instruct／Chat 接指令；Coder／Math 是用途特化。</p><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">估算</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">8B 範例</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">權重大小 ≈ 參數量 × 位元數 ÷ 8</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">FP16 約 16 GB；Q8 檔例約 8.5 GB；理想 Q4 約 4 GB。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">實際量化檔＋暫存</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Q4_K_M 含量化額外資訊，例約 4.9 GB；再加 8K 脈絡的 KV cache 約 1 GB 與執行開銷，合計約 6 GB 起。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">格式與框架</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">GGUF 常見於 Ollama／llama.cpp；MLX 版可用 Apple Silicon 的相容框架。</td></tr></table><p>模型檔之外，還要留脈絡快取、框架和系統空間。若出現記憶體交換，先縮短輸入，或試較小的量化版和參數規模。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">比較兩個 MoE 時，總參數和活躍參數各影響哪裡？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">規格與部署例</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Qwen4-35B-A3B</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Inkling 2 Mini</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">模型家族</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Alibaba；約 35B 總參數、3B 活躍。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Thinking Machines Lab；約 26.4B 總參數、3.4B 活躍。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">量化檔案例</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">約 30–39 GB。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">約 16–18 GB。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可比較的能力</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">中文、長文本、一般推理與程式。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">代理流程、工具呼叫、循環推理與程式。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">部署／授權</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">這兩個版本支援多模態、採 Apache 2.0；Mac 64 GB 可試量化版。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">128 GB 容量可留較長脈絡或試較高精度；以實際版本與框架為準。</td></tr></table><p><span style="border-bottom:4px solid #d87528" data-tip="混合專家模型：每個詞元只動用部分專家。">MoE</span> 權重要看總量；每個詞元的部分運算才與活躍參數有關。兩個數字都不能單獨預測工具呼叫是否成功、中文摘要是否正確。</p><p class="cite">選例依據：2026 年 12 月 6 日社群熱度與下載量（約 742 萬、578 萬）；非基準測試分數或現行排名。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">要替週報選地端模型，同一台機器怎麼測？</h2><div class="cols"><div class="card soft"><h3>測新聞摘要：兩個模型用同一批文字</h3><p>請 Qwen4 和 Inkling 2 Mini 標註同一批新聞。對照人工標籤、來源段落、長文遺漏與處理時間。</p></div><div class="card fill"><h3>測工具流程：兩個模型跑同一個案例</h3><p>再讓兩者查同一組授權資料，用相同工具和參數規則，檢查呼叫、回傳與輸出。</p></div></div><p>例如在 64 GB 或 128 GB 的 Mac Studio 分別載入量化版。兩份檔可以同時存放，不必同時載入記憶體。</p><p>依實測決定擅長的工作；下載熱度只能用來選測試候選。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">模型只在本機運算，怎麼加入可核對的新聞查詢？</h2><p>連網的是查詢工具，不是模型權重。先確認推論框架與 Instruct／Chat 版支援 tool calling；8B 和 32K 是課堂試跑選例，不是硬門檻。</p><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">自己要配置的層</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">課堂例</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">推論引擎</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Ollama／LM Studio／vLLM。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">介面或框架</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Open WebUI／LangChain／n8n。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">工具</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">搜尋 API、RAG 向量庫或程式執行器。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">規則</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">提示詞寫何時呼叫哪個工具、如何回查來源。</td></tr></table><p>用 Ollama、Qwen3 8B、Open WebUI 接一個獲授權的搜尋工具。先試公開問題，核對送出的關鍵詞、回傳結果和引用。失敗時先減少工具種類、說清參數。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">只換本機模型，和自行管理整個工具流程差在哪？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">面向</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">桌面工具掛接 Ollama</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">自行整合 Open WebUI／n8n／MCP</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">掌握範圍</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">替換模型；原產品提供介面與已設計的工作流程。當時例示僅 Codex 模式，非一般聊天或語音。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">模型、工具、介面都能選；搜尋、RAG 與任務規則可依用途設定。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">工具品質</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">介面流程未必適合每個小模型；用原本的測試題確認參數與結果。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可先只接一個工具，對著模型能力逐步增加。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">資料與多人用</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">不能從「推論在本機」推論整個產品都離線；選雲端模型或搜尋仍有外部傳輸。</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可設為受控區網中的多人服務；需自管登入、權限和維護。</td></tr></table><p>先決定哪些事需要控制。若只想在熟悉的介面跑推論，檢查它支援哪些模型與模式。若要掌控資料流、搜尋、使用者權限及日誌，則評估整套自架和維護成本。</p><p class="cite">Ollama v0.34（2026 年 9 月）案例；支援依版本更新；<a target="_blank" rel="noopener" href="https://docs.ollama.com/integrations/chatgpt">Ollama 整合文件</a></p></section>
-<section class="slide"><h2 style="color:#b94c0c">16 GB 的 Mac mini，週報流程先試哪一步？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">規模／用途</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">課堂估算與限制</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">3B–8B（4-bit）</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">較穩妥。以 8B 量化版、8K–16K 脈絡先試；生成速度約 20–30 詞元／秒，為個別情境估算。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">12B–14B／20B MoE</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">前者可能要縮短脈絡；約 12 GB 檔案的 20B MoE 已接近容量上限。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">30B 以上或高精度權重</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">加上作業系統、其他 App 與推論暫存後，不適合當預設工作配置。</td></tr></table><p>先用 4-bit 的 3B 至 8B 模型做一小批摘要或標註。以此課堂例估留 10–11 GB 給模型；4-bit 權重粗估每十億參數 0.5 GB，再計入快取，不能把 RAM 用滿。</p><p>記下硬體、脈絡、量化和每秒詞元。若其他 App 讓記憶體交換增加，先縮脈絡或換模型；長流程另做測試。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">128 GB 能載入大模型，為什麼仍要測速度和多人同跑？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">4-bit 粗估</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">配置例</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">7B–14B／30B</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">分別約 3–7 GB／15–20 GB，可留空間給多個模型或長脈絡。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">70B／120B MoE</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">分別約 35–40 GB／60–70 GB；密集模型能載入未必生成得快。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">200B</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">約 100–110 GB，接近實用上限，還要留出推論暫存。</td></tr></table><p>以單節點 273 GB/s 為課堂例；120B MoE 的約 30–40 詞元／秒是情境估算，不是保證。可用 vLLM 或 TensorRT-LLM 測長脈絡、私有 RAG、多人需求與本機微調。</p><p>互連增大可用容量，也增加通訊工作。以相近輸入長度與固定並行數測速度；別把「塞得下」當成「多人用也快」。</p></section>
-<section class="slide" id="literacy"><div class="kicker">SECTION 05 · AI Literacy</div><h2 style="color:#b94c0c">05｜交週報前，先查外傳，再核對來源</h2><p>一份週報同時用公開報導與受限問卷。會用 AI 建東西之外，還要說清資料送去了哪裡、哪些主張有出處。</p><ul><li>用授權、能否辨識個人和外流風險，將素材分三類。</li><li>同一份公開資料採兩種輸入法，核對回答及來源。</li></ul></section>
-<section class="slide"><h2 style="color:#b94c0c">同組拿到公開報導、名單和金鑰，哪些可交給線上工具？</h2><table style="width:100%;font-size:22px;line-height:1.25;border-collapse:collapse;color:#1d3854;margin:8px 0"><tr><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先分三類</th><th style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">例子和處理</th></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">通常可用（仍看權利與規範）</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">公開課綱、公告、文獻、開源程式、可分享的個人草稿、去識別的統計或純技術問題。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先確認授權並處理</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">名單、訪談逐字稿、問卷原始回覆和未發表研究。可改用代號、合成小樣本或只提供結構；去識別後仍須評估再辨識。</td></tr><tr><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">不可直接上傳</td><td style="padding:5px 10px;text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">病歷、成績、輔導紀錄、保密合約、密碼與金鑰、受研究倫理要求限制的原始資料。只在符合制度且受控的環境處理。</td></tr></table><p>機構授權不代表所有素材都能送出：另查保存、訓練、外連和存取權限，以及原本的授權與研究規範。</p><p>如果現在只測程式流程，可先用兩行合成資料代替問卷；確認原始資料的受控處理方式再執行。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">課堂檢核：同樣要做摘要，三種材料怎麼分流？</h2><p>三份材料交付形式相同，但讀取權限和外流影響不同。先決定檔案能不能離開目前的環境，再選工具。</p><ul><li><b>公開課綱：</b> 核對可用條款後，分別貼正文和上傳檔案，對照答案。</li><li><b>有學號的問卷：</b> 不直接上傳。測流程用合成小樣本；實際處理另依研究規範。</li><li><b>受保密約定的文件：</b> 只能在符合授權和組織規範的受控環境使用。</li></ul><p>改用本機模型時，也要查外掛、日誌、搜尋和其他連線是否會送出內容。</p></section>
-<section class="slide"><h2 style="color:#b94c0c">交出週報前，用兩項練習檢查代理真的做了什麼</h2><ul><li><b>選工作層次：</b> 摘要草稿可用對話；自動重跑交叉表要保留腳本、欄位定義和結果。</li><li><b>查工具證據：</b> 開啟新聞結果中的原文，找到支持主張的段落和日期。</li><li><b>核對資料流向：</b> 確認問卷只用允許的資料和環境；如需測線上工具，先換成公開或合成素材。</li></ul><p><b>練習 1</b>：同一份公開資料，各用貼內容與上傳檔案問一題、對照回答。<br><b>練習 2</b>：問一個需即時查詢的問題，找工具事件、原文與日期；沒有證據就標哪些不能驗證。</p></section></div><div id="grid"></div></div></main>
+<section class="slide"><h2>作答檔只有 1 和 2，哪裡查它們代表什麼？</h2><p>同一個 1，在年齡與居住地題目代表不同答案。把題號、原題、欄名、選項文字和順序放在 codebook，分析和人工抽查才用同一套定義。</p><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">區塊：性別年齡居住地</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">欄位與題目</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">代碼例子</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Q44</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">columns: [Q44]；性別？</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">1：男性，2：女性。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Q45</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">columns: [Q45]；年齡？<br>ordinal: true 表示選項有順序。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">1：20～24，2：25～29，依此類推。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Q43</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">columns: [Q43]；請問目前居住在哪一個縣市？</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">1：基隆市，2：台北市，依此類推。</td></tr></table><p>可用 questions 陣列逐題記錄，labels 把代碼連到選項；有排序的年齡組才標 ordinal。再把每題欄位與作答 CSV 比對。</p></section>
+<section class="slide"><h2>交叉分析前，如何發現代碼簿和作答檔沒對上？</h2><p>從專案根目錄執行：<code>python src/verify_codebook.py</code>。先驗證欄位及代碼，再跑交叉分析。</p><div class="timeline"><div><b>輸入</b><span>讀 data/codebook.json 的欄位與選項定義，以及 data/ 內的合併作答 CSV。</span></div><div><b>處理</b><span>用 pandas 比對：① 定義欄位都在 CSV？② CSV 欄位都有定義？③ 單選與矩陣值符合代碼？④ 複選欄位值和選項文字一致？</span></div><div><b>輸出</b><span>終端機列印摘要，並寫出 outputs/codebook_alignment_report.txt，標明對齊或落差。</span></div></div><p>如果新一批 CSV 有沒定義的欄位或代碼，先修資料與代碼簿的對照，再重跑檢查。將報告留在 outputs/，讓組員知道哪些條件已核對。</p></section>
+<section class="slide"><h2>換電腦執行後缺 pandas，import 怎麼幫著找原因？</h2><p><code>import json</code>；<code>from pathlib import Path</code>；<code>import pandas as pd</code></p><div class="timeline"><div><b>json｜標準庫</b><span>把 codebook.json 的文字解析成 Python 字典和串列，程式才能依鍵名與層次取值。</span></div><div><b>pathlib｜標準庫</b><span>組合、定位檔案路徑；比自己用斜線拼接更適合跨作業系統。</span></div><div><b>pandas｜第三方套件</b><span>把 CSV 讀成 DataFrame，供讀欄位、去除重複值和比對；先裝在專案使用的 Python 環境。</span></div></div><p>json、pathlib 隨 Python 安裝；pandas 要裝在實際執行專案的環境。先確認目前用哪個 Python，再補依賴，不必反覆改分析程式。</p></section>
+<section class="slide" id="local"><div class="kicker">SECTION 04 · Local Models</div><h2>04｜問卷不能送雲端，先算地端能做哪些事</h2><p>同一份週報可拆開處理：新聞是公開來源，受限的問卷資料只在受控環境使用。先畫資料流向，再檢查地端模型的記憶體、速度和輸入長度。</p><ul><li>比較自架和線上服務的資料、維護及成本。</li><li>讀型號、量化檔和推論框架，估算機器能否載入。</li><li>逐項測試地端搜索與工具呼叫，追查請求有沒有外傳。</li></ul></section>
+<section class="slide"><h2>在地端跑問卷，在雲端擬公開摘要，兩邊差在哪？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">面向</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">地端／自架</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">雲端／線上 API</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">資料流向</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">權重與推論可留在內部；要查外掛、日誌或搜尋工具是否會送資料出去。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">資料送至服務提供者；看機構合約、服務條款、保存與存取規則。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">成本</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先買設備；再算電力、升級與自己維護的時間。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">通常按用量或方案付費，不用自行維護推論機器。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">能力</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">能裝哪些模型看權重、量化、記憶體與框架。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可快速試大型或多模態模型；依方案和授權可用。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">維護</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">自管更新、帳號、工具與備份。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">供應商維護平台；使用者仍要管理授權與資料。</td></tr></table><p>同一個專案可以混用：受限問卷留在受控地端；經允許外傳的公開素材才考慮雲端。是否外傳要逐項核對推論、日誌、外掛、搜尋和備份。</p></section>
+<section class="slide"><h2>都寫 256 GB，兩台 Spark 和一台 Mac 為何不能直接換算？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">面向</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">DGX Spark ×2</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Mac Studio 256 GB</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">記憶體</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">128 GB ×2，分布在兩節點；需要分散式推論，非單一位址空間。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">256 GB 統一記憶體，單機設定較直觀。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">頻寬／互連</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">課堂例：每節點 273 GB/s；ConnectX-7 200 Gb/s、RDMA。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">課堂例：單機約 1.2 TB/s；沒有跨機記憶體池。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">工具與用途</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">CUDA、TensorRT-LLM、vLLM；適合把開發流程對齊 CUDA 或比較長提示的預填吞吐。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">MLX、llama.cpp；兼作工作站，適合想簡化部署、測單機生成。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先前價格例</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">按當時美國定價估約 US$8,000（兩台）。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">按當時美國定價估約 US$9,499（含記憶體選配）。</td></tr></table><p>兩台的總記憶體由分散式框架管理，不是一個位址空間，跨節點還要傳資料。先用相同模型與脈絡量生成速度，再看瓶頸是容量、頻寬還是互連。</p><p class="cite">2026 年 9 月比較例；精確型號、價格、供貨與實效請另查；<a target="_blank" rel="noopener" href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/">NVIDIA DGX Spark</a>；<a target="_blank" rel="noopener" href="https://www.apple.com/mac-studio/">Apple Mac Studio</a></p></section>
+<section class="slide"><h2>比較模型前，如何讓兩個測試真的公平？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">家族</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">比較方向；以同一組實測題核對</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">OpenAI（GPT）</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">型號分工、圖像／語音與工具生態；看需要的模式是否在同一工作流程。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Anthropic（Claude）</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">長文、程式、工具與代理；檢查長文件來源、執行紀錄和輸出品質。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Google（Gemini）</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">脈絡、語影音與 Google 服務接合；可用額度依方案與時點。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">DeepSeek</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可下載的模型、R 系列推理；要確認個別版本權重、授權與成本。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Llama／Qwen／Mistral／Gemma</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">部分權重可自架或微調；依牌照與版本比對，不把開放權重等同於無限制。</td></tr></table><p>用同一批新聞與問卷樣本、相同提示、上下文、工具與評分標準。先評估授權和資料邊界；測完才比較正確率與修正成本，別把家族印象當成結果。</p></section>
+<section class="slide"><h2>8B 量化檔只有幾 GB，為什麼仍需要更多記憶體？</h2><p>題例 Llama-3.1-8B-Instruct-Q4_K_M.gguf：家族、版本、8B 參數、指令版、量化方法與 GGUF 格式。Base 常用於續寫，Instruct／Chat 接指令；Coder／Math 是用途特化。</p><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">估算</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">8B 範例</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">權重大小 ≈ 參數量 × 位元數 ÷ 8</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">FP16 約 16 GB；Q8 檔例約 8.5 GB；理想 Q4 約 4 GB。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">實際量化檔＋暫存</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Q4_K_M 含量化額外資訊，例約 4.9 GB；再加 8K 脈絡的 KV cache 約 1 GB 與執行開銷，合計約 6 GB 起。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">格式與框架</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">GGUF 常見於 Ollama／llama.cpp；MLX 版可用 Apple Silicon 的相容框架。</td></tr></table><p>模型檔之外，還要留脈絡快取、框架和系統空間。若出現記憶體交換，先縮短輸入，或試較小的量化版和參數規模。</p></section>
+<section class="slide"><h2>比較兩個 MoE 時，總參數和活躍參數各影響哪裡？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">規格與部署例</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Qwen4-35B-A3B</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Inkling 2 Mini</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">模型家族</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Alibaba；約 35B 總參數、3B 活躍。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Thinking Machines Lab；約 26.4B 總參數、3.4B 活躍。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">量化檔案例</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">約 30–39 GB。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">約 16–18 GB。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可比較的能力</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">中文、長文本、一般推理與程式。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">代理流程、工具呼叫、循環推理與程式。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">部署／授權</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">這兩個版本支援多模態、採 Apache 2.0；Mac 64 GB 可試量化版。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">128 GB 容量可留較長脈絡或試較高精度；以實際版本與框架為準。</td></tr></table><p><span style="border-bottom:4px solid #d87528" data-tip="混合專家模型：每個詞元只動用部分專家。">MoE</span> 權重要看總量；每個詞元的部分運算才與活躍參數有關。兩個數字都不能單獨預測工具呼叫是否成功、中文摘要是否正確。</p><p class="cite">選例依據：2026 年 12 月 6 日社群熱度與下載量（約 742 萬、578 萬）；非基準測試分數或現行排名。</p></section>
+<section class="slide"><h2>要替週報選地端模型，同一台機器怎麼測？</h2><div class="cols"><div class="card soft"><h3>測新聞摘要：兩個模型用同一批文字</h3><p>請 Qwen4 和 Inkling 2 Mini 標註同一批新聞。對照人工標籤、來源段落、長文遺漏與處理時間。</p></div><div class="card fill"><h3>測工具流程：兩個模型跑同一個案例</h3><p>再讓兩者查同一組授權資料，用相同工具和參數規則，檢查呼叫、回傳與輸出。</p></div></div><p>例如在 64 GB 或 128 GB 的 Mac Studio 分別載入量化版。兩份檔可以同時存放，不必同時載入記憶體。</p><p>依實測決定擅長的工作；下載熱度只能用來選測試候選。</p></section>
+<section class="slide"><h2>模型只在本機運算，怎麼加入可核對的新聞查詢？</h2><p>連網的是查詢工具，不是模型權重。先確認推論框架與 Instruct／Chat 版支援 tool calling；8B 和 32K 是課堂試跑選例，不是硬門檻。</p><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">自己要配置的層</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">課堂例</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">推論引擎</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Ollama／LM Studio／vLLM。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">介面或框架</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">Open WebUI／LangChain／n8n。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">工具</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">搜尋 API、RAG 向量庫或程式執行器。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">規則</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">提示詞寫何時呼叫哪個工具、如何回查來源。</td></tr></table><p>用 Ollama、Qwen3 8B、Open WebUI 接一個獲授權的搜尋工具。先試公開問題，核對送出的關鍵詞、回傳結果和引用。失敗時先減少工具種類、說清參數。</p></section>
+<section class="slide"><h2>只換本機模型，和自行管理整個工具流程差在哪？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">面向</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">桌面工具掛接 Ollama</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">自行整合 Open WebUI／n8n／MCP</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">掌握範圍</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">替換模型；原產品提供介面與已設計的工作流程。當時例示僅 Codex 模式，非一般聊天或語音。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">模型、工具、介面都能選；搜尋、RAG 與任務規則可依用途設定。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">工具品質</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">介面流程未必適合每個小模型；用原本的測試題確認參數與結果。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可先只接一個工具，對著模型能力逐步增加。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">資料與多人用</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">不能從「推論在本機」推論整個產品都離線；選雲端模型或搜尋仍有外部傳輸。</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">可設為受控區網中的多人服務；需自管登入、權限和維護。</td></tr></table><p>先決定哪些事需要控制。若只想在熟悉的介面跑推論，檢查它支援哪些模型與模式。若要掌控資料流、搜尋、使用者權限及日誌，則評估整套自架和維護成本。</p><p class="cite">Ollama v0.34（2026 年 9 月）案例；支援依版本更新；<a target="_blank" rel="noopener" href="https://docs.ollama.com/integrations/chatgpt">Ollama 整合文件</a></p></section>
+<section class="slide"><h2>16 GB 的 Mac mini，週報流程先試哪一步？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">規模／用途</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">課堂估算與限制</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">3B–8B（4-bit）</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">較穩妥。以 8B 量化版、8K–16K 脈絡先試；生成速度約 20–30 詞元／秒，為個別情境估算。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">12B–14B／20B MoE</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">前者可能要縮短脈絡；約 12 GB 檔案的 20B MoE 已接近容量上限。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">30B 以上或高精度權重</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">加上作業系統、其他 App 與推論暫存後，不適合當預設工作配置。</td></tr></table><p>先用 4-bit 的 3B 至 8B 模型做一小批摘要或標註。以此課堂例估留 10–11 GB 給模型；4-bit 權重粗估每十億參數 0.5 GB，再計入快取，不能把 RAM 用滿。</p><p>記下硬體、脈絡、量化和每秒詞元。若其他 App 讓記憶體交換增加，先縮脈絡或換模型；長流程另做測試。</p></section>
+<section class="slide"><h2>128 GB 能載入大模型，為什麼仍要測速度和多人同跑？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">4-bit 粗估</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">配置例</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">7B–14B／30B</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">分別約 3–7 GB／15–20 GB，可留空間給多個模型或長脈絡。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">70B／120B MoE</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">分別約 35–40 GB／60–70 GB；密集模型能載入未必生成得快。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">200B</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">約 100–110 GB，接近實用上限，還要留出推論暫存。</td></tr></table><p>以單節點 273 GB/s 為課堂例；120B MoE 的約 30–40 詞元／秒是情境估算，不是保證。可用 vLLM 或 TensorRT-LLM 測長脈絡、私有 RAG、多人需求與本機微調。</p><p>互連增大可用容量，也增加通訊工作。以相近輸入長度與固定並行數測速度；別把「塞得下」當成「多人用也快」。</p></section>
+<section class="slide" id="literacy"><div class="kicker">SECTION 05 · AI Literacy</div><h2>05｜交週報前，先查外傳，再核對來源</h2><p>一份週報同時用公開報導與受限問卷。會用 AI 建東西之外，還要說清資料送去了哪裡、哪些主張有出處。</p><ul><li>用授權、能否辨識個人和外流風險，將素材分三類。</li><li>同一份公開資料採兩種輸入法，核對回答及來源。</li></ul></section>
+<section class="slide"><h2>同組拿到公開報導、名單和金鑰，哪些可交給線上工具？</h2><table style="width:100%;border-collapse:collapse;color:#1d3854"><tr><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先分三類</th><th style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">例子和處理</th></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">通常可用（仍看權利與規範）</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">公開課綱、公告、文獻、開源程式、可分享的個人草稿、去識別的統計或純技術問題。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">先確認授權並處理</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">名單、訪談逐字稿、問卷原始回覆和未發表研究。可改用代號、合成小樣本或只提供結構；去識別後仍須評估再辨識。</td></tr><tr><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">不可直接上傳</td><td style="text-align:left;border-bottom:1px solid #dde4ec;vertical-align:top">病歷、成績、輔導紀錄、保密合約、密碼與金鑰、受研究倫理要求限制的原始資料。只在符合制度且受控的環境處理。</td></tr></table><p>機構授權不代表所有素材都能送出：另查保存、訓練、外連和存取權限，以及原本的授權與研究規範。</p><p>如果現在只測程式流程，可先用兩行合成資料代替問卷；確認原始資料的受控處理方式再執行。</p></section>
+<section class="slide"><h2>課堂檢核：同樣要做摘要，三種材料怎麼分流？</h2><p>三份材料交付形式相同，但讀取權限和外流影響不同。先決定檔案能不能離開目前的環境，再選工具。</p><ul><li><b>公開課綱：</b> 核對可用條款後，分別貼正文和上傳檔案，對照答案。</li><li><b>有學號的問卷：</b> 不直接上傳。測流程用合成小樣本；實際處理另依研究規範。</li><li><b>受保密約定的文件：</b> 只能在符合授權和組織規範的受控環境使用。</li></ul><p>改用本機模型時，也要查外掛、日誌、搜尋和其他連線是否會送出內容。</p></section>
+<section class="slide"><h2>交出週報前，用兩項練習檢查代理真的做了什麼</h2><ul><li><b>選工作層次：</b> 摘要草稿可用對話；自動重跑交叉表要保留腳本、欄位定義和結果。</li><li><b>查工具證據：</b> 開啟新聞結果中的原文，找到支持主張的段落和日期。</li><li><b>核對資料流向：</b> 確認問卷只用允許的資料和環境；如需測線上工具，先換成公開或合成素材。</li></ul><p><b>練習 1</b>：同一份公開資料，各用貼內容與上傳檔案問一題、對照回答。<br><b>練習 2</b>：問一個需即時查詢的問題，找工具事件、原文與日期；沒有證據就標哪些不能驗證。</p></section></div><div id="grid"></div><div id="hud"><i id="prog"></i><span id="pnum"></span></div><div id="blank"></div><div id="jump" hidden></div><div id="note" hidden></div></div></main>
 
-<script>const CFG={"user":"jirlong","slug":"using-ai-agents","theme":"ciel","isOwner":false,"layouts":{},"palette":[],"ai":[],"bridge":"\u003cscript data-slide-bridge>addEventListener(\"keydown\",function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var k=/^[a-z]$/i.test(e.key)?e.key.toLowerCase():/^Key[A-Z]$/.test(e.code||\"\")?e.code.slice(3).toLowerCase():e.key;if([\"ArrowRight\",\"ArrowLeft\",\"PageDown\",\"PageUp\",\"Home\",\"End\",\"Escape\",\"s\",\"g\",\"f\",\"e\",\"t\"].indexOf(k)>-1)parent.postMessage({slideKey:k},\"*\")})\u003c/script>","tokens":{},"themes":{}};</script>
+<div id="help" hidden><div class="card"><h2>快捷鍵<button type="button">關閉</button></h2><div class="cols"><div><h3>放映與瀏覽</h3><dl><dt><kbd>←</kbd>、<kbd>→</kbd></dt><dd>上一頁、下一頁（空白鍵、PageUp、PageDown 亦可）</dd><dt><kbd>↑</kbd>、<kbd>↓</kbd></dt><dd>在側欄點過頁面後：上一頁、下一頁</dd><dt><kbd>Home</kbd>、<kbd>End</kbd></dt><dd>第一頁、最後一頁</dd><dt><kbd>數字</kbd> <kbd>Enter</kbd></dt><dd>輸入頁碼後按 Enter，直接跳到那一頁</dd><dt><kbd>F</kbd></dt><dd>全螢幕；Esc 離開</dd><dt><kbd>G</kbd></dt><dd>頁面總覽</dd><dt><kbd>S</kbd></dt><dd>開關側欄</dd><dt><kbd>B</kbd>、<kbd>W</kbd></dt><dd>黑屏、白屏；按任意鍵回到投影片</dd><dt><kbd>T</kbd></dt><dd>內文改用襯線體閱讀（只影響這個瀏覽器）</dd><dt><kbd>L</kbd></dt><dd>把游標變成紅色指示點</dd><dt><kbd>P</kbd></dt><dd>全螢幕時顯示或隱藏頁碼與進度條</dd><dt><kbd>?</kbd></dt><dd>開關這張表</dd></dl></div></div></div></div>
+<script>const CFG={"rev":"","user":"jirlong","slug":"using-ai-agents","theme":"ciel","isOwner":false,"layouts":{},"palette":[],"ai":[],"bridge":"\u003cscript data-slide-bridge>addEventListener(\"keydown\",function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var k=/^[a-z]$/i.test(e.key)?e.key.toLowerCase():/^Key[A-Z]$/.test(e.code||\"\")?e.code.slice(3).toLowerCase():e.key;if([\"ArrowRight\",\"ArrowLeft\",\"PageDown\",\"PageUp\",\"Home\",\"End\",\"Escape\",\"s\",\"g\",\"f\",\"e\",\"t\"].indexOf(k)>-1)parent.postMessage({slideKey:k},\"*\")})\u003c/script>","tokens":{"title":"#b94c0c","sub":"#215a83","cardtitle":"#215a83","notebar":"#4382ad","rule":"#4382ad","notebg":"#e8f4fc"},"sizes":{"top":[0,240,40],"bottom":[0,240,36],"side":[20,400,140],"gap":[0,80,24],"body":[18,36,24],"small":[16,30,22],"h2":[24,56,32],"table":[14,32,22],"sech2":[32,96,60],"secnumsz":[80,280,200]},"percents":{"tipalpha":[0,100,72]},"choices":{"linkline":["underline","none"],"linkhover":["underline","none"],"titlestyle":["bubble","plain"],"titlewt":["700","600","500","400"],"subwt":["700","600","500","400"],"thwt":["700","600","500","400"]},"secpadCss":":is(#stage,#desSheet,.box) .slide.section > h2{padding:6px 24px;border-radius:14px}","titlePlainCss":":is(#stage,#desSheet,.box) .slide:not(.section):not(.cover) > h2,:is(#stage,#desSheet,.box) .slide:not(.section):not(.cover) > div:not([class]) > h2{align-self:flex-start;width:auto;max-width:none;margin-left:0;padding:0;border-radius:0;background:var(--s-titlebg,none)}","roleNames":{},"kinds":[],"extraTokens":{"title":"ink","titlebg":"sunk","sub":"accent","link":"accent","linkhc":"link","cardtitle":"accent","thbg":"sunk","thfg":"ink","rowhead":"accent","foot":"muted","notebar":"line","rule":"accent","notebg":"markpale","tdfg":"ink","secnum":"section","secbar":"accent","sectitle":"onsection","sectitlebg":"section","tipbg":"ink","tipfg":"bg","tipline":"tipbg","codebg":"ink","codefg":"bg"},"serifCss":":is(#stage,#desSheet,.box) .slide,:is(#stage,#desSheet,.box) .slide :is(blockquote,.quote){font-family:var(--s-serif)}:is(#stage,#desSheet,.box) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var(--s-sans)}","serifFont":"https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&display=swap","themes":{}};</script>
 <script>
+function fitGaps(){
+  const st=document.getElementById('stage');if(!st)return;
+  const all=[...st.querySelectorAll(':scope > .slide')];if(!all.length)return;
+  st.classList.add('measuring');
+  const over=s=>{const cs=getComputedStyle(s),top=parseFloat(cs.paddingTop),bot=s.clientHeight-parseFloat(cs.paddingBottom);
+    for(const c of s.children){const p=getComputedStyle(c);if(p.display==='none'||p.position==='absolute'||p.position==='fixed')continue;
+      if(c.offsetTop<top-1||c.offsetTop+c.offsetHeight>bot+1)return true}
+    return false};
+  all.forEach(s=>{if(s.matches('.cover'))return;s.removeAttribute('data-fit');
+    for(let i=1;i<=4&&over(s);i++)s.setAttribute('data-fit',i);
+    if(s.getAttribute('data-fit')==='4'&&over(s))s.setAttribute('data-fit','over')});
+  linkLines(st);
+  st.classList.remove('measuring');
+}
+// Connector lines. A line is <div class="shape ln"> from one end to the other: left, top and width
+// place it level and "rotate" turns it about its middle. An end may be attached to a block of the
+// same slide: data-a (start) or data-b (end) holds the block's data-k value, then ":" and the side
+// (t, r, b, l: the middle of that edge; c: the centre). Without a side the nearest one is taken.
+// linkLines puts attached ends back on their blocks, so a line follows a block that moved.
+function lineEnds(el){
+  const st=el.style,m=(st.translate||'').match(/-?[\d.]+/g)||[],w=parseFloat(st.width)||el.offsetWidth,a=(parseFloat(st.rotate)||0)*Math.PI/180,
+    L=st.left?parseFloat(st.left):el.offsetLeft,T=st.top?parseFloat(st.top):el.offsetTop,
+    cx=L+w/2+(parseFloat(m[0])||0),cy=T+(el.offsetHeight||14)/2+(parseFloat(m[1])||0),dx=Math.cos(a)*w/2,dy=Math.sin(a)*w/2;
+  return[cx-dx,cy-dy,cx+dx,cy+dy];
+}
+function setEnds(el,x1,y1,x2,y2){
+  const r=v=>Math.round(v*10)/10,L=Math.max(8,Math.hypot(x2-x1,y2-y1)),h=el.offsetHeight||14,a=r(Math.atan2(y2-y1,x2-x1)*180/Math.PI),st=el.style;
+  st.position='absolute';st.left=r((x1+x2)/2-L/2)+'px';st.top=r((y1+y2)/2-h/2)+'px';st.width=r(L)+'px';st.removeProperty('translate');
+  if(a)st.rotate=a+'deg';else st.removeProperty('rotate');
+}
+function linkTarget(sl,spec){const i=spec.lastIndexOf(':'),key=i<0?spec:spec.slice(0,i);
+  return[...sl.querySelectorAll('[data-k]')].find(x=>x.getAttribute('data-k')===key)||null}
+function linkPoints(sl,spec){ // where an attached end may sit, in slide px: one point, or four when no side is named
+  const t=linkTarget(sl,spec);if(!t)return null;
+  const s=sl.getBoundingClientRect(),k=s.width/1280,q=t.getBoundingClientRect();if(!k||!(q.width||q.height))return[];
+  const l=(q.left-s.left)/k,tp=(q.top-s.top)/k,r=(q.right-s.left)/k,b=(q.bottom-s.top)/k,P={t:[(l+r)/2,tp],r:[r,(tp+b)/2],b:[(l+r)/2,b],l:[l,(tp+b)/2],c:[(l+r)/2,(tp+b)/2]};
+  const i=spec.lastIndexOf(':'),side=i<0?'':spec.slice(i+1);return P[side]?[P[side]]:[P.t,P.r,P.b,P.l];
+}
+function linkLines(root,skip){
+  skip=skip||window.linkSkip;let n=0;
+  root.querySelectorAll('.shape.ln[data-a],.shape.ln[data-b]').forEach(el=>{
+    const sl=el.closest('.slide');if(!sl||el.parentElement!==sl||(skip&&skip(el)))return;
+    const e=lineEnds(el),A=el.getAttribute('data-a'),B=el.getAttribute('data-b');let pa=A?linkPoints(sl,A):null,pb=B?linkPoints(sl,B):null;
+    if(A&&!pa)el.removeAttribute('data-a');if(B&&!pb)el.removeAttribute('data-b'); // the block is gone: the end stays where it is
+    if((pa&&!pa.length)||(pb&&!pb.length))return; // not laid out now
+    pa=pa||[[e[0],e[1]]];pb=pb||[[e[2],e[3]]];let best=null;
+    pa.forEach(p=>pb.forEach(q=>{const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(!best||d<best[0])best=[d,p,q]}));
+    const p=best[1],q=best[2];
+    if(Math.abs(p[0]-e[0])+Math.abs(p[1]-e[1])+Math.abs(q[0]-e[2])+Math.abs(q[1]-e[3])<0.35)return;
+    setEnds(el,p[0],p[1],q[0],q[1]);n++});
+  return n;
+}
+</script><script>
 const $=id=>document.getElementById(id);
 const stage=$('stage'),view=$('view'),nav=$('nav');
 let cur=0,dirty=false,saving=false,timer=null,sideTimer=null;
@@ -436,6 +579,7 @@ function go(i){
   [...nav.children].forEach((t,j)=>t.classList.toggle('on',j===cur));
   if(document.body.classList.contains('grid'))[...grid.querySelectorAll('.th')].forEach((t,j)=>{t.classList.toggle('on',j===cur);if(j===cur)t.scrollIntoView({block:'nearest'})});
   $('pos').textContent=(cur+1)+' / '+all.length;
+  $('pnum').textContent=(cur+1)+' / '+all.length;$('prog').style.width=(all.length>1?cur/(all.length-1)*100:100)+'%';
   if(!THUMB)history.replaceState(null,'','#'+(cur+1));
   if(nav.children[cur])nav.children[cur].scrollIntoView({block:'nearest'});
 }
@@ -459,12 +603,35 @@ addEventListener('keydown',e=>{
     e.preventDefault();keyOf(e)==='y'||e.shiftKey?redo():undo();return}
   if(inText){if(e.key==='Escape')e.target.blur();return}
   if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='?'||(e.shiftKey&&e.code==='Slash')){setHelp($('help').hidden);e.preventDefault();return}
+  if(!$('help').hidden){if(e.key==='Escape')setHelp(false);return}
   if(hotkey(keyOf(e)))e.preventDefault();
 });
 // With a Chinese input method on, a letter key reports the symbol it would type (or "Process"),
 // so letters are read from the physical key when the reported one is not a Latin letter.
 function keyOf(e){return /^[a-z]$/i.test(e.key)?e.key.toLowerCase():/^Key[A-Z]$/.test(e.code||'')?e.code.slice(3).toLowerCase():e.key}
+// ---- presenting: blank screen (B black, W white), pointer (L), page number and progress in full
+// screen (P), and a page number typed on the keyboard followed by Enter ----
+let digits='',digitTimer=null;const blank=()=>document.body.classList.contains('blank-b')||document.body.classList.contains('blank-w');
+function setBlank(c){const on=c&&!document.body.classList.contains('blank-'+c);document.body.classList.remove('blank-b','blank-w');if(on)document.body.classList.add('blank-'+c)}
+function setDigits(d){digits=d;clearTimeout(digitTimer);const j=$('jump');j.hidden=!d;if(d){j.textContent='前往第 '+d+' 頁，按 Enter';digitTimer=setTimeout(()=>setDigits(''),3000)}}
+const laser=document.createElement('div');laser.id='laser';document.body.appendChild(laser);
+addEventListener('mousemove',e=>{if(document.body.classList.contains('laser')){laser.style.left=e.clientX+'px';laser.style.top=e.clientY+'px'}});
+try{if(localStorage.getItem('sm.hud')==='0')document.body.classList.add('nohud')}catch(e){}
+function setHelp(on){$('help').hidden=!on}
 function hotkey(k){
+  if(blank()){setBlank(k==='b'||k==='w'?k:'');return true} // any key brings the slide back
+  if(!editing()&&!document.body.classList.contains('grid')){
+    if(/^[0-9]$/.test(k)){setDigits((digits+k).slice(0,4));return true}
+    if(digits){const n=parseInt(digits);setDigits('');if(k==='Enter'){go(n-1);return true}if(k==='Escape')return true}
+    if(k==='b'||k==='w'){setBlank(k);return true}
+    if(k==='l'){document.body.classList.toggle('laser');return true}
+    if(k==='p'){const off=document.body.classList.toggle('nohud');try{localStorage.setItem('sm.hud',off?'0':'1')}catch(e){}return true}
+  }
+  // with the keyboard in the side bar (after a click on a page there, or on 標題／縮圖), Up and Down
+  // turn the page instead of scrolling the list, and the focus follows the current page
+  if((k==='ArrowDown'||k==='ArrowUp')&&$('side').contains(document.activeElement)){
+    go(cur+(k==='ArrowDown'?1:-1));const t=nav.children[cur];if(t){t.focus({preventScroll:true});t.scrollIntoView({block:'nearest'})}return true}
   if(['ArrowRight','PageDown',' '].includes(k))go(cur+1);
   else if(['ArrowLeft','PageUp'].includes(k))go(cur-1);
   else if(k==='Home')go(0);else if(k==='End')go(slides().length-1);
@@ -479,7 +646,15 @@ function hotkey(k){
 }
 // A frame that was clicked keeps the keyboard; give it back when the pointer returns to the slide.
 addEventListener('mouseover',e=>{const a=document.activeElement;if(a&&a.tagName==='IFRAME'&&e.target!==a)a.blur()});
-view.addEventListener('click',e=>{if(document.fullscreenElement)go(cur+(e.clientX>innerWidth/2?1:-1))});
+view.addEventListener('click',e=>{if(blank()){setBlank('');return}if(document.fullscreenElement)go(cur+(e.clientX>innerWidth/2?1:-1))});
+// ---- menus on the bars: a click on the button opens its list; a click anywhere else closes it.
+// A list marked "stay" (arrange, table) stays open while its own buttons are used. ----
+document.addEventListener('click',e=>{const mb=e.target.closest&&e.target.closest('.mb');
+  document.querySelectorAll('.mp').forEach(m=>{if(mb&&m.parentElement===mb.parentElement){m.hidden=!m.hidden;m.style.marginLeft='';if(!m.hidden){const r=m.getBoundingClientRect(),d=Math.min(0,innerWidth-8-r.right)||Math.max(0,8-r.left);if(d)m.style.marginLeft=d+'px'}}else if(!(m.classList.contains('stay')&&m.contains(e.target)))m.hidden=true})});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const open=[...document.querySelectorAll('.mp:not([hidden])')];if(open.length){open.forEach(m=>{m.hidden=true});e.stopImmediatePropagation()}},true);
+// a list in the bar keeps the keyboard after a choice; hand it back so the shortcut keys work
+document.querySelectorAll('#bar select').forEach(x=>x.addEventListener('change',()=>x.blur()));
+$('bHelp').onclick=()=>setHelp(true);$('help').addEventListener('click',e=>{if(e.target.id==='help'||e.target.closest('button'))setHelp(false)});
 // deck keys reported by a live block that has the focus (see BRIDGE in embed.js)
 addEventListener('message',e=>{
   const k=e.data&&e.data.slideKey;if(!k||![...stage.querySelectorAll('iframe')].some(f=>f.contentWindow===e.source))return;
@@ -598,12 +773,63 @@ const cellbox=document.createElement('div');cellbox.id='cellbox';stage.appendChi
 const isCell=el=>!!el&&/^T[DH]$/.test(el.tagName);
 function curTable(){const t=isCell(editEl)?editEl.closest('table'):obj&&sel.length<2&&obj.tagName==='TABLE'?obj:null;
   if(!t||!cell||!cell.isConnected||cell.closest('table')!==t)cell=t?(isCell(editEl)?editEl:null):null;return t}
+// the table as a grid: m[row][column] is the cell that covers that square, so merged cells are counted right
+function tableMap(t){const rows=[...t.rows],m=rows.map(()=>[]);
+  rows.forEach((tr,r)=>{let c=0;[...tr.cells].forEach(x=>{while(m[r][c])c++;
+    for(let i=0;i<x.rowSpan&&r+i<rows.length;i++)for(let j=0;j<x.colSpan;j++)m[r+i][c+j]=x;c+=x.colSpan})});
+  return{rows,m,n:Math.max(0,...m.map(a=>a.length))}}
+// ---- column widths: lines on the column borders of the selected table are dragged; the widths are
+// stored in the table's <colgroup>, as shares of its width (px for a table only as wide as its content) ----
+const colbox=document.createElement('div');colbox.id='colbox';stage.appendChild(colbox);
+const hasCols=t=>[...t.children].some(x=>x.tagName==='COLGROUP');
+function clearCols(t){[...t.children].forEach(x=>{if(x.tagName==='COLGROUP')x.remove()})}
+// the width of every column as drawn now, in slide px
+function colWidths(t){const {rows,m,n}=tableMap(t),k=stage.getBoundingClientRect().width/1280,tr=t.getBoundingClientRect(),x=[0];
+  for(let j=1;j<n;j++){let v=null;for(let r=0;r<rows.length&&v===null;r++){const a=m[r][j-1],b=m[r][j];if(a&&a!==b)v=(a.getBoundingClientRect().right-tr.left)/k}x.push(v)}
+  x.push(tr.width/k);
+  for(let j=1;j<n;j++)if(x[j]===null){let b=j+1;while(x[b]===null)b++;x[j]=x[j-1]+(x[b]-x[j-1])/(b-j+1)} // no cell ends here (all merged): split evenly
+  return x.slice(1).map((v,j)=>v-x[j])}
+function setCols(t,w){const px=t.classList.contains('fit'),sum=w.reduce((a,b)=>a+b,0)||1;clearCols(t);
+  const g=document.createElement('colgroup'),f=t.firstElementChild;if(f&&f.tagName==='CAPTION')f.after(g);else t.prepend(g);
+  w.forEach(v=>{const c=document.createElement('col');c.style.width=px?Math.round(v)+'px':Math.round(v/sum*1000)/10+'%';g.appendChild(c)})}
+function placeCols(tb){
+  if(colDrag)return;colbox.textContent='';if(!tb)return;
+  const s=stage.getBoundingClientRect(),k=s.width/1280,r=tb.getBoundingClientRect(),w=colWidths(tb);
+  Object.assign(colbox.style,{left:(r.left-s.left)/k+'px',top:(r.top-s.top)/k+'px',width:r.width/k+'px',height:r.height/k+'px'});
+  const {rows,m}=tableMap(tb),rr=rows.map(tr=>tr.getBoundingClientRect());let x=0;
+  w.forEach((v,i)=>{x+=v;const last=i===w.length-1;if(last&&!tb.classList.contains('fit'))return; // a full-width table keeps its right side
+    // the line is drawn only beside rows where a border is, so it never lies across a merged cell
+    let from=-1;for(let j=0;j<=rows.length;j++){const open=j<rows.length&&(last||m[j][i]!==m[j][i+1]);
+      if(open&&from<0)from=j;
+      if(!open&&from>=0){const h=document.createElement('i');h.dataset.i=i;h.title='拖曳調整欄寬';
+        Object.assign(h.style,{left:x+'px',top:(rr[from].top-r.top)/k+'px',height:(rr[j-1].bottom-rr[from].top)/k+'px'});colbox.appendChild(h);from=-1}}});
+}
+let colDrag=null;
+function startCol(h,e){
+  const t=curTable();if(!t)return;
+  if(editEl){const el=editEl;stopText();cell=el;selectObj(t)}
+  const w=colWidths(t);
+  colDrag={t,i:+h.dataset.i,h,x0:e.clientX,w,was:[...t.children].filter(x=>x.tagName==='COLGROUP').map(x=>x.cloneNode(true)),moved:false};
+  setCols(t,w);document.body.classList.add('coldrag');h.classList.add('on');
+}
+addEventListener('mousemove',e=>{
+  if(!colDrag)return;const d=colDrag,k=stage.getBoundingClientRect().width/1280,MIN=40,w=d.w.slice(),i=d.i;let dx=(e.clientX-d.x0)/k;
+  if(Math.abs(dx)>=1)d.moved=true;if(!d.moved)return;
+  if(i===w.length-1||d.t.classList.contains('fit'))w[i]=Math.max(MIN,w[i]+dx); // only this column changes, and the table with it
+  else{dx=Math.max(Math.min(MIN,w[i])-w[i],Math.min(dx,w[i+1]-Math.min(MIN,w[i+1])));w[i]+=dx;w[i+1]-=dx} // the border moves between two columns
+  setCols(d.t,w);d.h.style.left=w.slice(0,i+1).reduce((a,b)=>a+b,0)+'px';
+});
+addEventListener('mouseup',()=>{
+  if(!colDrag)return;const d=colDrag;colDrag=null;document.body.classList.remove('coldrag');
+  if(d.moved)touch();else{clearCols(d.t);d.was.reverse().forEach(g=>{const f=d.t.firstElementChild;if(f&&f.tagName==='CAPTION')f.after(g);else d.t.prepend(g)})}
+  fmtWhat();placeSel();
+});
 function placeSel(){
-  numRefresh();const tb=curTable();cellbox.classList.toggle('at',!!(tb&&cell&&!editEl));
+  connRefresh();numRefresh();const tb=curTable();placeCols(tb);cellbox.classList.toggle('at',!!(tb&&cell&&!editEl));
   if(tb&&cell&&!editEl){const s=stage.getBoundingClientRect(),k=s.width/1280,r=cell.getBoundingClientRect();
     Object.assign(cellbox.style,{left:(r.left-s.left)/k+'px',top:(r.top-s.top)/k+'px',width:r.width/k+'px',height:r.height/k+'px'})}
   if(!obj||!obj.isConnected)return;
-  const s=stage.getBoundingClientRect(),k=s.width/1280,g=5,rs=sel.filter(x=>x.isConnected).map(x=>x.getBoundingClientRect());
+  const s=stage.getBoundingClientRect(),k=s.width/1280,g=0,rs=sel.filter(x=>x.isConnected).map(x=>x.getBoundingClientRect());
   const r={left:Math.min(...rs.map(x=>x.left)),top:Math.min(...rs.map(x=>x.top)),right:Math.max(...rs.map(x=>x.right)),bottom:Math.max(...rs.map(x=>x.bottom))};
   Object.assign(selbox.style,{left:(r.left-s.left)/k-g+'px',top:(r.top-s.top)/k-g+'px',width:(r.right-r.left)/k+2*g+'px',height:(r.bottom-r.top)/k+2*g+'px'});
   selbox.firstChild.textContent=sel.length>1?sel.length+' 個物件':objName(obj);
@@ -612,20 +838,21 @@ function stopText(){if(!editEl)return;const was=editEl;editEl.removeAttribute('c
   if(typeof histSync==='function'){histSync();histText=null}
   // a text block left with nothing in it is removed, as an empty text box would be
   if(!isCell(was)&&was.isConnected&&!was.textContent.trim()&&!was.querySelector('img,svg,iframe,table')&&!was.classList.contains('shape')&&!was.classList.contains('card')){if(sel.includes(was))setSel(sel.filter(x=>x!==was));was.remove();touch()}}
-let fmtRefresh=()=>{},numRefresh=()=>{};
+let fmtRefresh=()=>{},numRefresh=()=>{},connRefresh=()=>{};
 function fmtWhat(){fmtRefresh();numRefresh();const tb=curTable();document.body.classList.toggle('tblsel',!!tb);
   document.querySelectorAll('#fmtTbl [data-cls]').forEach(b=>b.classList.toggle('primary',!!tb&&tb.classList.contains(b.dataset.cls)));
-  document.querySelectorAll('#fmtTbl [data-op]').forEach(b=>{b.disabled=!cell});
-  document.querySelectorAll('#fmtArr button').forEach(b=>{const d=b.dataset;b.disabled=d.tx?!(obj||editEl):!obj||!!editEl||(/^d/.test(d.al||'')&&sel.length<3)||(d.g==='1'&&sel.length<2)||(d.g==='0'&&!sel.some(x=>x.hasAttribute('data-group')))});
+  document.querySelectorAll('#fmtTbl [data-op]').forEach(b=>{b.disabled=!cell});const ca=$('fmtColAuto');if(ca)ca.disabled=!tb||!hasCols(tb);
+  document.querySelectorAll('#fmt [data-z],#fmt [data-al],#fmt [data-g],#fmt [data-tx]').forEach(b=>{const d=b.dataset;b.disabled=d.tx?!(obj||editEl):!obj||!!editEl||(/^d/.test(d.al||'')&&sel.length<3)||(d.g==='1'&&sel.length<2)||(d.g==='0'&&!sel.some(x=>x.hasAttribute('data-group')))});
   const w=$('fmtWhat');if(w)w.textContent=isCell(editEl)?'正在編輯儲存格：Tab 到下一格，Enter 換行，Esc 結束；沒有選取文字時，顏色套用到整格'
   :editEl?'正在編輯文字：選取文字後可改顏色，按 Esc 結束'
   :tb?'已選取表格：點兩下儲存格編輯文字，拖曳可移動，Delete 刪除整個表格'
   :obj&&inSvg(obj)?'已選取圖形裡的'+(sel.length>1?' '+sel.length+' 個':'')+'形狀：拖曳或方向鍵移動，「底色」改填色、「邊框」改線條顏色，拖曳控制點縮放（Shift 維持比例），Shift 加選同一張圖的其他形狀，「選取外層」選到所屬群組，Esc 回到整張圖'
   :sel.length>1?'已選取 '+sel.length+' 個物件：可一起拖曳、用方向鍵移動、上色、複製（Ctrl/Cmd+C、V、D）或按 Delete 刪除'
   :obj&&obj.tagName.toLowerCase()==='svg'?'已選取圖形：拖曳或用方向鍵移動，拖曳控制點改變大小；點兩下圖裡的形狀可以單獨選取它，再改顏色或位置'
+  :obj&&document.body.classList.contains('conn')?'已選取連接線：拖曳兩端的圓點改變起點與終點，靠近區塊邊緣的中點會接上並跟著區塊移動（Shift 每 15 度，Ctrl/Cmd 不吸附）；拖曳線身可整條移動'
   :obj?'已選取區塊：拖曳或用方向鍵移動（Shift 一次 10px），拖曳控制點改變大小，點兩下編輯文字，Delete 刪除，Ctrl/Cmd+C、V、D 複製，按住 Alt 拖曳可拖出複本'
   :'點一下選取區塊，Shift 加選或在空白處拖曳框選，點兩下編輯文字'}
-const TEXT_SEL='.shape:not(.ln),table,h1,h2,h3,p,ul,ol,blockquote,.kicker,.num,.by,.src,.cite,.node,.chip,.timeline b,.timeline span';
+const TEXT_SEL='.shape:not(.ln),table,h1,h2,h3,p,ul,ol,blockquote,pre.code,.kicker,.num,.by,.src,.cite,.node,.chip,.timeline b,.timeline span';
 function markEditable(on){
   slides().forEach(s=>{
     unmark(s);
@@ -671,33 +898,47 @@ function touch(){
   histPush();
   dirty=true;setState('未儲存');
   clearTimeout(timer);timer=setTimeout(save,2000);
-  clearTimeout(sideTimer);sideTimer=setTimeout(buildSide,400);
+  clearTimeout(sideTimer);sideTimer=setTimeout(()=>{fitGaps();buildSide();if(typeof placeSel==='function'&&typeof obj!=='undefined')placeSel()},400);
 }
 function serialize(){
   hideTip(); // puts back a title that is set aside while its box is showing
+  if(window.cvPreviewOff)window.cvPreviewOff(); // a variant that is only being looked at is not saved
   return slides().map(s=>{
     const c=s.cloneNode(true);c.classList.remove('on');
     c.removeAttribute('contenteditable');
     unmark(c);
-    c.removeAttribute('aria-label');c.removeAttribute('data-slide');c.querySelectorAll('[data-ai-target]').forEach(x=>x.removeAttribute('data-ai-target'));
+    c.removeAttribute('aria-label');c.removeAttribute('data-slide');c.removeAttribute('data-fit');c.querySelectorAll('[data-ai-target]').forEach(x=>x.removeAttribute('data-ai-target'));
     c.querySelectorAll('script').forEach(e=>e.remove());
     c.querySelectorAll('iframe[srcdoc]').forEach(f=>f.setAttribute('srcdoc',f.getAttribute('srcdoc').replace(BR,'').trim()));
     [c,...c.querySelectorAll('[style]')].forEach(e=>{if(e.getAttribute('style')==='')e.removeAttribute('style')});
     return c.outerHTML;
   }).join('\n');
 }
-async function save(extra){
+// "rev" is the revision of the content this page holds (the R2 etag). It goes with every save, so
+// a deck that something else changed meanwhile (an AI client, another tab) is not overwritten
+// unnoticed: the server answers 409 and the owner chooses. snapWhy asks the server to keep the
+// content before this save as a version: 'edit' at the start of a stretch of editing and every
+// ten minutes after, 'ai' before an answer of the AI panel is saved.
+let rev=CFG.rev||'',conflict=false,lastSnap=0,snapWhy='',failed=false;
+let onSaved=()=>{},onSaveFail=()=>{},onConflict=()=>{};
+async function save(extra,force){
   if(!CFG.isOwner||saving)return;
+  if(conflict&&!force)return;
   if(!dirty&&!extra)return;
   clearTimeout(timer);saving=true;const body=Object.assign({},extra||{});
-  if(dirty)body.html=serialize();
+  if(dirty){body.html=serialize();if(force)body.force=true;else if(rev)body.rev=rev;
+    if(snapWhy||Date.now()-lastSnap>6e5)body.snap=snapWhy||'edit'}
   dirty=false;setState('儲存中…');
   try{
     const r=await fetch('/api/'+CFG.user+'/decks/'+CFG.slug,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
-    if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||('HTTP '+r.status));
+    const j=await r.json().catch(()=>({}));
+    if(r.status===409&&j.conflict){dirty=true;conflict=true;saving=false;setState('未儲存');onConflict();return}
+    if(!r.ok){const e=new Error(j.error||('HTTP '+r.status));e.status=r.status;throw e}
+    if(j.rev)rev=j.rev;if(body.snap){lastSnap=Date.now();snapWhy=''}
+    conflict=false;failed=false;onSaved();
     setState(dirty?'未儲存':'已儲存');
-  }catch(err){dirty=true;setState('儲存失敗：'+err.message)}
-  saving=false;if(dirty){clearTimeout(timer);timer=setTimeout(save,2000)}
+  }catch(err){dirty=true;failed=true;setState('儲存失敗');onSaveFail(err,body.html)}
+  saving=false;if(dirty){clearTimeout(timer);timer=setTimeout(save,failed?8000:2000)}
 }
 function insertSlide(html,at){
   const tpl=document.createElement('template');tpl.innerHTML=html.trim();
@@ -715,6 +956,53 @@ if(CFG.isOwner){
   });
   $('bEdit').onclick=()=>setEdit(!editing());
   $('bSave').onclick=()=>{dirty=true;save()};
+  // ---- notices: a failed save, a deck changed elsewhere, a draft kept in this browser ----
+  const noteEl=$('note');let noteKind='';
+  function note(kind,text,acts,info){noteKind=kind;noteEl.textContent='';noteEl.className=info?'info':'';const t=document.createElement('span');t.textContent=text;noteEl.appendChild(t);
+    (acts||[]).forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];if(a[2])b.className='primary';b.onclick=a[1];noteEl.appendChild(b)});noteEl.hidden=false}
+  function noteOff(kind){if(!kind||noteKind===kind){noteEl.hidden=true;noteKind=''}}
+  const flash=text=>{note('info',text,[],true);setTimeout(()=>noteOff('info'),3500)};
+  // replace the slides on the page with other content of this deck (the server's, or a kept draft)
+  function loadHtml(html){
+    stopText();histMute=true;const at=cur;slides().forEach(x=>x.remove());const tpl=document.createElement('template');tpl.innerHTML=html;
+    tpl.content.querySelectorAll('script,style,object,embed,link,meta,base,form').forEach(x=>x.remove());frames(tpl.content);
+    tpl.content.querySelectorAll('iframe[srcdoc]').forEach(f=>f.setAttribute('srcdoc',withBridge(f.getAttribute('srcdoc'))));
+    stage.append(...tpl.content.children);markEditable(editing());buildSide();go(Math.min(at,Math.max(0,slides().length-1)));histMute=false;
+    hist=[];redoStack=[];if(base!==null){base=serialize();baseCur=cur}histButtons();
+  }
+  const DRAFT='sm.draft.'+CFG.user+'.'+CFG.slug;
+  const keepDraft=html=>{try{localStorage.setItem(DRAFT,JSON.stringify({at:Date.now(),html}))}catch(err){}};
+  const dropDraft=()=>{try{localStorage.removeItem(DRAFT)}catch(err){}};
+  async function loadRemote(quiet){
+    try{const r=await fetch('/api/'+CFG.user+'/decks/'+CFG.slug);if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
+      clearTimeout(timer);loadHtml(j.html||'');rev=j.rev||'';dirty=false;conflict=false;failed=false;dropDraft();setState('已儲存');noteOff();
+      flash(quiet?'這份簡報剛才在別處被修改（例如 AI 對話），已載入最新內容。':'已載入最新內容。');
+    }catch(err){note('save','無法載入最新內容：'+err.message,[['再試一次',()=>loadRemote(quiet)]])}
+  }
+  onConflict=()=>{keepDraft(serialize());note('conflict','這份簡報已在別處被修改（例如 AI 對話或另一個分頁），你這邊的修改尚未儲存。',
+    [['載入新內容（放棄我的修改）',()=>loadRemote(false)],['以我的版本覆蓋',()=>{noteOff();save(null,true)},true]])};
+  onSaved=()=>{dropDraft();if(noteKind==='save'||noteKind==='conflict')noteOff()};
+  onSaveFail=(err,html)=>{if(html)keepDraft(html);
+    if(err.status===401)note('save','登入已失效，修改尚未儲存（已暫存在這個瀏覽器）。重新登入後回到這個分頁就會自動儲存。',[['重新登入',()=>window.open('/login?next='+encodeURIComponent('/'+CFG.user+'/'),'_blank'),true]]);
+    else note('save','儲存失敗：'+err.message+'。修改已暫存在這個瀏覽器，稍後會自動重試。',[['立即重試',()=>save()]])};
+  // back on this tab: retry a failed save, or see whether the deck changed elsewhere
+  let lastCheck=0;
+  async function checkRemote(){
+    if(saving||document.hidden)return;
+    if(failed){save();return}
+    if(conflict||Date.now()-lastCheck<4000)return;lastCheck=Date.now();
+    try{const r=await fetch('/api/'+CFG.user+'/decks/'+CFG.slug+'?rev=1');if(!r.ok)return;const j=await r.json();
+      if(!j.rev||j.rev===rev||saving)return;
+      if(!dirty&&!editEl)loadRemote(true);else{conflict=true;onConflict()}
+    }catch(err){}
+  }
+  addEventListener('focus',checkRemote);document.addEventListener('visibilitychange',checkRemote);
+  window.checkRemoteForTest=()=>{lastCheck=0;return checkRemote()};
+  // a draft that could not be saved last time
+  try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');
+    if(d&&d.html&&d.html!==serialize())note('draft','這個瀏覽器保留了一份 '+new Date(d.at).toLocaleString('zh-TW',{hour12:false})+' 未能儲存的修改。',
+      [['還原這份修改',()=>{noteOff();if(!editing())setEdit(true);loadHtml(d.html);dirty=true;setState('未儲存');clearTimeout(timer);timer=setTimeout(save,300)},true],['捨棄',()=>{dropDraft();noteOff()}]],true);
+    else if(d)dropDraft()}catch(err){}
   $('bUndo').onclick=undo;$('bRedo').onclick=redo;histButtons();
   // clicking a toolbar ends typing, so the text typed so far is one undo step of its own
   addEventListener('mousedown',e=>{if(editEl&&!stage.contains(e.target)&&!(e.target.closest&&e.target.closest('#fmt')))stopText()},true);
@@ -729,7 +1017,9 @@ if(CFG.isOwner){
   // ---- colors: theme swatches plus the owner's own palette ----
   let palette=(CFG.palette||[]).slice(),lastRange=null;
   const cssVar=n=>getComputedStyle(document.body).getPropertyValue('--s-'+n).trim();
-  const FG_VARS=['ink','muted','accent','fill','alt','onfill'],BG_VARS=['mark','markpale','soft','sunk','fill','ink'];
+  // role colours offered first in the picker, by what is being coloured; picking one writes var(--s-name), which follows the theme and the deck's variables
+  const CS6=['c1','c2','c3','c4','c5','c6'],ROLE={fg:['ink','muted','accent','alt',...CS6,'onfill'],bg:['raised','sunk','soft','markpale','mark','fill',...CS6],bd:['line','ink','accent','alt',...CS6]};
+  const ROLE_NAME={ink:'內文',muted:'註解',accent:'強調色',alt:'第二強調色',onfill:'實心卡片文字',raised:'卡片底色',sunk:'淡底',soft:'淡色卡片',markpale:'重點註解底色',mark:'螢光筆',fill:'實心卡片',line:'框線'};
   document.addEventListener('selectionchange',()=>{
     const sel=getSelection();if(!sel.rangeCount)return;const r=sel.getRangeAt(0);
     if(stage.contains(r.commonAncestorContainer))lastRange=r.cloneRange();
@@ -768,6 +1058,9 @@ if(CFG.isOwner){
       const r=sel.getRangeAt(0),root=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
       [root,...root.querySelectorAll('[style]')].forEach(e=>{if(e===editEl||!editEl.contains(e)||!sel.containsNode(e,true))return;
         e.style.removeProperty(kind==='fg'?'color':'background-color');if(!e.getAttribute('style'))e.removeAttribute('style')})}
+    else if(/^var\(/.test(color)){ // the command only takes a plain colour: write a marker colour, then turn it into the variable
+      document.execCommand(kind==='fg'?'foreColor':'hiliteColor',false,'#010203');const p=kind==='fg'?'color':'backgroundColor';
+      editEl.querySelectorAll('[style]').forEach(e=>{if(e.style[p]==='rgb(1, 2, 3)')e.style[p]=color})}
     else document.execCommand(kind==='fg'?'foreColor':'hiliteColor',false,color);
     if(sel.rangeCount)lastRange=sel.getRangeAt(0).cloneRange();
     touch();
@@ -788,7 +1081,7 @@ if(CFG.isOwner){
     for(let n=el;n&&n!==stage;n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(!clear(c))return hex(c);if(n===obj||n===editEl)break}
     return '';
   }
-  let popKind=null,recent=[];try{recent=JSON.parse(localStorage.getItem('sm.recent')||'[]').filter(c=>/^#[0-9a-f]{6}$/.test(c)).slice(0,8)}catch(err){}
+  let popKind=null,recent=[];const readRecent=()=>{try{recent=JSON.parse(localStorage.getItem('sm.recent')||'[]').filter(c=>/^#[0-9a-f]{6}$/.test(c)).slice(0,12)}catch(err){}};readRecent(); // shared with the colour list of the 設計 panel (swatch-ui.js)
   fmtRefresh=()=>{
     const any=!!(obj||editEl);
     document.querySelectorAll('#fmt .cb').forEach(b=>{const k=b.dataset.kind,c=any?current(k):null,bar=b.querySelector('i');
@@ -808,11 +1101,12 @@ if(CFG.isOwner){
     return b;
   }
   function buildPop(){
-    if(!popKind)return;const now=current(popKind);
+    if(!popKind)return;readRecent();const now=current(popKind);
     const fill=(id,list,mine)=>{const row=$(id);row.textContent='';list.forEach(c=>row.appendChild(swatch(c,now,mine)));
       const h=row.previousElementSibling;h.hidden=row.hidden=!list.length};
     fill('popRecent',recent);fill('popDeck',deckColors());
-    fill('popTheme',[...new Set([...FG_VARS,...BG_VARS].map(cssVar).map(hex).filter(Boolean))]);fill('popMine',palette.map(hex).filter(Boolean),true);
+    const roles=$('popTheme');roles.textContent='';(ROLE[popKind]||[]).forEach(k=>{const c=hex(cssVar(k));if(!c)return;const b=swatch(c,now);b.classList.add('role');b.dataset.role=k;b.title=(ROLE_NAME[k]||'區塊色 '+k)+'　'+c+'（'+k+'）';b.onclick=()=>pick('var(--s-'+k+')');roles.appendChild(b)});
+    fill('popMine',palette.map(hex).filter(Boolean),true);
     $('popNone').classList.toggle('cur',now==='');if(now)$('fmtPick').value=now;
   }
   const buildFmt=()=>{buildPop();fmtRefresh()};
@@ -824,7 +1118,7 @@ if(CFG.isOwner){
   function closePop(){popKind=null;$('pop').hidden=true;document.querySelectorAll('#fmt .cb').forEach(b=>b.classList.remove('open'))}
   function pick(color){
     const kind=popKind;if(!kind)return;
-    if(color){color=hex(color);recent=[color,...recent.filter(c=>c!==color)].slice(0,8);try{localStorage.setItem('sm.recent',JSON.stringify(recent))}catch(err){}}
+    if(color&&!/^var\(/.test(color)){color=hex(color);readRecent();recent=[color,...recent.filter(c=>c!==color)].slice(0,12);try{localStorage.setItem('sm.recent',JSON.stringify(recent))}catch(err){}}
     applyColor(kind,color);closePop();fmtRefresh();
   }
   async function savePalette(){
@@ -842,9 +1136,26 @@ if(CFG.isOwner){
   addEventListener('mousedown',e=>{if(popKind&&!(e.target.closest&&e.target.closest('#fmt')))closePop()},true);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&popKind){closePop();e.stopImmediatePropagation()}},true); // the picker closes first; the selection stays
   document.addEventListener('selectionchange',()=>{if(editEl)fmtRefresh()});
+  // ---- highlighter: the theme's .mark on the selected words, or on a whole text block; again takes it off ----
+  const unwrap=m=>{const par=m.parentNode;m.replaceWith(...m.childNodes);par.normalize()};
+  function toggleMark(){
+    if(editEl){const s=getSelection();if(!s.rangeCount||s.isCollapsed||!editEl.contains(s.anchorNode)){setState('請先選取要標記的文字');return}
+      const r=s.getRangeAt(0),n=r.commonAncestorContainer,host=(n.nodeType===1?n:n.parentElement).closest('.mark');
+      if(host&&editEl.contains(host)){unwrap(host);lastRange=null}
+      else{const sp=document.createElement('span');sp.className='mark';
+        try{r.surroundContents(sp)}catch(err){setState('請選取同一段文字內的範圍');return}
+        [...sp.querySelectorAll('.mark')].forEach(unwrap);s.selectAllChildren(sp);lastRange=s.getRangeAt(0).cloneRange()}
+      touch();return}
+    const els=sel.filter(x=>x.isConnected&&x.hasAttribute('data-ed')&&!/^(TABLE|UL|OL)$/.test(x.tagName)&&!x.classList.contains('shape'));
+    if(!els.length){setState('點兩下文字並選取要標記的字');return}
+    els.forEach(el=>{const f=el.firstElementChild,whole=f&&el.childNodes.length===1&&f.classList.contains('mark');
+      if(whole)unwrap(f);else{[...el.querySelectorAll('.mark')].forEach(unwrap);const sp=document.createElement('span');sp.className='mark';sp.append(...el.childNodes);el.appendChild(sp)}});
+    placeSel();touch();loadSrc();
+  }
+  $('fmtMark').onclick=toggleMark;
   $('fmtUp').onclick=()=>{const p=obj&&obj.parentElement;if(p&&!p.classList.contains('slide')&&p!==stage)selectObj(p)};
   // Delete or Backspace removes the selected block; Ctrl+Z brings it back
-  function removeObj(){const els=sel.filter(x=>x.isConnected&&!x.classList.contains('slide'));if(!els.length||editEl)return;selectObj(null);hideTip();els.forEach(x=>x.remove());touch();loadSrc()}
+  function removeObj(){const els=sel.filter(x=>x.isConnected&&!x.classList.contains('slide'));if(!els.length||editEl)return;selectObj(null);hideTip();els.forEach(x=>x.remove());connRefresh();touch();loadSrc()}
   $('fmtDel').onclick=removeObj;
   $('fmtHome').onclick=()=>{if(!obj)return;sel.forEach(o=>{if(inSvg(o))return;o.style.removeProperty('translate');if(!o.getAttribute('style'))o.removeAttribute('style')});placeSel();touch()};
   // ---- objects: click selects, drag or arrow keys move, double click edits the text ----
@@ -881,7 +1192,7 @@ if(CFG.isOwner){
   }
   // the blocks of this page that a band or "select all" can pick: the outermost ones
   function pickable(){const sl=slides()[cur];if(!sl)return[];
-    const all=[...sl.querySelectorAll('[data-ed],img,svg,table,iframe,.card')].filter(o=>{const sv=o.parentElement&&o.parentElement.closest('svg');return !sv&&(o.hasAttribute('data-ed')||SOLID.test(o.tagName)||shows(o))});
+    const all=[...sl.querySelectorAll('[data-ed],img,svg,table,iframe,.card,.shape.ln')].filter(o=>{const sv=o.parentElement&&o.parentElement.closest('svg');return !sv&&(o.hasAttribute('data-ed')||SOLID.test(o.tagName)||shows(o))});
     return all.filter(o=>!all.some(a=>a!==o&&a.contains(o)))}
   // A shape inside a drawing is moved by a translate() at the start of its transform attribute, in
   // the units of the drawing; lead() reads it, unit() is the size and turn of those units on the page.
@@ -898,8 +1209,8 @@ if(CFG.isOwner){
   // ---- grid and snapping ----
   const GRID=20,NEAR=7; // snap step and how close (in slide px) an edge must be to snap
   const gridlines=document.createElement('div');gridlines.id='gridlines';const guides=document.createElement('div');guides.id='guides';stage.append(gridlines,guides);
-  function setGridOn(on){document.body.classList.toggle('showgrid',on);$('fmtGrid').classList.toggle('primary',on);try{localStorage.setItem('sm.grid',on?'1':'0')}catch(err){}}
-  let gridPref='1';try{gridPref=localStorage.getItem('sm.grid')||'1'}catch(err){}
+  function setGridOn(on){document.body.classList.toggle('showgrid',on);$('fmtGrid').classList.toggle('primary',on);try{localStorage.setItem('sm.grid2',on?'1':'0')}catch(err){}}
+  let gridPref='0';try{gridPref=localStorage.getItem('sm.grid2')||'0'}catch(err){} // off until asked for; sm.grid was the old key, written as 1 on every load
   setGridOn(gridPref==='1');$('fmtGrid').onclick=()=>setGridOn(!document.body.classList.contains('showgrid'));
   const box=el=>{const s=stage.getBoundingClientRect(),k=s.width/1280,r=el.getBoundingClientRect();
     return{l:(r.left-s.left)/k,t:(r.top-s.top)/k,r:(r.right-s.left)/k,b:(r.bottom-s.top)/k}};
@@ -918,9 +1229,27 @@ if(CFG.isOwner){
     if(grid){const d=Math.round(edges[0]/GRID)*GRID-edges[0];return[d,null]}
     return[0,null];
   }
-  function showGuides(x,y){guides.textContent='';
+  function showGuides(x,y,gaps){guides.textContent='';
+    (gaps||[]).forEach(q=>{const i=document.createElement('i'),n=document.createElement('b');i.className='gap '+q.ax;n.textContent=Math.round(q.to-q.from);i.appendChild(n);
+      Object.assign(i.style,q.ax==='x'?{left:q.from+'px',width:q.to-q.from+'px',top:q.at+'px'}:{top:q.from+'px',height:q.to-q.from+'px',left:q.at+'px'});guides.appendChild(i)});
     if(x!==null){const i=document.createElement('i');i.className='v';i.style.left=x+'px';guides.appendChild(i)}
     if(y!==null){const i=document.createElement('i');i.className='h';i.style.top=y+'px';guides.appendChild(i)}}
+  // ---- equal spacing: while a block is dragged between two others, or to the end of a row or column
+  // of them, it also stops where the gaps are the same, and the two gaps are marked with their size.
+  // D is the dragged box where the pointer has it; a: 'x' looks left and right, 'y' up and down.
+  function evenGap(D,others,a,near){
+    const lo=a==='x'?'l':'t',hi=a==='x'?'r':'b',cl=a==='x'?'t':'l',ch=a==='x'?'b':'r',w=D[hi]-D[lo];
+    const row=others.filter(o=>o[cl]<D[ch]&&o[ch]>D[cl]),before=o=>row.filter(x=>x[hi]<=o[lo]+0.5).sort((p,q)=>q[hi]-p[hi])[0],after=o=>row.filter(x=>x[lo]>=o[hi]-0.5).sort((p,q)=>p[lo]-q[lo])[0];
+    const mid=(D[lo]+D[hi])/2,L=row.filter(o=>(o[lo]+o[hi])/2<mid&&o[hi]<=D[lo]+near).sort((p,q)=>q[hi]-p[hi])[0],R=row.filter(o=>(o[lo]+o[hi])/2>mid&&o[lo]>=D[hi]-near).sort((p,q)=>p[lo]-q[lo])[0],opts=[];
+    if(L&&R&&R[lo]-L[hi]>w)opts.push({to:(L[hi]+R[lo]-w)/2,m:[L,null,R]}); // midway between its two neighbours
+    const L2=L&&before(L),R2=R&&after(R);
+    if(L2&&L[lo]-L2[hi]>1)opts.push({to:L[hi]+L[lo]-L2[hi],m:[L2,L,null]}); // after two blocks, the same gap again
+    if(R2&&R2[lo]-R[hi]>1)opts.push({to:R[lo]-(R2[lo]-R[hi])-w,m:[null,R,R2]});
+    const best=opts.filter(o=>Math.abs(o.to-D[lo])<=near).sort((p,q)=>Math.abs(p.to-D[lo])-Math.abs(q.to-D[lo]))[0];if(!best)return null;
+    const me={[lo]:best.to,[hi]:best.to+w,[cl]:D[cl],[ch]:D[ch]},seq=best.m.map(x=>x||me),gaps=[];
+    for(let i=0;i<2;i++){const p=seq[i],q=seq[i+1],c0=Math.max(p[cl],q[cl]),c1=Math.min(p[ch],q[ch]);gaps.push({ax:a,from:p[hi],to:q[lo],at:c1>c0?(c0+c1)/2:(me[cl]+me[ch])/2})}
+    return{d:best.to-D[lo],gaps};
+  }
   const boxOf=els=>{const bs=els.map(box);return{l:Math.min(...bs.map(b=>b.l)),t:Math.min(...bs.map(b=>b.t)),r:Math.max(...bs.map(b=>b.r)),b:Math.max(...bs.map(b=>b.b))}};
   // a move never takes the selection off the page: KEEP px of it stay inside
   const KEEP=24,keepIn=(b,mx,my)=>[Math.max(KEEP-b.r,Math.min(1280-KEEP-b.l,mx)),Math.max(KEEP-b.b,Math.min(720-KEEP-b.t,my))];
@@ -992,7 +1321,7 @@ if(CFG.isOwner){
   };
   function numSet(key){
     const els=sel.filter(x=>x.isConnected),v=parseFloat(NUM[key].value);if(!els.length||editEl||!isFinite(v)){numRefresh(true);return}
-    const el=els[0],st=el.style,px=n=>r1(n)+'px';
+    const el=els[0],st=el.style,px=n=>r1(n)+'px';loose(els);
     if(key==='x'||key==='y'){const b=boxOf(els),m=keepIn(b,key==='x'?v-b.l:0,key==='y'?v-b.t:0);els.forEach(o=>{const t=shift(o);moveTo(o,t[0]+m[0],t[1]+m[1])})}
     else if(els.length>1||(inSvg(el)&&key==='a')){numRefresh(true);return}
     else if(inSvg(el)){const b=box(el),w=b.r-b.l,h=b.b-b.t,s=stage.getBoundingClientRect(),k=s.width/1280,f=Math.max(4,v)/(key==='w'?w:h);
@@ -1033,7 +1362,7 @@ if(CFG.isOwner){
   function seen(el){const q=!SOLID.test(el.tagName)&&!shows(el)?inkBox(el):null;if(!q)return box(el);
     const s=stage.getBoundingClientRect(),k=s.width/1280;return{l:(q.l-s.left)/k,t:(q.t-s.top)/k,r:(q.r-s.left)/k,b:(q.b-s.top)/k}}
   function align(how){
-    const els=sel.filter(x=>x.isConnected);if(!els.length)return;const bs=els.map(seen),by=(el,dx,dy)=>{const t=shift(el);moveTo(el,t[0]+dx,t[1]+dy)};
+    const els=sel.filter(x=>x.isConnected);if(!els.length)return;loose(els);const bs=els.map(seen),by=(el,dx,dy)=>{const t=shift(el);moveTo(el,t[0]+dx,t[1]+dy)};
     if(how==='dh'||how==='dv'){if(els.length<3)return;const a=how==='dh'?['l','r']:['t','b'],o=els.map((el,i)=>({el,b:bs[i]})).sort((p,q)=>p.b[a[0]]-q.b[a[0]]);
       const span=o[o.length-1].b[a[1]]-o[0].b[a[0]],used=o.reduce((n,x)=>n+x.b[a[1]]-x.b[a[0]],0),gap=(span-used)/(o.length-1);let at=o[0].b[a[0]];
       o.forEach(x=>{const d=at-x.b[a[0]];by(x.el,how==='dh'?d:0,how==='dv'?d:0);at+=x.b[a[1]]-x.b[a[0]]+gap})}
@@ -1041,11 +1370,100 @@ if(CFG.isOwner){
       els.forEach((el,i)=>{const b=bs[i];by(el,how==='l'?f.l-b.l:how==='r'?f.r-b.r:how==='c'?(f.l+f.r-b.l-b.r)/2:0,how==='t'?f.t-b.t:how==='b'?f.b-b.b:how==='m'?(f.t+f.b-b.t-b.b)/2:0)})}
     placeSel();touch();loadSrc();
   }
-  $('fmtArr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.z)layer(d.z);else if(d.al)align(d.al);else if(d.g)group(d.g==='1');else if(d.tx)textFmt(d.tx)});
+  $('fmt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.z)layer(d.z);else if(d.al)align(d.al);else if(d.g)group(d.g==='1');else if(d.tx)textFmt(d.tx)});
   // ---- shapes: a box, a round, a line and an arrow, placed freely. A box or round can hold words. ----
   document.querySelectorAll('#fmt [data-shape]').forEach(b=>b.onclick=()=>{const sl=slides()[cur];if(!sl)return;stopText();
     const k=b.dataset.shape,el=document.createElement('div'),line=k==='ln'||k==='arrow';el.className='shape'+(k==='round'?' round':line?' ln'+(k==='arrow'?' arrow':''):'');
     placeNew(el,line?260:k==='round'?160:220,line?14:k==='round'?160:130);if(!line)el.style.height=(k==='round'?160:130)+'px';landed([el])});
+  // ---- connector lines: a line or arrow is held by its two ends. Each end has a round handle; an end
+  // dropped on the middle of a block's edge is attached there (data-a, data-b on the line, data-k on
+  // the block) and linkLines (slide-css.js) keeps it there when the block moves. ----
+  let ce=null;
+  const ends=document.createElement('div');ends.id='ends';ends.innerHTML='<i data-e="a" title="起點：拖曳改變位置，靠近區塊邊緣的中點會接上去"></i><i data-e="b" title="終點：拖曳改變位置，靠近區塊邊緣的中點會接上去"></i>';
+  const anch=document.createElement('div');anch.id='anch';stage.append(ends,anch);
+  const isLn=el=>!!(el&&el.classList&&el.classList.contains('shape')&&el.classList.contains('ln'));
+  const isConn=el=>isLn(el)&&el.parentElement===slides()[cur];
+  const specKey=v=>{const i=v.lastIndexOf(':');return i<0?v:v.slice(0,i)};
+  const newKey=()=>'k'+Math.random().toString(36).slice(2,7);
+  const linkKey=o=>{let k=o.getAttribute('data-k');if(!k){k=newKey();o.setAttribute('data-k',k)}return k};
+  window.linkSkip=el=>sel.includes(el); // a selected line is in the owner's hands
+  // a block's key is only kept while a line uses it
+  function tidyKeys(){const sl=slides()[cur];if(!sl)return;const used=new Set();
+    sl.querySelectorAll('[data-a],[data-b]').forEach(l=>['data-a','data-b'].forEach(n=>{const v=l.getAttribute(n);if(v)used.add(specKey(v))}));
+    sl.querySelectorAll('[data-k]').forEach(x=>{if(!used.has(x.getAttribute('data-k')))x.removeAttribute('data-k')})}
+  // lines that are moved by hand let go of the blocks that do not move with them
+  function loose(els){const sl=slides()[cur];if(!sl)return;els.forEach(el=>{if(!isLn(el))return;
+    ['data-a','data-b'].forEach(n=>{const v=el.getAttribute(n);if(!v)return;const t=linkTarget(sl,v);if(!t||!els.some(x=>x.contains(t)))el.removeAttribute(n)})})}
+  // copies: a copied block gets a key of its own, and a copied line follows the copies of its blocks
+  function rekey(els){const km={};els.forEach(el=>[el,...el.querySelectorAll('[data-k]')].forEach(x=>{const o=x.getAttribute('data-k');if(!o)return;km[o]=newKey();x.setAttribute('data-k',km[o])}));
+    els.forEach(el=>[el,...el.querySelectorAll('[data-a],[data-b]')].forEach(l=>['data-a','data-b'].forEach(n=>{const v=l.getAttribute(n);if(!v)return;const k=specKey(v);
+      if(km[k])l.setAttribute(n,km[k]+v.slice(k.length));else l.removeAttribute(n)})))}
+  const ANCH=b=>[['t',(b.l+b.r)/2,b.t],['r',b.r,(b.t+b.b)/2],['b',(b.l+b.r)/2,b.b],['l',b.l,(b.t+b.b)/2]];
+  function connTo(e){
+    const el=ce.el,s=stage.getBoundingClientRect(),k=s.width/1280;let x=(e.clientX-s.left)/k,y=(e.clientY-s.top)/k;
+    if(!ce.moved){if(Math.hypot(e.clientX-ce.x,e.clientY-ce.y)<3)return;ce.moved=true;ce.lines=snapLines([el]);
+      ce.cands=pickable().filter(o=>o!==el&&!isLn(o)).map(o=>({o,b:box(o)})).filter(q=>q.b.r-q.b.l>=8&&q.b.b-q.b.t>=8)}
+    const p=lineEnds(el),o=ce.e==='a'?[p[2],p[3]]:[p[0],p[1]],attr='data-'+ce.e,R=18;let hit=null,gx=null,gy=null;anch.textContent='';
+    if(!(e.ctrlKey||e.metaKey)){
+      // the smallest block under the pointer shows the four places an end can be attached to
+      const over=ce.cands.filter(q=>x>=q.b.l-R&&x<=q.b.r+R&&y>=q.b.t-R&&y<=q.b.b+R).sort((m,n)=>(m.b.r-m.b.l)*(m.b.b-m.b.t)-(n.b.r-n.b.l)*(n.b.b-n.b.t))[0];
+      if(over){const pts=ANCH(over.b);let best=null;pts.forEach(a=>{const d=Math.hypot(a[1]-x,a[2]-y);if(d<=R&&(!best||d<best[0]))best=[d,a]});
+        pts.forEach(a=>{const i=document.createElement('i');i.style.left=a[1]+'px';i.style.top=a[2]+'px';if(best&&best[1]===a)i.className='on';anch.appendChild(i)});
+        if(best){hit={o:over.o,side:best[1][0]};x=best[1][1];y=best[1][2]}}
+      if(!hit){
+        if(e.shiftKey){const d=Math.hypot(x-o[0],y-o[1]),a=Math.round(Math.atan2(y-o[1],x-o[0])/(Math.PI/12))*(Math.PI/12);x=o[0]+d*Math.cos(a);y=o[1]+d*Math.sin(a)}
+        else{const g=document.body.classList.contains('showgrid'),qx=snapAxis([x],ce.lines.xs.concat(o[0]),g),qy=snapAxis([y],ce.lines.ys.concat(o[1]),g);x+=qx[0];y+=qy[0];gx=qx[1];gy=qy[1]}}}
+    showGuides(gx,gy);
+    if(hit)el.setAttribute(attr,linkKey(hit.o)+':'+hit.side);else{el.removeAttribute(attr);x=Math.max(0,Math.min(1280,x));y=Math.max(0,Math.min(720,y))}
+    if(ce.e==='a')setEnds(el,x,y,o[0],o[1]);else setEnds(el,o[0],o[1],x,y);placeSel();
+  }
+  let convFor=null,convOk=false;
+  connRefresh=()=>{const sl=slides()[cur];if(sl&&editing())linkLines(sl);
+    const live=sel.filter(x=>x.isConnected),one=live.length===1&&isConn(live[0])?live[0]:null,cl=document.body.classList;
+    cl.toggle('conn',!!one);cl.toggle('lnsel',live.length>0&&live.every(isLn));
+    if(one){const p=lineEnds(one);[['a',p[0],p[1]],['b',p[2],p[3]]].forEach(q=>{const i=ends.querySelector('[data-e="'+q[0]+'"]');i.style.left=q[1]+'px';i.style.top=q[2]+'px';i.classList.toggle('on',one.hasAttribute('data-'+q[0]))})}
+    const l0=live.find(isLn);document.querySelectorAll('#fmtLn [data-ln]').forEach(b=>{const k=b.dataset.ln;b.classList.toggle('primary',!!l0&&(k==='w'?l0.classList.contains('thin')||l0.classList.contains('thick'):l0.classList.contains(k)))});
+    const sv=live.length===1&&live[0].tagName.toLowerCase()==='svg'&&!inSvg(live[0])?live[0]:null;if(sv!==convFor){convFor=sv;convOk=!!(sv&&svgArrow(sv))}cl.toggle('svgarrow',convOk);
+  };
+  $('fmtLn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.ln,ls=sel.filter(isLn);if(!ls.length)return;
+    if(k==='w'){const nx=ls[0].classList.contains('thin')?1:ls[0].classList.contains('thick')?0:2;ls.forEach(l=>{l.classList.remove('thin','thick');if(nx!==1)l.classList.add(nx?'thick':'thin')})}
+    else{const on=!ls[0].classList.contains(k);ls.forEach(l=>l.classList.toggle(k,on))}
+    placeSel();touch();loadSrc()});
+  // ---- a drawn arrow (an <svg> that is one straight line, with or without a head) can be turned into a
+  // connector. svgArrow reads its two ends, its heads, colour and weight; null when the drawing is anything else. ----
+  function svgArrow(svg){
+    try{
+      if(svg.querySelector('text,image,foreignObject,use'))return null;
+      const live=x=>!x.closest('defs,marker,clipPath,mask,pattern,symbol'),parts=[...svg.querySelectorAll('line,path,polyline,polygon')].filter(live);
+      if(!parts.length||parts.length>4||[...svg.querySelectorAll('rect,circle,ellipse')].some(live))return null;
+      const s=stage.getBoundingClientRect(),k=s.width/1280,pts=[];
+      const at=(el,q)=>{const m=el.getScreenCTM(),v=new DOMPoint(q.x,q.y).matrixTransform(m);return[(v.x-s.left)/k,(v.y-s.top)/k]};
+      parts.forEach(el=>{const n=el.getTotalLength(),c=Math.max(2,Math.min(60,Math.ceil(n/2)));for(let i=0;i<=c;i++)pts.push(at(el,el.getPointAtLength(n*i/c)))});
+      if(pts.length<2)return null;
+      let A=pts[0],B=pts[1],far=0;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const d=Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1]);if(d>far){far=d;A=pts[i];B=pts[j]}}
+      if(far<12)return null;
+      // the shaft: the longest part; when it is straight its own ends are the truer ones
+      const shaft=parts.slice().sort((p,q)=>q.getTotalLength()-p.getTotalLength())[0],n=shaft.getTotalLength(),s0=at(shaft,shaft.getPointAtLength(0)),s1=at(shaft,shaft.getPointAtLength(n)),sd=Math.hypot(s1[0]-s0[0],s1[1]-s0[1]);
+      if(sd>=far*0.8){const flip=Math.hypot(s0[0]-A[0],s0[1]-A[1])>Math.hypot(s1[0]-A[0],s1[1]-A[1]);
+        const ux0=(s1[0]-s0[0])/sd,uy0=(s1[1]-s0[1])/sd,pr=q=>(q[0]-s0[0])*ux0+(q[1]-s0[1])*uy0,ts=pts.map(pr),lo=Math.min(...ts),hi=Math.max(...ts);
+        const a=[s0[0]+ux0*lo,s0[1]+uy0*lo],b=[s0[0]+ux0*hi,s0[1]+uy0*hi];A=flip?b:a;B=flip?a:b;far=hi-lo}
+      const ux=(B[0]-A[0])/far,uy=(B[1]-A[1])/far;let wa=0,wb=0,wm=0;
+      pts.forEach(q=>{const t=((q[0]-A[0])*ux+(q[1]-A[1])*uy)/far,d=Math.abs((q[0]-A[0])*uy-(q[1]-A[1])*ux);if(t<0.3)wa=Math.max(wa,d);else if(t>0.7)wb=Math.max(wb,d);else wm=Math.max(wm,d)});
+      if(wm>Math.max(4,far*0.12))return null; // bent or curved: not a straight arrow
+      const cs=getComputedStyle(shaft),u=unit(shaft),sw=(parseFloat(cs.strokeWidth)||0)*Math.sqrt(Math.abs(u.a*u.d-u.b*u.c)),th=Math.max(3,sw*1.2);
+      const mk=n=>parts.some(x=>{const v=getComputedStyle(x)[n];return v&&v!=='none'});
+      const col=svgHex(cs.stroke)||svgHex(cs.fill);
+      return{a:A,b:B,ha:wa>th||mk('markerStart'),hb:wb>th||mk('markerEnd'),color:col,w:sw};
+    }catch(err){return null}
+  }
+  function toConn(){const svg=obj,sl=slides()[cur];if(!svg||!sl||sel.length!==1||svg.tagName.toLowerCase()!=='svg')return;const q=svgArrow(svg);if(!q){setState('這張圖不是單純的直線箭頭，無法轉成連接線');return}
+    let a=q.a,b=q.b,ha=q.ha,hb=q.hb;if(ha&&!hb){[a,b]=[b,a];ha=false;hb=true} // one head: it is the end
+    const el=document.createElement('div');el.className='shape ln'+(hb?' arrow':'')+(ha?' arrow2':'')+(q.w&&q.w<2.2?' thin':q.w>4.6?' thick':'');
+    sl.appendChild(el);setEnds(el,a[0],a[1],b[0],b[1]);
+    if(q.color&&q.color!==hex(getComputedStyle(el).color))el.style.color=q.color;
+    if(svg.style.zIndex)el.style.zIndex=svg.style.zIndex;
+    svg.remove();convFor=null;landed([el])}
+  $('fmtConv').onclick=toConn;
   // ---- right-click menu ----
   const ctx=document.createElement('div');ctx.id='ctx';ctx.hidden=true;document.body.appendChild(ctx);
   function closeCtx(){ctx.hidden=true}
@@ -1059,7 +1477,7 @@ if(CFG.isOwner){
     const has=sel.length>0,one=sel.length===1,html=has&&!sel.some(inSvg),items=[['剪下','Ctrl/Cmd+X',html,()=>document.execCommand('cut')],['複製','Ctrl/Cmd+C',html,()=>document.execCommand('copy')],['貼上','Ctrl/Cmd+V',true,pasteAny],['複製一份','Ctrl/Cmd+D',has,duplicate],['刪除','Delete',has,removeObj],null,
       ['置頂','',has,()=>layer('top')],['上移一層','',has,()=>layer('up')],['下移一層','',has,()=>layer('down')],['置底','',has,()=>layer('bottom')],null,
       ['群組','Ctrl/Cmd+G',sel.length>1&&html,()=>group(true)],['取消群組','',sel.some(x=>x.hasAttribute('data-group')),()=>group(false)],null,
-      ['選取外層','',one,()=>$('fmtUp').click()],['全選','Ctrl/Cmd+A',true,()=>setSel(pickable())]];
+      ['轉成連接線','',one&&document.body.classList.contains('svgarrow'),()=>toConn()],['選取外層','',one,()=>$('fmtUp').click()],['全選','Ctrl/Cmd+A',true,()=>setSel(pickable())]];
     ctx.textContent='';items.forEach(it=>{if(!it){ctx.appendChild(document.createElement('hr'));return}
       const b=document.createElement('button');b.type='button';b.textContent=it[0];const k=document.createElement('span');k.textContent=it[1];b.appendChild(k);b.disabled=!it[2];b.onclick=()=>{closeCtx();it[3]()};ctx.appendChild(b)});
     ctx.hidden=false;ctx.style.left=Math.min(e.clientX,innerWidth-ctx.offsetWidth-8)+'px';ctx.style.top=Math.min(e.clientY,innerHeight-ctx.offsetHeight-8)+'px';
@@ -1090,6 +1508,8 @@ if(CFG.isOwner){
     stopText();if(after)ref.after(node);else ref.before(node);if(slides().indexOf(node)===from)return;
     cur=slides().indexOf(here);buildSide();go(cur);touch()});
   nav.addEventListener('dragend',()=>{navFrom=-1;navClear()});
+  // a click on a page in the side bar lets go of the selected block, so the arrow keys then turn pages (the current page included)
+  nav.addEventListener('click',e=>{if(navBtn(e)&&editing()&&obj)selectObj(null)});
   // ---- new blocks placed freely on the page: a text box and a picture ----
   function placeNew(el,w,h,x,y){const sl=slides()[cur],n=sl.querySelectorAll(':scope > [style*="position:absolute"],:scope > [style*="position: absolute"]').length%8;
     const l=x===undefined?Math.round((1280-w)/2)+n*20:Math.round(x-w/2),t=y===undefined?Math.round((720-h)/2)+n*20:Math.round(y-h/2);
@@ -1123,6 +1543,8 @@ if(CFG.isOwner){
   stage.addEventListener('mousedown',e=>{
     if(!editing()||picking()||e.button!==0)return;
     closeCtx();if(document.activeElement&&nav.contains(document.activeElement))document.activeElement.blur();
+    const ch=e.target.closest&&e.target.closest('#colbox i');if(ch){e.preventDefault();startCol(ch,e);return}
+    const eh=e.target.closest&&e.target.closest('#ends i');if(eh&&obj&&sel.length===1){e.preventDefault();stopText();ce={el:obj,e:eh.dataset.e,x:e.clientX,y:e.clientY,moved:false};return}
     const hd=e.target.closest&&e.target.closest('#selbox i');if(hd&&obj&&sel.length===1){e.preventDefault();startResize(hd,e);return}
     if(e.target.closest&&e.target.closest('#selbox u')&&obj&&sel.length===1){e.preventDefault();const r=obj.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
       rot={el:obj,cx,cy,a0:Math.atan2(e.clientY-cy,e.clientX-cx),from:parseFloat(obj.style.rotate)||0,moved:false};return}
@@ -1138,6 +1560,7 @@ if(CFG.isOwner){
     drag={els:sel.map(el=>({el,b:shift(el)})),hit:o,many,x:e.clientX,y:e.clientY,moved:false,copy:e.altKey};
   });
   addEventListener('mousemove',e=>{
+    if(ce){connTo(e);return}
     if(rs){resizeTo(e);return}
     if(rot){let a=rot.from+(Math.atan2(e.clientY-rot.cy,e.clientX-rot.cx)-rot.a0)*180/Math.PI;a=((a+180)%360+360)%360-180;if(e.shiftKey)a=Math.round(a/15)*15;a=Math.round(a*10)/10;
       rot.moved=true;if(Math.abs(a)<0.5)rot.el.style.removeProperty('rotate');else rot.el.style.rotate=a+'deg';placeSel();return}
@@ -1153,17 +1576,25 @@ if(CFG.isOwner){
       const out=inDoc(drag.els.map(d=>d.el)).map(el=>{const c=fresh(el);el.after(c);return c});regroup(out);markEditable(true);setSel(out);
       drag.els=out.map(el=>({el,b:shift(el)}));drag.many=false;altUp=true}
     drag.moved=true;const k=stage.getBoundingClientRect().width/1280;let mx=dx/k,my=dy/k;
-    if(!drag.box){const els=drag.els.map(d=>d.el);drag.box=boxOf(els);drag.lines=snapLines(els)}
+    if(!drag.box){const els=drag.els.map(d=>d.el);loose(els);drag.box=boxOf(els);drag.lines=snapLines(els);
+      const ss=els.map(seen);drag.ink={l:Math.min(...ss.map(q=>q.l)),t:Math.min(...ss.map(q=>q.t)),r:Math.max(...ss.map(q=>q.r)),b:Math.max(...ss.map(q=>q.b))};
+      drag.others=els.some(inSvg)?[]:pickable().filter(o=>!els.some(el=>o===el||o.contains(el)||el.contains(o))).map(seen).filter(q=>q.r-q.l>=2&&q.b-q.t>=2)}
     const b=drag.box,lock=e.shiftKey?(Math.abs(mx)>=Math.abs(my)?'x':'y'):''; // Shift keeps the move level or upright
     if(lock==='x')my=0;if(lock==='y')mx=0;
     if(e.ctrlKey||e.metaKey)showGuides(null,null);
     else{const g=document.body.classList.contains('showgrid'),
         sx=snapAxis([b.l+mx,(b.l+b.r)/2+mx,b.r+mx],drag.lines.xs,g),sy=snapAxis([b.t+my,(b.t+b.b)/2+my,b.b+my],drag.lines.ys,g);
-      if(lock!=='y')mx+=sx[0];if(lock!=='x')my+=sy[0];showGuides(lock==='y'?null:sx[1],lock==='x'?null:sy[1])}
+      // a line of another block or of the page comes first; where there is none, an equal gap is looked for
+      const raw=[mx,my],q=drag.ink,at=(dx,dy)=>({l:q.l+dx,r:q.r+dx,t:q.t+dy,b:q.b+dy});let gaps=[];
+      if(lock!=='y')mx+=sx[0];if(lock!=='x')my+=sy[0];
+      if(lock!=='y'){const ev=sx[1]===null?evenGap(at(raw[0],my),drag.others,'x',NEAR):evenGap(at(mx,my),drag.others,'x',0.6);if(ev){if(sx[1]===null)mx=raw[0]+ev.d;gaps=gaps.concat(ev.gaps)}}
+      if(lock!=='x'){const ev=sy[1]===null?evenGap(at(mx,raw[1]),drag.others,'y',NEAR):evenGap(at(mx,my),drag.others,'y',0.6);if(ev){if(sy[1]===null)my=raw[1]+ev.d;gaps=gaps.concat(ev.gaps)}}
+      showGuides(lock==='y'?null:sx[1],lock==='x'?null:sy[1],gaps)}
     const kept=keepIn(b,mx,my);if(kept[0]!==mx||kept[1]!==my)showGuides(null,null);mx=kept[0];my=kept[1];
     drag.els.forEach(d=>moveTo(d.el,d.b[0]+mx,d.b[1]+my));placeSel();
   });
   addEventListener('mouseup',()=>{
+    if(ce){const was=ce;ce=null;anch.textContent='';guides.textContent='';if(was.moved){tidyKeys();placeSel();touch();loadSrc()}return}
     if(rs){if(rs.moved){touch();loadSrc()}rs=null;guides.textContent='';return}
     if(rot){if(rot.moved){if(!rot.el.getAttribute('style'))rot.el.removeAttribute('style');touch();loadSrc()}rot=null;return}
     if(lasso){marq.style.display='none';const o=lasso.hit,tc=lasso.cell;if(o&&!lasso.moved){cell=o.tagName==='TABLE'&&tc&&tc.closest('table')===o?tc:null;selectObj(o)}lasso=null}
@@ -1188,16 +1619,12 @@ if(CFG.isOwner){
   });
   // ---- table cells, rows and columns ----
   function startCell(c){stopText();selectObj(null);editEl=c;cell=c;c.setAttribute('contenteditable','true');c.focus();fmtWhat();placeSel()}
-  // the table as a grid: m[row][column] is the cell that covers that square, so merged cells are counted right
-  function tableMap(t){const rows=[...t.rows],m=rows.map(()=>[]);
-    rows.forEach((tr,r)=>{let c=0;[...tr.cells].forEach(x=>{while(m[r][c])c++;
-      for(let i=0;i<x.rowSpan&&r+i<rows.length;i++)for(let j=0;j<x.colSpan;j++)m[r+i][c+j]=x;c+=x.colSpan})});
-    return{rows,m,n:Math.max(0,...m.map(a=>a.length))}}
   function tableOp(op){
     const t=curTable(),me=cell;if(!t||!me)return;
     const {rows,m,n}=tableMap(t),r=rows.indexOf(me.parentElement),c=m[r]?m[r].indexOf(me):-1;if(r<0||c<0)return;
     const typing=!!editEl,done=new Set(),inHead=tr=>tr.parentElement.tagName==='THEAD',mk=tag=>document.createElement(tag);let next=me;
     stopText(); // what was typed so far stays an undo step of its own
+    const cw=hasCols(t)?colWidths(t):null; // set column widths follow a column that is added or removed
     if(op==='rowAbove'||op==='rowBelow'){
       const below=op==='rowBelow',k=below?r+me.rowSpan:r,ref=rows[below?k-1:r];
       let model=ref;if(below&&inHead(ref))model=rows[k]&&!inHead(rows[k])?rows[k]:null; // below the header starts the body
@@ -1214,7 +1641,7 @@ if(CFG.isOwner){
         if(L&&L===R){if(!done.has(L)){done.add(L);L.colSpan++}return}
         const x=mk(inHead(tr)||[...tr.cells].every(y=>y.tagName==='TH')?'th':'td');
         tr.insertBefore(x,[...tr.cells].find(y=>m[i].indexOf(y)>=k)||null);if(i===r)mine=x});
-      next=mine||me;
+      next=mine||me;if(cw){cw.splice(k,0,cw.reduce((a,b)=>a+b,0)/cw.length);setCols(t,cw)}
     }else if(op==='rowDel'){
       if(rows.length<2){alert('表格至少要有一列。要移除整個表格，請按 Esc 選取表格後按 Delete。');if(typing)startCell(me);return}
       const tr=rows[r],nx=rows[r+1],to=rows[r+1]||rows[r-1];next=m[rows.indexOf(to)][c]||to.cells[0];
@@ -1229,6 +1656,7 @@ if(CFG.isOwner){
       rows.forEach((tr,i)=>{const x=m[i][c];if(!x||done.has(x))return;done.add(x);if(x.colSpan>1)x.colSpan--;else x.remove()});
       [...t.rows].forEach(tr=>{if(!tr.cells.length){const sec=tr.parentElement;tr.remove();if(sec!==t&&!sec.rows.length)sec.remove()}});
       if(!next||!next.isConnected)next=t.rows[0]&&t.rows[0].cells[0];
+      if(cw){cw.splice(c,1);setCols(t,cw)}
     }
     [...t.querySelectorAll('[rowspan="1"],[colspan="1"]')].forEach(x=>{if(x.rowSpan===1)x.removeAttribute('rowspan');if(x.colSpan===1)x.removeAttribute('colspan')});
     cell=next||null;touch();
@@ -1236,7 +1664,9 @@ if(CFG.isOwner){
   }
   $('fmtTbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.op){tableOp(b.dataset.op);return}
-    const t=curTable();if(!t)return;t.classList.toggle(b.dataset.cls);if(!t.getAttribute('class'))t.removeAttribute('class');touch();fmtWhat();placeSel()});
+    const t=curTable();if(!t)return;
+    if(b.dataset.cw){clearCols(t);touch();fmtWhat();placeSel();return}
+    const cw=b.dataset.cls==='fit'&&hasCols(t)?colWidths(t):null;t.classList.toggle(b.dataset.cls);if(cw)setCols(t,cw);if(!t.getAttribute('class'))t.removeAttribute('class');touch();fmtWhat();placeSel()});
   $('fmtTable').onclick=()=>{
     const sl=slides()[cur];if(!sl)return;stopText();
     const tpl=document.createElement('template');
@@ -1250,6 +1680,7 @@ if(CFG.isOwner){
   stage.addEventListener('click',e=>{if(editing()&&e.target.closest&&e.target.closest('a'))e.preventDefault()});
   addEventListener('keydown',e=>{
     if(!editing()||e.isComposing)return;
+    if(e.altKey&&!e.metaKey&&!e.ctrlKey&&e.code==='KeyH'){e.preventDefault();e.stopPropagation();toggleMark();return}
     if(e.key==='Escape'&&editEl){const el=editEl;stopText();if(isCell(el))cell=el;selectObj(isCell(el)?el.closest('table'):el);e.stopPropagation();return}
     if(isCell(editEl)&&e.key==='Tab'){e.preventDefault();e.stopPropagation();
       const t=editEl.closest('table'),all=()=>[...t.querySelectorAll('td,th')].filter(c=>c.closest('table')===t);let cs=all(),i=cs.indexOf(editEl)+(e.shiftKey?-1:1);
@@ -1274,7 +1705,7 @@ if(CFG.isOwner){
     if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();e.stopPropagation();removeObj();return}
     const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;
     e.preventDefault();e.stopPropagation();const n=e.shiftKey?10:1,m=keepIn(boxOf(sel),d[0]*n,d[1]*n);
-    sel.forEach(o=>{const b=shift(o);moveTo(o,b[0]+m[0],b[1]+m[1])});placeSel();touch();
+    loose(sel);sel.forEach(o=>{const b=shift(o);moveTo(o,b[0]+m[0],b[1]+m[1])});placeSel();touch();
   },true);
   // ---- copy, cut, paste, duplicate. The copy goes to the system clipboard as HTML with a mark of
   // ours, so it can be pasted on another page, in another deck or in another tab. ----
@@ -1286,7 +1717,7 @@ if(CFG.isOwner){
   function landed(els){markEditable(true);setSel(els);touch();loadSrc()}
   $('fmtDup').onclick=()=>duplicate();
   let gid=0;const newGroup=()=>'g'+Date.now().toString(36)+(gid++);
-  function regroup(els){const m={};els.forEach(el=>{const g=el.getAttribute('data-group');if(g)el.setAttribute('data-group',m[g]||(m[g]=newGroup()))})} // copies form groups of their own
+  function regroup(els){const m={};els.forEach(el=>{const g=el.getAttribute('data-group');if(g)el.setAttribute('data-group',m[g]||(m[g]=newGroup()))});rekey(els)} // copies form groups of their own
   function duplicate(){const src=inDoc(sel.filter(x=>x.isConnected));if(!src.length)return;
     const out=src.map(el=>{const c=fresh(el);el.after(c);if(isAbs(el)||inSvg(el))nudge(c,20);return c});regroup(out);landed(out)}
   function group(on){if(on){if(sel.length<2)return;const g=newGroup();sel.forEach(x=>x.setAttribute('data-group',g))}else{const gs=new Set(sel.map(x=>x.getAttribute('data-group')).filter(Boolean));if(!gs.size)return;
@@ -1301,7 +1732,10 @@ if(CFG.isOwner){
       if(k==='b')st.fontWeight=(parseInt(cs.fontWeight)||400)>=600?'400':'700';
       else if(k==='i')st.fontStyle=cs.fontStyle==='italic'?'normal':'italic';
       else if(k==='u')st.textDecoration=/underline/.test(cs.textDecorationLine)?'none':'underline';
-      else if(k==='+'||k==='-')st.fontSize=Math.max(10,Math.min(200,Math.round(parseFloat(cs.fontSize)*(k==='+'?1.1:1/1.1))))+'px';
+      else if(k==='+'||k==='-'){ // one step along the deck's type sizes, as a class; a px size written on the block is dropped
+        const S=['sz-s','','sz-l','sz-xl'],at=S.findIndex(c=>c&&el.classList.contains(c)),now=at<0?1:at,to=Math.max(0,Math.min(3,now+(k==='+'?1:-1)));
+        el.classList.remove('sz-s','sz-l','sz-xl');if(S[to])el.classList.add(S[to]);st.removeProperty('font-size');
+        if(!el.getAttribute('style'))el.removeAttribute('style');if(!el.getAttribute('class'))el.removeAttribute('class')}
       else st.textAlign=k});
     placeSel();touch();loadSrc();
   }
@@ -1443,7 +1877,7 @@ if(CFG.isOwner){
   // click must not place a caret or follow links while picking
   view.addEventListener('click',e=>{if(document.body.classList.contains('pick')){e.preventDefault();e.stopPropagation()}},true);
   function slideHtml(sl,keepTargets){
-    const c=sl.cloneNode(true);c.classList.remove('on');['aria-label','data-slide','contenteditable'].forEach(a=>c.removeAttribute(a));
+    const c=sl.cloneNode(true);c.classList.remove('on');['aria-label','data-slide','contenteditable','data-fit'].forEach(a=>c.removeAttribute(a));
     unmark(c);
     if(!keepTargets)c.querySelectorAll('[data-ai-target]').forEach(x=>x.removeAttribute('data-ai-target'));
     return c.outerHTML;
@@ -1465,7 +1899,7 @@ if(CFG.isOwner){
         const now=slides();
         d.changes.forEach(c=>{const tpl=document.createElement('template');tpl.innerHTML=c.html;const node=tpl.content.firstElementChild;
           if(node&&now[c.slide-1])now[c.slide-1].replaceWith(node)});
-        markEditable(true);buildSide();go(at);touch();
+        snapWhy='ai';markEditable(true);buildSide();go(at);touch();
         const meta=document.createElement('div');meta.className='meta';
         meta.append('已修改第 '+d.changes.map(c=>c.slide).join('、')+' 頁');
         const undo=document.createElement('button');undo.textContent='復原';
@@ -1485,7 +1919,7 @@ if(CFG.isOwner){
   // which is easier to edit than the escaped srcdoc it is stored as.
   const LIVE_SB='allow-scripts allow-forms allow-pointer-lock',EXT_SB='allow-scripts allow-same-origin allow-forms allow-popups allow-presentation';
   function cleanHtml(sl){
-    const c=sl.cloneNode(true);c.classList.remove('on');['aria-label','data-slide','contenteditable'].forEach(a=>c.removeAttribute(a));
+    const c=sl.cloneNode(true);c.classList.remove('on');['aria-label','data-slide','contenteditable','data-fit'].forEach(a=>c.removeAttribute(a));
     unmark(c);
     c.querySelectorAll('iframe[srcdoc]').forEach(f=>{
       const t=document.createElement('template');t.className=f.className||'live';if(f.style.height)t.style.height=f.style.height;
@@ -1551,8 +1985,9 @@ if(CFG.isOwner){
   // Paste as plain text so foreign styles do not leak into the slide.
   stage.addEventListener('paste',e=>{e.preventDefault();
     const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
-  addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+  addEventListener('beforeunload',e=>{if(dirty){keepDraft(serialize());e.preventDefault();e.returnValue=''}});
 }
-buildSide();fit();go((parseInt(location.hash.slice(1))||1)-1);
+fitGaps();buildSide();fit();go((parseInt(location.hash.slice(1))||1)-1);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitGaps();buildSide()});
 if(CFG.isOwner&&new URLSearchParams(location.search).has('edit'))setEdit(true);
 </script></body></html>
