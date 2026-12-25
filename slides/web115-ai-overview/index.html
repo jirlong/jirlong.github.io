@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Web115：AI Overview · SlideMaker</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201024%201024%22%20width%3D%221024%22%20height%3D%221024%22%3E%3Crect%20x%3D%2232.0%22%20y%3D%2232.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%2356a7da%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3Crect%20x%3D%2232.0%22%20y%3D%22576.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3Crect%20x%3D%22576.0%22%20y%3D%2232.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%23f4d793%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3Crect%20x%3D%22576.0%22%20y%3D%22576.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%23c3c6cb%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3C%2Fsvg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet"><style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet"><style>
 :root{--ink:#0b1533;--muted:#4a5672;--line:#c9d2e0;--bg:#f5f7fa;--accent:#1f66d6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Helvetica Neue",Helvetica,"PingFang TC",Arial,sans-serif}
@@ -11,11 +11,12 @@ input,select{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;bord
 
 .theme-ciel{--s-bg:#f5f7fa;--s-raised:#ffffff;--s-sunk:#e8edf4;--s-line:#c9d2e0;--s-ink:#0b1533;--s-muted:#4a5672;--s-accent:#000091;--s-fill:#1f66d6;--s-onfill:#ffffff;--s-soft:#dfecfb;--s-mark:#ffe03a;--s-markpale:#fff6c2;--s-alt:#c8000d;--s-mark2:#a9efc5;--s-mark3:#ffc4d2;--s-cover:#1f66d6;--s-oncover:#ffffff;--s-section:#ffe03a;--s-onsection:#0b1533;--s-c1:#1f66d6;--s-c2:#c8000d;--s-c3:#c28600;--s-c4:#0b7a75;--s-c5:#6a3fb5;--s-c6:#4a5672}
 .theme-sable{--s-bg:#ffffff;--s-raised:#ffffff;--s-sunk:#f0eee9;--s-line:#e4e2dc;--s-ink:#1c1b19;--s-muted:#6f6c66;--s-accent:#0b6b63;--s-fill:#1c1b19;--s-onfill:#ffffff;--s-soft:#e9f5f3;--s-mark:#ffe08a;--s-markpale:#fdf3ea;--s-alt:#b4530f;--s-mark2:#bfe8d2;--s-mark3:#f6c9c0;--s-cover:#1c1b19;--s-oncover:#ffffff;--s-section:#ffe08a;--s-onsection:#1c1b19;--s-c1:#0b6b63;--s-c2:#b4530f;--s-c3:#a07c00;--s-c4:#3b5ba9;--s-c5:#8a3f6f;--s-c6:#6f6c66}
+.theme-ardoise{--s-bg:#f7f8f6;--s-raised:#ffffff;--s-sunk:#ecf0ef;--s-line:#d5dbde;--s-ink:#1b2a3a;--s-muted:#4a5568;--s-accent:#2f63b0;--s-fill:#2f63b0;--s-onfill:#ffffff;--s-soft:#e4ecf7;--s-mark:#f6c79f;--s-markpale:#fbeee3;--s-alt:#b4561e;--s-mark2:#bcd3f1;--s-mark3:#c9e4d5;--s-cover:#f7f8f6;--s-oncover:#1b2a3a;--s-section:#1b2a3a;--s-onsection:#f7f8f6;--s-c1:#2f63b0;--s-c2:#b4561e;--s-c3:#2e7d6b;--s-c4:#8a6d1a;--s-c5:#6b4f9e;--s-c6:#5b6776;--s-sub:#1b2a3a;--s-cardtitle:#1b2a3a;--s-rowhead:#1b2a3a;--s-notebar:#2f63b0;--s-secbar:#f0b48a;--s-h2:40px;--s-top:52px;--s-bottom:44px;--s-side:96px}
 .slide{position:relative;isolation:isolate;width:1280px;height:720px;box-sizing:border-box;padding:var(--s-top,40px) var(--s-side,140px) var(--s-bottom,36px);
   background:var(--s-bg);color:var(--s-ink);overflow:hidden;display:flex;flex-direction:column;justify-content:safe center;
   --s-sans:"Helvetica Neue",Helvetica,Arial,"Noto Sans TC","PingFang TC",sans-serif;
   --s-serif:"Times New Roman",Times,"Songti TC","Noto Serif TC",PMingLiU,"BiauKai TC",DFKai-SB,serif;
-  font-family:var(--s-sans);font-size:var(--s-body,24px);line-height:1.55;font-weight:400}
+  font-family:var(--s-sans);font-size:calc(var(--s-body,24px)*var(--fz,1));line-height:1.55;font-weight:400}
 /* Reading in serif: a reader's choice on the deck page (button 襯線 or T), kept in the browser, never
    saved in the deck and off while editing. Body text turns serif; titles stay sans-serif. Latin
    letters come from the first font of each list and Chinese falls through to the next ones. */
@@ -33,13 +34,13 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 
 /* question bubble + reply */
 .slide > h2{align-self:flex-end;max-width:92%;margin:0 0 22px;padding:8px 22px;border-radius:14px;
-  background:var(--s-titlebg,var(--s-sunk));color:var(--s-title,inherit);font-size:var(--s-h2,32px);line-height:1.3;font-weight:var(--s-titlewt,700)}
+  background:var(--s-titlebg,var(--s-sunk));color:var(--s-title,inherit);font-size:calc(var(--s-h2,32px)*var(--fz,1));line-height:1.3;font-weight:var(--s-titlewt,700)}
 
 /* small text: explanatory text is read from the back of a classroom, so nothing but the
    source line (.cite) goes below 22px */
-.slide .kicker{font-size:var(--s-small,22px);letter-spacing:2px;font-weight:500;color:var(--s-accent);margin-bottom:10px}
-.slide .cite{color:var(--s-muted);font-size:17px}
-.slide .meta{color:var(--s-foot,var(--s-muted));font-size:var(--s-small,22px)}
+.slide .kicker{font-size:calc(var(--s-small,22px)*var(--fz,1));letter-spacing:2px;font-weight:500;color:var(--s-accent);margin-bottom:10px}
+.slide .cite{color:var(--s-muted);font-size:calc(17px*var(--fz,1))}
+.slide .meta{color:var(--s-foot,var(--s-muted));font-size:calc(var(--s-small,22px)*var(--fz,1))}
 .slide .mark{background:linear-gradient(transparent 58%,var(--s-mark) 58%);font-weight:700}
 .slide blockquote,.slide .quote{font-family:Georgia,"Times New Roman","Noto Serif TC",serif;font-style:italic;
   border-left:5px solid var(--s-rule,var(--s-accent));padding:2px 0 2px 18px;margin:12px 0}
@@ -48,14 +49,15 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .slide .cols.three{grid-template-columns:repeat(3,1fr)}
 .slide .card{border-radius:12px;padding:16px 20px;background:var(--s-raised);border:1px solid var(--s-line)}
-.slide .card h3{margin:0 0 6px;font-size:var(--s-body,24px);font-weight:var(--s-subwt,700);color:var(--s-cardtitle,var(--s-accent))}
-.slide .card p{margin:0 0 8px;font-size:var(--s-small,22px)}
-.slide .shape{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:var(--s-fill);color:var(--s-onfill);font-size:var(--s-small,22px);line-height:1.35}
-.slide .shape.round{border-radius:50%}
-.slide .shape.ln{--w:3px;--hl:13px;--hh:7px;padding:0;height:14px;color:var(--s-ink);border:0;background:linear-gradient(currentColor,currentColor) left center/100% var(--w) no-repeat}
-.slide .shape.ln.thin{--w:1.5px;--hl:10px;--hh:5px}
-.slide .shape.ln.thick{--w:6px;--hl:20px;--hh:11px}
+.slide .card h3{margin:0 0 6px;font-size:calc(var(--s-body,24px)*var(--fz,1));font-weight:var(--s-subwt,700);color:var(--s-cardtitle,var(--s-accent))}
+.slide .card p{margin:0 0 8px;font-size:calc(var(--s-small,22px)*var(--fz,1))}
+.slide .shape{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:var(--s-fill);color:var(--s-onfill);font-size:calc(var(--s-small,22px)*var(--fz,1));line-height:1.35}
+.slide .shape.round{border-radius:50%}.slide .shape.rr{border-radius:16px}
+.slide .shape.ln{--w:3px;--hl:calc(var(--w)*2.2 + 6.4px);--hh:calc(var(--w)*1.33 + 3px);padding:0;height:14px;color:var(--s-ink);border:0;background:linear-gradient(currentColor,currentColor) left center/100% var(--w) no-repeat}
+.slide .shape.ln.thin{--w:1.5px}
+.slide .shape.ln.thick{--w:6px}
 .slide .shape.ln.dash{background-image:repeating-linear-gradient(90deg,currentColor 0 calc(var(--w)*3),transparent 0 calc(var(--w)*5))}
+.slide .shape.ln.dot{background-image:repeating-linear-gradient(90deg,currentColor 0 var(--w),transparent 0 calc(var(--w)*2.6))}
 .slide .shape.ln.arrow{background-size:calc(100% - var(--hl) + 3px) var(--w)}
 .slide .shape.ln.arrow2{background-position:right center;background-size:calc(100% - var(--hl) + 3px) var(--w)}
 .slide .shape.ln.arrow.arrow2{background-position:center;background-size:calc(100% - var(--hl)*2 + 6px) var(--w)}
@@ -70,7 +72,7 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide .card.warm h3{color:var(--s-alt)}
 
 /* tables: a real <table>; rules above the header, below it and at the end, after academic tables */
-.slide table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:var(--s-table,var(--s-small,22px));line-height:1.4;font-variant-numeric:tabular-nums;
+.slide table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:calc(var(--s-table,var(--s-small,22px))*var(--fz,1));line-height:1.4;font-variant-numeric:tabular-nums;
   border-top:2.5px solid var(--s-ink);border-bottom:2.5px solid var(--s-ink)}
 .slide th,.slide td{padding:9px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--s-line);min-width:2em;height:1.4em}
 .slide td{color:var(--s-tdfg,inherit)}
@@ -79,7 +81,7 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide tbody th{color:var(--s-rowhead,var(--s-accent))}
 .slide tbody tr:last-child > *,.slide table > tr:last-child > *{border-bottom:0}
 .slide tfoot td,.slide tfoot th{border-top:1.5px solid var(--s-ink);border-bottom:0;font-weight:700}
-.slide caption{caption-side:bottom;text-align:left;padding-top:8px;color:var(--s-muted);font-size:17px}
+.slide caption{caption-side:bottom;text-align:left;padding-top:8px;color:var(--s-muted);font-size:calc(17px*var(--fz,1))}
 .slide td p,.slide th p{margin:0}
 .slide table .right{text-align:right}.slide table .center{text-align:center}
 .slide table.striped tbody tr:nth-child(even){background:color-mix(in srgb,var(--s-sunk) 60%,transparent)}
@@ -95,7 +97,7 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide .timeline > div{border-top:4px solid var(--s-ink);padding-top:12px;position:relative}
 .slide .timeline > div::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--s-ink)}
 .slide .timeline b{display:block;line-height:1.3;margin-bottom:6px}
-.slide .timeline span{display:block;font-size:var(--s-small,22px);line-height:1.4;color:var(--s-muted)}
+.slide .timeline span{display:block;font-size:calc(var(--s-small,22px)*var(--fz,1));line-height:1.4;color:var(--s-muted)}
 .slide .timeline span + span{margin-top:10px}
 
 /* flow diagram and chips */
@@ -109,7 +111,7 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide .flow:has(> .to){column-gap:0!important}
 .slide .flow:has(> .to) > .node + .node{margin-left:12px}
 .slide .flow > .to{--lc:var(--s-ink);position:relative;flex:0 0 auto;align-self:center;box-sizing:border-box;min-width:64px;padding:0 18px;margin-bottom:calc(1.3em + 10px);
-  line-height:1.3;font-size:var(--s-small,22px);font-weight:400;text-align:center;white-space:nowrap;color:var(--s-muted)}
+  line-height:1.3;font-size:calc(var(--s-small,22px)*var(--fz,1));font-weight:400;text-align:center;white-space:nowrap;color:var(--s-muted)}
 .slide .flow > .to::before{content:"";position:absolute;left:0;right:9px;top:calc(100% + 4px);border-top:2px solid var(--lc)}
 .slide .flow > .to::after{content:"";position:absolute;right:0;top:calc(100% + 5px);translate:0 -50%;border:6px solid transparent;border-left:11px solid var(--lc);border-right:0}
 .slide .flow > .to.dash::before{border-top-style:dashed}
@@ -127,7 +129,7 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide .flow.down > .to:empty::before{left:0;top:0}.slide .flow.down > .to:empty::after{left:1px;top:auto}
 /* Words on a connector: <span class="lbl"> inside .shape.ln sits above the middle of the line and turns
    with it; lineLabels (FIT_JS) marks a line that points leftwards so its words stay upright. */
-.slide .shape.ln > .lbl{position:absolute;left:50%;bottom:calc(50% + var(--w)/2 + 3px);translate:-50% 0;white-space:nowrap;line-height:1.3;font-size:var(--s-small,22px);font-weight:400;color:var(--s-muted)}
+.slide .shape.ln > .lbl{position:absolute;left:50%;bottom:calc(50% + var(--w)/2 + 3px);translate:-50% 0;white-space:nowrap;line-height:1.3;font-size:calc(var(--s-small,22px)*var(--fz,1));font-weight:400;color:var(--s-muted)}
 .slide .shape.ln[data-flip] > .lbl{bottom:auto;top:calc(50% + var(--w)/2 + 3px);rotate:180deg}
 .slide .shape.ln:is(.c1,.c2,.c3,.c4,.c5,.c6) > .lbl{color:var(--c)}
 .slide .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
@@ -135,33 +137,33 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide .chip.dark{background:var(--s-ink);color:var(--s-bg);border-color:var(--s-ink)}
 
 /* big number */
-.slide .num{font-size:120px;line-height:1.05;font-weight:700;color:var(--s-accent);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.slide .num{font-size:calc(120px*var(--fz,1));line-height:1.05;font-weight:700;color:var(--s-accent);margin-bottom:8px;font-variant-numeric:tabular-nums}
 
 /* cover */
 .slide.cover{align-items:center;text-align:center;background:var(--s-cover);color:var(--s-oncover)}
 .slide.cover::after{content:"";position:absolute;top:72px;right:96px;width:56px;height:56px;border-radius:50%;background:var(--s-mark)}
-.slide.cover h1{font-size:60px;line-height:1.2;font-weight:500;margin:0 0 18px;max-width:920px}
+.slide.cover h1{font-size:calc(60px*var(--fz,1));line-height:1.2;font-weight:500;margin:0 0 18px;max-width:920px}
 .slide.cover .kicker{color:var(--s-oncover)}
-.slide.cover .by{font-size:28px;margin:0}
-.slide.cover .src{font-size:var(--s-small,22px);opacity:.85;margin:26px 0 0}
+.slide.cover .by{font-size:calc(28px*var(--fz,1));margin:0}
+.slide.cover .src{font-size:calc(var(--s-small,22px)*var(--fz,1));opacity:.85;margin:26px 0 0}
 
 /* section opener */
 .slide.section{background:var(--s-section);color:var(--s-onsection)}
 /* the big number is a heavy sans-serif in a tint close to the page: there to be noticed, not read */
-.slide.section .num{font-family:"Helvetica Neue",Helvetica,"Arial Black",Arial,sans-serif;font-weight:900;font-size:var(--s-secnumsz,200px);line-height:1;letter-spacing:-6px;margin:0 0 4px;
+.slide.section .num{font-family:"Helvetica Neue",Helvetica,"Arial Black",Arial,sans-serif;font-weight:900;font-size:calc(var(--s-secnumsz,200px)*var(--fz,1));line-height:1;letter-spacing:-6px;margin:0 0 4px;
   font-variant-numeric:lining-nums;color:var(--s-secnum,color-mix(in srgb,var(--s-onsection) 16%,var(--s-section)))}
 .slide.section .num::after{content:"";display:block;width:120px;height:8px;background:var(--s-secbar,var(--s-accent));margin-top:14px}
-.slide.section > h2{align-self:flex-start;background:var(--s-sectitlebg,none);color:var(--s-sectitle,inherit);padding:0;font-size:var(--s-sech2,60px);font-weight:500;margin:18px 0 8px}
+.slide.section > h2{align-self:flex-start;background:var(--s-sectitlebg,none);color:var(--s-sectitle,inherit);padding:0;font-size:calc(var(--s-sech2,60px)*var(--fz,1));font-weight:500;margin:18px 0 8px}
 .slide img{max-width:100%;max-height:100%}
 
 /* ---- design system ----
    Text roles: .slide > h2 page title, h3 subtitle, .kicker eyebrow, .note remark, .cite source.
    Ordered block colours: c1..c6 on a .card, .box, .node, .chip, .shape or table cell give a pale fill
    and a border of the same hue; add .solid for a full fill or .line for the border alone. */
-.slide h3{margin:0 0 8px;font-size:26px;line-height:1.35;font-weight:var(--s-subwt,700);color:var(--s-sub,var(--s-accent))}
-.slide .note{font-size:var(--s-small,22px);line-height:1.5;color:var(--s-foot,var(--s-muted));border-left:4px solid var(--s-notebar,var(--s-line));padding:2px 0 2px 14px;margin:0 0 12px}
+.slide h3{margin:0 0 8px;font-size:calc(26px*var(--fz,1));line-height:1.35;font-weight:var(--s-subwt,700);color:var(--s-sub,var(--s-accent))}
+.slide .note{font-size:calc(var(--s-small,22px)*var(--fz,1));line-height:1.5;color:var(--s-foot,var(--s-muted));border-left:4px solid var(--s-notebar,var(--s-line));padding:2px 0 2px 14px;margin:0 0 12px}
 /* footnote line at the foot of a slide: grey, small, its links in the link colour; items separated by a thin bar */
-.slide .foot{font-size:var(--s-small,22px);line-height:1.5;color:var(--s-foot,var(--s-muted));margin:auto 0 0;padding-top:10px;border-top:1px solid var(--s-line)}
+.slide .foot{font-size:calc(var(--s-small,22px)*var(--fz,1));line-height:1.5;color:var(--s-foot,var(--s-muted));margin:auto 0 0;padding-top:10px;border-top:1px solid var(--s-line)}
 .slide .foot > * + *{margin-left:14px;padding-left:14px;border-left:1.5px solid var(--s-line)}
 /* code block: <pre class="code">...</pre> */
 .slide pre.code{margin:0 0 14px;padding:14px 20px;border-radius:10px;background:var(--s-codebg,var(--s-ink));color:var(--s-codefg,var(--s-bg));font:500 20px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow:hidden}
@@ -182,8 +184,13 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide :is(span,b,strong,em,p,li,h3).c1,.slide :is(span,b,strong,em,p,li,h3).c2,.slide :is(span,b,strong,em,p,li,h3).c3,
 .slide :is(span,b,strong,em,p,li,h3).c4,.slide :is(span,b,strong,em,p,li,h3).c5,.slide :is(span,b,strong,em,p,li,h3).c6{color:var(--c)}
 /* Type sizes: the deck sets --s-body (24px), --s-small (22px) and --s-h2 (32px); a block steps away from
-   its own size with a class instead of a px value, so it still follows the deck: sz-s small, sz-l and sz-xl larger. */
-.slide .sz-s{font-size:var(--s-small,22px)}.slide .sz-l{font-size:calc(var(--s-body,24px) * 1.25)}.slide .sz-xl{font-size:calc(var(--s-body,24px) * 1.6)}
+   its own size with a class instead of a px value, so it still follows the deck. The class sets --fz, a
+   factor that every size written in this sheet is multiplied by (see sized() below), so the step is in
+   proportion and reaches everything inside the block: a title in a card and its text shrink together.
+   sz-xs 0.75, sz-s 0.9, sz-l 1.25, sz-xl 1.6. */
+.slide .sz-xs{--fz:.75}.slide .sz-s{--fz:.9}.slide .sz-l{--fz:1.25}.slide .sz-xl{--fz:1.6}
+/* a block that has no size of its own (a paragraph, a list item, a few words in a span) steps from the size around it; written without weight so any size rule of the sheet wins */
+:where(.slide) :where(.sz-xs,.sz-s,.sz-l,.sz-xl){font-size:calc(1em*var(--fz,1))}
 /* page backgrounds: plain (--s-bg), .alt (tinted), .cover (--s-cover), .section (--s-section) */
 .slide.alt{background:var(--s-sunk)}
 .slide.alt > h2{background:var(--s-raised)}
@@ -200,7 +207,7 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide > h2,.slide > div:not([class]) > h2{margin-bottom:calc(var(--gap) * 1.6)}
 /* a title inside a plain wrapper block is the page title too */
 .slide:not(.section):not(.cover) > div:not([class]) > h2{width:fit-content;max-width:92%;margin-top:0;margin-left:auto;padding:8px 22px;border-radius:14px;
-  background:var(--s-titlebg,var(--s-sunk));color:var(--s-title,inherit);font-size:var(--s-h2,32px);line-height:1.3;font-weight:var(--s-titlewt,700)}
+  background:var(--s-titlebg,var(--s-sunk));color:var(--s-title,inherit);font-size:calc(var(--s-h2,32px)*var(--fz,1));line-height:1.3;font-weight:var(--s-titlewt,700)}
 .slide .note > p{margin:0;font-size:inherit;line-height:inherit}
 .slide.section > h2{margin-bottom:8px}
 .slide > :is(.cite,.meta),.slide > div:not([class]) > :is(.cite,.meta){margin-bottom:0}
@@ -211,7 +218,7 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 /* jumps inside the deck: data-goto="5" | a slide id | next | prev; class btn draws a button */
 .slide [data-goto],.slide a[href^="#"]{cursor:pointer}
 .slide span[data-goto],.slide a[href^="#"]{color:var(--s-link,var(--s-accent));text-decoration:underline;text-underline-offset:5px}
-.slide .btn{display:inline-block;padding:7px 22px;border-radius:999px;background:var(--s-soft);color:var(--s-accent)!important;font-size:var(--s-small,22px);font-weight:500;
+.slide .btn{display:inline-block;padding:7px 22px;border-radius:999px;background:var(--s-soft);color:var(--s-accent)!important;font-size:calc(var(--s-small,22px)*var(--fz,1));font-weight:500;
   text-decoration:none!important;border:1.5px solid color-mix(in srgb,var(--s-accent) 45%,transparent);font-family:inherit;line-height:1.4}
 .slide .btn:hover{border-color:var(--s-accent)}
 
@@ -219,6 +226,36 @@ body.serif:not(.edit) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var
 .slide iframe{display:block;width:100%;height:420px;flex:none;border:1px solid var(--s-line);border-radius:12px;background:var(--s-raised);margin:0 0 12px}
 .slide iframe.tall{height:520px}
 .slide iframe.full{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;margin:0}
+.theme-ardoise .slide:not(.section):not(.cover) > h2,.theme-ardoise .slide:not(.section):not(.cover) > div:not([class]) > h2{align-self:flex-start;width:auto;max-width:none;margin-left:0;padding:0;border-radius:0;background:var(--s-titlebg,none)}
+.theme-ardoise .slide:not(.cover):not(.section){justify-content:flex-start}
+.theme-ardoise .slide > h2{line-height:1.25}
+.theme-ardoise .slide .kicker{font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.theme-ardoise .slide .kicker:is(.c1,.c2,.c3,.c4,.c5,.c6){color:var(--c)}
+.theme-ardoise .slide :is(.card,.box){border-radius:14px;padding:20px 26px;border-width:1.5px}
+.theme-ardoise .slide :is(.card,.box):is(.c1,.c2,.c3,.c4,.c5,.c6):not(.solid){border-top-width:7px}
+.theme-ardoise .slide .chip{border-width:1.5px;padding:3px 20px;font-weight:500}
+.theme-ardoise .slide .note:not(.key){background:var(--s-raised);border-left-width:5px;padding:12px 20px;color:var(--s-foot,var(--s-muted))}
+.theme-ardoise .slide .note:is(.c1,.c2,.c3,.c4,.c5,.c6):not(.key){border-left-color:var(--c)}
+.theme-ardoise .slide table{border-top:0;border-bottom:0}
+.theme-ardoise .slide thead th{background:var(--s-thbg,transparent);border-bottom:2px solid var(--s-ink)}
+.theme-ardoise .slide thead th:is(.c1,.c2,.c3,.c4,.c5,.c6):not(.solid){background:transparent;border:0;border-bottom:2px solid var(--s-ink);color:var(--c)}
+.theme-ardoise .slide tbody tr:last-child > *{border-bottom:1px solid var(--s-line)}
+.theme-ardoise .slide > ol{list-style:none;padding-left:0;counter-reset:step}
+.theme-ardoise .slide > ol > li{counter-increment:step;position:relative;margin:0;padding:9px 0 9px 62px;min-height:62px;border-top:1.5px solid var(--s-line)}
+.theme-ardoise .slide > ol > li:first-child{border-top:0}
+.theme-ardoise .slide > ol > li::before{content:counter(step);position:absolute;left:0;top:9px;width:44px;height:44px;border-radius:50%;background:var(--c,var(--s-accent));color:#fff;
+  font-weight:700;line-height:44px;text-align:center;font-variant-numeric:lining-nums}
+.theme-ardoise .slide.cover{align-items:flex-start;text-align:left}
+.theme-ardoise .slide.cover::after{display:none}
+.theme-ardoise .slide.cover h1{font-size:calc(68px*var(--fz,1));line-height:1.18;font-weight:900;max-width:none;margin:0}
+.theme-ardoise .slide.cover h1::after{content:"";display:block;width:107px;height:7px;background:var(--s-accent);margin:30px 0 26px}
+.theme-ardoise .slide.cover .kicker{color:var(--s-accent)}
+.theme-ardoise .slide.cover .by{font-size:calc(var(--s-body,24px)*var(--fz,1));color:var(--s-muted)}
+.theme-ardoise .slide.cover .src{color:var(--s-muted);opacity:1;margin-top:10px}
+.theme-ardoise .slide.cover .chips{margin:30px 0 0}
+.theme-ardoise .slide.section > h2{font-weight:700;line-height:1.3}
+.theme-ardoise .slide.section .kicker{color:var(--s-secbar,var(--s-mark))}
+.theme-ardoise .slide.section > p{color:color-mix(in srgb,var(--s-onsection) 82%,var(--s-section))}
 
 html,body{height:100%;overflow:hidden}
 body{background:var(--s-bg);color:var(--s-ink);display:grid;grid-template-columns:260px 1fr}
@@ -353,8 +390,17 @@ body.edit #stage .slide [contenteditable]{cursor:text!important;outline:2px dash
 #fmtWhat{display:none}
 #toggleGrid{border:0!important;background:none;font-size:18px!important;padding:2px 8px!important;color:var(--s-muted)}
 #toggleGrid:hover,body.grid #toggleGrid{background:var(--s-sunk)}
+#nav button.hid{opacity:.36}#nav button.hid:hover,#nav button.hid.on{opacity:.62}
+#grid .th.hid .box{opacity:.36}#grid .th.hid .cap::after{content:'隱藏';font-size:11px;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-left:8px}
 #nav button.sec{font-weight:700;margin-top:10px}#nav button.sub{padding-left:22px}
 .label{display:flex;align-items:center;justify-content:space-between}
+#goDlg{border:1px solid var(--s-line);border-radius:14px;padding:20px 22px;width:min(460px,92vw);background:#fff;color:#1f2733;font:14px/1.5 "Noto Sans TC","Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:0 18px 50px rgba(20,30,50,.18)}
+#goDlg::backdrop{background:rgba(20,30,50,.18)}#goDlg h2{margin:0 0 4px;font-size:17px}#goDlg .hint{margin:0 0 12px;font-size:12.5px;color:#6b7686}#goDlg .hint.warn{color:#b4451f}
+#goDlg button{font:inherit;cursor:pointer;border:1px solid #d5dbe5;background:#fff;color:inherit;border-radius:8px;padding:5px 12px}#goDlg button:hover{background:#f3f6fa}
+#goDlg .rel{display:flex;gap:6px;margin-bottom:10px}#goDlg .list{max-height:min(46vh,380px);overflow:auto;border:1px solid #e3e8ef;border-radius:10px;padding:4px}
+#goDlg .list button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;border-radius:7px;padding:6px 10px}
+#goDlg .list button span{flex:0 0 26px;text-align:right;color:#8a94a3;font-size:12.5px}#goDlg .list button i{margin-left:auto;font-style:normal;font-size:12px;color:#8a94a3}
+#goDlg button.on{background:#e8f0fc;border-color:#9bb8e8;font-weight:700}#goDlg .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 #sideMode{display:inline-flex;border:1px solid var(--s-line);border-radius:7px;overflow:hidden}
 #sideMode button{border:0;border-radius:0;background:none;font-size:12px;padding:2px 9px;color:var(--s-muted);cursor:pointer}
 #sideMode button.on{background:var(--s-ink);color:var(--s-bg)}
@@ -451,7 +497,7 @@ body.grid #fmt,body.grid #srcPanel{display:none!important}
 <div class="sidefoot"><a href="../">← 所有簡報</a>　<a href="https://slides.ntujour.org/jirlong/web115-ai-overview/?edit=1">在 SlideMaker 編輯</a><br>← → 翻頁　S 側欄　G 總覽　F 全螢幕　T 襯線　? 全部快捷鍵</div></aside>
 <main><header id="bar"><button id="toggleSide" title="側邊欄 (S)">☰</button><button id="toggleGrid" title="頁面總覽 (G)">▦</button><span class="ttl">Web115：AI Overview</span><span class="sp"></span><button id="bSerif" aria-pressed="false" title="內文改用襯線體閱讀（Times New Roman、宋體），標題維持非襯線體；只影響這個瀏覽器的閱覽，不會改到簡報 (T)">襯線</button><span id="pos"></span><button id="bHelp" type="button" title="快捷鍵一覽（?）">?</button></header>
 <div id="view"><div id="stage"><section class="slide cover"><h1>Web115：AI Overview</h1><p class="by">從選擇 AI 工具，到把課程作業網站部署上線</p><p class="src">WEB115</p></section>
-<section class="slide" id="contents"><div style="width:100%"><h2 style="translate:0px -18px">讓 AI 直接做一個網站：以多個課程作業的個人網站為例</h2><p style="color:rgb(105, 128, 154);translate:0px -6.3px" class="c6">在資料夾建立 Project 後，逐步建立整個網站的主頁並連接到多個課程作業。</p><div class="timeline"><div style="translate: 0px 13.2px;"><b><a href="#tools" data-goto="tools">01　選擇 AI 工具</a></b><span>哪一步只需聊出做法，哪一步要讓 Agent 讀專案、改檔案並測試？</span></div><div style="translate: 0px 13.2px;"><b><a href="#project" data-goto="project">02　從專案到網站</a></b><span>建立可交接的資料夾，弄懂本機網址，再按網站要做的事選部署平台。</span></div><div style="translate: 0px 13.2px;"><b><a href="#story" data-goto="story">03　構思網站的互動</a></b><span>用新聞和影像想像讀者可以做的操作，再完成一頁、一筆資料、一個互動。</span></div></div></div></section>
+<section class="slide" id="contents"><div style="width:100%"><h2 style="translate:0px -18px" class="sz-xl">讓 AI 直接做一個網站：以多個課程作業的個人網站為例</h2><p style="color:rgb(105, 128, 154);translate:0px -6.3px" class="c6">在資料夾建立 Project 後，逐步建立整個網站的主頁並連接到多個課程作業。</p><div class="timeline"><div style="translate: 0px 13.2px;"><b><a href="#tools" data-goto="tools">01　選擇 AI 工具</a></b><span>哪一步只需聊出做法，哪一步要讓 Agent 讀專案、改檔案並測試？</span></div><div style="translate: 0px 13.2px;"><b><a href="#project" data-goto="project">02　從專案到網站</a></b><span style="text-decoration: none;" class="sz-xl">建立可交接的資料夾，弄懂本機網址，再按網站要做的事選部署平台。</span></div><div style="translate: 0px 13.2px;"><b><a href="#story" data-goto="story">03　構思網站的互動</a></b><span style="text-decoration: none;" class="sz-l">用新聞和影像想像讀者可以做的操作，再完成一頁、一筆資料、一個互動。</span></div></div></div></section>
 <section class="slide" id="tools"><div style="width:100%"><h2>選 AI 工具前，先說清楚這一步要交付什麼</h2><p style="color:rgb(105, 128, 154)">以作業首頁為例：想清楚頁面要怎麼分，只需要討論。從 Word 和表格萃取可用素材，重點是讀文件。把兩份作業加進既有網站，才需要在專案裡實際改檔與驗證連結。</p><table class="compact" style="translate:0px 26.8px;height:172px"><thead><tr><th>工作進度</th><th>這一步完成的樣子</th></tr></thead><tbody><tr><th scope="row">還在釐清需求</th><td>有一份頁面清單、一段試作程式，或能解釋為何選某種互動。</td></tr><tr><th scope="row">素材已經散在文件裡</th><td>有整理好的網頁稿、圖片清單及可重用的資料欄位。</td></tr><tr><th scope="row">已經有專案要修改</th><td>有可重跑的修改、驗收結果，以及清楚的變更紀錄。</td></tr></tbody></table><p style="translate:0px 39.2px">先定這一步的產出，再決定要開對話、文件助理，還是編輯整個專案。</p></div></section>
 <section class="slide"><div style="width:100%"><h2 style="translate:0px -19.1px">同一個網站，三項工作適合不同工具</h2><table class="compact" style="height:257.2px;translate:0px 9px"><thead><tr><th>製作網站時的工作</th><th>可先用</th><th>分工理由</th></tr></thead><tbody><tr><th scope="row">討論首頁要放哪些資訊，試作一種捲動互動</th><td>ChatGPT／Gemini</td><td>反覆釐清頁面、解釋 HTML／CSS／JS，先看單頁原型。</td></tr><tr><th scope="row">把教師簡介、課表及研究成果整理成網站稿</th><td>Cowork（文件工作）</td><td>讀取多份 Word、PDF 或表格，留下可交接的文案與資料。</td></tr><tr><th scope="row">修正既有站的手機版，加入串接及部署檢查</th><td>Codex／Claude Code</td><td>需要讀多個檔案、實際重現問題、執行測試，再用瀏覽器驗證。</td></tr></tbody></table></div></section>
 <section class="slide"><div style="width:100%"><h2>單頁原型進了正式專案，工作方式就要改</h2><div class="card warm" data-k="kxq5dh"><h3><span class="mark">先在對話裡試想法</span></h3><p>例如比較兩種作業清單的排版，請 ChatGPT 或 Gemini 說明 CSS 會怎麼排，再做一份可獨立開啟的 HTML。若材料分散在多份文件，可用 Cowork 整理後再帶進專案。</p></div><h2 style="translate:0px 21.2px" data-k="keugth">開始改多個檔案時，交給能操作專案的 Agent</h2><div class="card warm" style="width: 1000px; max-width: none; translate: 0px -17.2px;"><p>像是把同一互動套到三份作業、把資料層拆開，或新增登入並寫測試，可用 Codex、Claude Code 或 Antigravity。交辦時給它正確工作目錄、允許改的範圍，以及要跑的驗收項目。</p></div><p style="translate: 0px -41.2px;">小工具仍可以先做成單頁。要接手既有網站時，先重現問題，再確認改動不影響同站其他頁面。</p></div><div class="shape ln arrow" style="position: absolute; left: 617.4px; top: 342.3px; width: 45.2px; rotate: 90deg; color: rgb(105, 128, 154);" data-a="kxq5dh:b" data-b="keugth:t"></div></section>
@@ -482,7 +528,7 @@ body.grid #fmt,body.grid #srcPanel{display:none!important}
 <section class="slide"><div style="width:100%"><h2>把構想拆成一份可以在課堂試做的工作</h2><table class="compact"><thead><tr><th>素材</th><th>可以先試的結果</th><th>最小驗收</th></tr></thead><tbody><tr><th scope="row">表格或開放資料</th><td>地圖、互動圖表、捲動敘事</td><td>一筆資料能篩選並看到來源、口徑和錯誤狀態。</td></tr><tr><th scope="row">報導文字</th><td>語音、Podcast 大綱、短影音腳本或圖卡</td><td>先做一段，人工核對引用及讀音。</td></tr><tr><th scope="row">平面影像</th><td>照片前後對照、說明標記、修復示意；也可試 2D 轉 3D</td><td>同地點影像能對齊；生成或修復要標示，不當成影像證據。</td></tr><tr><th scope="row">同一套敘事素材</th><td>小測驗、試算器或依讀者選擇切換情節</td><td>一個選擇後，能看見結果，並可回到起點。</td></tr></tbody></table><p>練習先交一頁、一份資料、一個可操作的互動。畫面方向可先用 Stitch，交接到程式專案後再由 Codex 或 Claude Code 實作、測試。卡住時列兩種做法，先試較簡單且能驗證的那一種。</p></div></section></div><div id="grid"></div><div id="hud"><i id="prog"></i><span id="pnav"><button type="button" id="hlClear" hidden title="清除這一頁的黃色標示 (C)">清除標示</button><button type="button" id="pPrev" title="上一頁" aria-label="上一頁"><svg viewBox="0 0 10 12"><path d="M8.5 1.5 1.5 6l7 4.5z"/></svg></button><span id="pnum"></span><button type="button" id="pNext" title="下一頁" aria-label="下一頁"><svg viewBox="0 0 10 12"><path d="M1.5 1.5 8.5 6l-7 4.5z"/></svg></button></span></div><div id="blank"></div><div id="jump" hidden></div><div id="note" hidden></div></div></main>
 
 <div id="help" hidden><div class="card"><h2>快捷鍵<button type="button">關閉</button></h2><div class="cols"><div><h3>放映與瀏覽</h3><dl><dt><kbd>←</kbd>、<kbd>→</kbd></dt><dd>上一頁、下一頁（空白鍵、PageUp、PageDown 亦可）</dd><dt><kbd>↑</kbd>、<kbd>↓</kbd></dt><dd>在側欄點過頁面後：上一頁、下一頁</dd><dt><kbd>Home</kbd>、<kbd>End</kbd></dt><dd>第一頁、最後一頁</dd><dt><kbd>數字</kbd> <kbd>Enter</kbd></dt><dd>輸入頁碼後按 Enter，直接跳到那一頁</dd><dt><kbd>F</kbd></dt><dd>全螢幕；Esc 離開。全螢幕時滑鼠不會翻頁，請用鍵盤或頁碼兩側的小三角形</dd><dt>全螢幕時圈選文字</dt><dd>加上淡黃色標示，關閉分頁前都會保留；點一下標示可取消，<kbd>C</kbd> 清除這一頁的標示</dd><dt><kbd>G</kbd></dt><dd>頁面總覽</dd><dt><kbd>S</kbd></dt><dd>開關側欄</dd><dt><kbd>B</kbd>、<kbd>W</kbd></dt><dd>黑屏、白屏；按任意鍵回到投影片</dd><dt><kbd>T</kbd></dt><dd>內文改用襯線體閱讀（只影響這個瀏覽器）</dd><dt><kbd>L</kbd></dt><dd>把游標變成紅色指示點</dd><dt><kbd>P</kbd></dt><dd>全螢幕時顯示或隱藏頁碼與進度條</dd><dt><kbd>?</kbd></dt><dd>開關這張表</dd></dl></div></div></div></div>
-<script>const CFG={"rev":"","user":"jirlong","slug":"web115-ai-overview","theme":"ciel","isOwner":false,"layouts":{},"palette":[],"ai":[],"bridge":"\u003cscript data-slide-bridge>addEventListener(\"keydown\",function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var k=/^[a-z]$/i.test(e.key)?e.key.toLowerCase():/^Key[A-Z]$/.test(e.code||\"\")?e.code.slice(3).toLowerCase():e.key;if([\"ArrowRight\",\"ArrowLeft\",\"PageDown\",\"PageUp\",\"Home\",\"End\",\"Escape\",\"s\",\"g\",\"f\",\"e\",\"t\"].indexOf(k)>-1)parent.postMessage({slideKey:k},\"*\")})\u003c/script>","tokens":{"bg":"#ffffff","line":"#b6bfce","muted":"#736864","accent":"#530ff0","markpale":"#f3f3f2","alt":"#e0000f","title":"#f0530f","titlebg":"#ffffff","sub":"#213e5b","cardtitle":"#213e5b","rowhead":"#6172b8","tdfg":"#9195a1","codebg":"#27394c","codefg":"#ffffff","body":23,"h2":35,"titlestyle":"plain"},"sizes":{"top":[0,240,40],"bottom":[0,240,36],"side":[20,400,140],"gap":[0,80,24],"body":[18,36,24],"small":[16,30,22],"h2":[24,56,32],"table":[14,32,22],"sech2":[32,96,60],"secnumsz":[80,280,200]},"percents":{"tipalpha":[0,100,72]},"choices":{"linkline":["underline","none"],"linkhover":["underline","none"],"titlestyle":["bubble","plain"],"titlewt":["700","600","500","400"],"subwt":["700","600","500","400"],"thwt":["700","600","500","400"]},"secpadCss":":is(#stage,#desSheet,.box) .slide.section > h2{padding:6px 24px;border-radius:14px}","titlePlainCss":":is(#stage,#desSheet,.box) .slide:not(.section):not(.cover) > h2,:is(#stage,#desSheet,.box) .slide:not(.section):not(.cover) > div:not([class]) > h2{align-self:flex-start;width:auto;max-width:none;margin-left:0;padding:0;border-radius:0;background:var(--s-titlebg,none)}","roleNames":{},"kinds":[],"extraTokens":{"title":"ink","titlebg":"sunk","sub":"accent","link":"accent","linkhc":"link","cardtitle":"accent","thbg":"sunk","thfg":"ink","rowhead":"accent","foot":"muted","notebar":"line","rule":"accent","notebg":"markpale","tdfg":"ink","secnum":"section","secbar":"accent","sectitle":"onsection","sectitlebg":"section","tipbg":"ink","tipfg":"bg","tipline":"tipbg","codebg":"ink","codefg":"bg"},"serifCss":":is(#stage,#desSheet,.box) .slide,:is(#stage,#desSheet,.box) .slide :is(blockquote,.quote){font-family:var(--s-serif)}:is(#stage,#desSheet,.box) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var(--s-sans)}","serifFont":"https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&display=swap","themes":{}};</script>
+<script>const CFG={"rev":"","sid":null,"user":"jirlong","slug":"web115-ai-overview","theme":"ciel","isOwner":false,"layouts":{},"palette":[],"ai":[],"bridge":"\u003cscript data-slide-bridge>addEventListener(\"keydown\",function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var k=/^[a-z]$/i.test(e.key)?e.key.toLowerCase():/^Key[A-Z]$/.test(e.code||\"\")?e.code.slice(3).toLowerCase():e.key;if([\"ArrowRight\",\"ArrowLeft\",\"PageDown\",\"PageUp\",\"Home\",\"End\",\"Escape\",\"s\",\"g\",\"f\",\"e\",\"t\"].indexOf(k)>-1)parent.postMessage({slideKey:k},\"*\")})\u003c/script>","tokens":{"bg":"#ffffff","line":"#b6bfce","muted":"#736864","accent":"#530ff0","markpale":"#f3f3f2","alt":"#e0000f","title":"#f0530f","titlebg":"#ffffff","sub":"#213e5b","cardtitle":"#213e5b","rowhead":"#6172b8","tdfg":"#9195a1","codebg":"#27394c","codefg":"#ffffff","body":23,"h2":35,"titlestyle":"plain"},"sizes":{"top":[0,240,40],"bottom":[0,240,36],"side":[20,400,140],"gap":[0,80,24],"body":[18,36,24],"small":[16,30,22],"h2":[24,56,32],"table":[14,32,22],"sech2":[32,96,60],"secnumsz":[80,280,200]},"percents":{"tipalpha":[0,100,72]},"choices":{"linkline":["underline","none"],"linkhover":["underline","none"],"titlestyle":["bubble","plain"],"titlewt":["700","600","500","400"],"subwt":["700","600","500","400"],"thwt":["700","600","500","400"]},"secpadCss":":is(#stage,#desSheet,.box) .slide.section > h2{padding:6px 24px;border-radius:14px}","titlePlainCss":":is(#stage,#desSheet,.box) .slide:not(.section):not(.cover) > h2,:is(#stage,#desSheet,.box) .slide:not(.section):not(.cover) > div:not([class]) > h2{align-self:flex-start;width:auto;max-width:none;margin-left:0;padding:0;border-radius:0;background:var(--s-titlebg,none)}","titleBubbleCss":":is(#stage,#desSheet,.box) .slide:not(.section):not(.cover) > h2,:is(#stage,#desSheet,.box) .slide:not(.section):not(.cover) > div:not([class]) > h2{align-self:flex-end;width:fit-content;max-width:92%;margin-left:auto;padding:8px 22px;border-radius:14px;background:var(--s-titlebg,var(--s-sunk))}","themeSet":{"ardoise":{"titlestyle":"plain","h2":40,"top":52,"bottom":44,"side":96}},"roleNames":{},"kinds":[],"extraTokens":{"title":"ink","titlebg":"sunk","sub":"accent","link":"accent","linkhc":"link","cardtitle":"accent","thbg":"sunk","thfg":"ink","rowhead":"accent","foot":"muted","notebar":"line","rule":"accent","notebg":"markpale","tdfg":"ink","secnum":"section","secbar":"accent","sectitle":"onsection","sectitlebg":"section","tipbg":"ink","tipfg":"bg","tipline":"tipbg","codebg":"ink","codefg":"bg"},"serifCss":":is(#stage,#desSheet,.box) .slide,:is(#stage,#desSheet,.box) .slide :is(blockquote,.quote){font-family:var(--s-serif)}:is(#stage,#desSheet,.box) .slide :is(h1,h2,h3,h4,h5,h6,.kicker,.btn){font-family:var(--s-sans)}","serifFont":"https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&display=swap","themes":{}};</script>
 <script>
 function fitGaps(){
   const st=document.getElementById('stage');if(!st)return;
@@ -569,6 +615,13 @@ const hlHere=()=>hls.filter(h=>h.s===cur);
 function hlUI(){const b=document.getElementById('hlClear');if(b)b.hidden=!hlHere().length}
 const slides=()=>[...stage.querySelectorAll(':scope > .slide')];
 const editing=()=>document.body.classList.contains('edit');
+// A hidden slide (data-hidden on its section element) stays in the deck for the owner: faint in the side
+// bar, and opened by a click there, in the overview, by a typed page number or by a jump. Turning
+// pages skips it, in edit mode too. Other readers never get it.
+const hid=s=>!!s&&s.hasAttribute('data-hidden');
+function nextShown(from,d){const all=slides();
+  for(let j=from+d;j>=0&&j<all.length;j+=d)if(!hid(all[j]))return j;return -1}
+function step(d){const j=nextShown(cur,d);if(j>=0)go(j)}
 const titleOf=(s,i)=>{const h=s.querySelector('h1,h2');const t=(s.dataset.title||(h&&h.textContent)||'').trim();return t||('第 '+(i+1)+' 頁')};
 
 // editing marks never leave the page: not in saved HTML, the source panel, thumbnails or what the AI is sent
@@ -595,6 +648,7 @@ function buildSide(){
     if(sideMode==='thumb'){const n=document.createElement('span');n.className='n';n.textContent=i+1;b.append(n,thumbBox(s));
       if(s.classList.contains('section')){const t=document.createElement('span');t.className='st';const h=s.querySelector('h2');t.textContent=((h&&h.textContent)||titleOf(s,i)).trim();b.prepend(t)}}
     else b.textContent=(i+1)+'　'+titleOf(s,i);
+    if(hid(s)){b.classList.add('hid');b.title+='（已隱藏）'}
     if(s.classList.contains('section'))b.classList.add('sec');else if(inSec)b.classList.add('sub');
     if(s.classList.contains('section'))inSec=true;
     if(i===cur)b.classList.add('on');b.onclick=()=>go(i);b.draggable=!!CFG.isOwner;b.dataset.i=i;nav.appendChild(b);
@@ -617,8 +671,8 @@ function go(i){
   if(was!==cur&&was!==-1)all[cur].querySelectorAll('iframe[srcdoc]').forEach(f=>{f.srcdoc=withBridge(f.srcdoc)});
   [...nav.children].forEach((t,j)=>t.classList.toggle('on',j===cur));
   if(document.body.classList.contains('grid'))[...grid.querySelectorAll('.th')].forEach((t,j)=>{t.classList.toggle('on',j===cur);if(j===cur)t.scrollIntoView({block:'nearest'})});
-  $('pos').textContent=(cur+1)+' / '+all.length;
-  $('pnum').textContent=(cur+1)+' / '+all.length;$('pPrev').disabled=cur<=0;$('pNext').disabled=cur>=all.length-1;hlUI();$('prog').style.width=(all.length>1?cur/(all.length-1)*100:100)+'%';
+  $('pos').textContent=(cur+1)+' / '+all.length+(hid(all[cur])?'（隱藏）':'');{const bh=$('bHide');if(bh)bh.textContent=hid(all[cur])?'顯示這一頁':'隱藏這一頁'}
+  $('pnum').textContent=(cur+1)+' / '+all.length;$('pPrev').disabled=nextShown(cur,-1)<0;$('pNext').disabled=nextShown(cur,1)<0;hlUI();$('prog').style.width=(all.length>1?cur/(all.length-1)*100:100)+'%';
   if(!THUMB)history.replaceState(null,'','#'+(cur+1));
   if(nav.children[cur])nav.children[cur].scrollIntoView({block:'nearest'});
 }
@@ -671,10 +725,10 @@ function hotkey(k){
   // with the keyboard in the side bar (after a click on a page there, or on 標題／縮圖), Up and Down
   // turn the page instead of scrolling the list, and the focus follows the current page
   if((k==='ArrowDown'||k==='ArrowUp')&&$('side').contains(document.activeElement)){
-    go(cur+(k==='ArrowDown'?1:-1));const t=nav.children[cur];if(t){t.focus({preventScroll:true});t.scrollIntoView({block:'nearest'})}return true}
-  if(['ArrowRight','PageDown',' '].includes(k))go(cur+1);
-  else if(['ArrowLeft','PageUp'].includes(k))go(cur-1);
-  else if(k==='Home')go(0);else if(k==='End')go(slides().length-1);
+    step(k==='ArrowDown'?1:-1);const t=nav.children[cur];if(t){t.focus({preventScroll:true});t.scrollIntoView({block:'nearest'})}return true}
+  if(['ArrowRight','PageDown',' '].includes(k))step(1);
+  else if(['ArrowLeft','PageUp'].includes(k))step(-1);
+  else if(k==='Home'){const j=nextShown(-1,1);if(j>=0)go(j)}else if(k==='End'){const j=nextShown(slides().length,-1);if(j>=0)go(j)}
   else if(k==='s')toggleSide();
   else if(k==='g')setGrid(!document.body.classList.contains('grid'));
   else if((k==='Escape'||k==='Enter')&&document.body.classList.contains('grid'))setGrid(false);
@@ -690,7 +744,7 @@ addEventListener('mouseover',e=>{const a=document.activeElement;if(a&&a.tagName=
 // Pages turn with the keyboard, or with the two small triangles beside the page number.
 view.addEventListener('click',e=>{if(blank())setBlank('')});
 $('pnav').addEventListener('mousedown',e=>e.preventDefault()); // the keyboard stays with the slide
-$('pPrev').onclick=()=>go(cur-1);$('pNext').onclick=()=>go(cur+1);$('hlClear').onclick=()=>hlDrop(hlHere());
+$('pPrev').onclick=()=>step(-1);$('pNext').onclick=()=>step(1);$('hlClear').onclick=()=>hlDrop(hlHere());
 // in full screen: letting go of the mouse after picking words marks them; a plain click on a mark takes that mark away
 addEventListener('mouseup',e=>{
   if(!HL||e.button||!document.fullscreenElement||editing()||blank()||document.body.classList.contains('pick')||document.body.classList.contains('grid'))return;
@@ -731,7 +785,7 @@ function buildGrid(){
   all.forEach((s,i)=>{
     if(s.classList.contains('section')){const h=s.querySelector('h2');group(((h&&h.textContent)||titleOf(s,i)).trim())}
     else if(!row)group(all.some(x=>x.classList.contains('section'))?'開場':'全部頁面');
-    const b=document.createElement('button');b.type='button';b.className='th'+(i===cur?' on':'');b.title='第 '+(i+1)+' 頁';
+    const b=document.createElement('button');b.type='button';b.className='th'+(i===cur?' on':'')+(hid(s)?' hid':'');b.title='第 '+(i+1)+' 頁'+(hid(s)?'（已隱藏）':'');
     const box=thumbBox(s);
     const cap=document.createElement('span');cap.className='cap';const num=document.createElement('b');num.textContent=i+1;cap.append(num,titleOf(s,i));
     b.append(box,cap);b.onclick=e=>{e.stopPropagation();setGrid(false);go(i)};row.appendChild(b);
@@ -778,12 +832,32 @@ stage.addEventListener('mouseout',e=>{if(tipFor&&!(e.relatedTarget&&tipFor.conta
 // a click (or a tap on a touch screen) toggles it and does not turn the slide
 stage.addEventListener('click',e=>{const el=tipOwner(e.target);if(!el||editing())return;e.stopPropagation();tipFor===el&&e.pointerType!=='mouse'?hideTip():showTip(el)});
 
-// ---- jumps inside the deck: data-goto="5" (page number), a slide id, or next/prev/first/last; <a href="#5"> too ----
+// ---- jumps inside the deck: data-goto names the target slide by its lasting id (data-sid, e.g. 20261225-3),
+// or says next/prev/first/last; <a href="#20261225-3"> too. A page number (decks from before ids) still works.
+// A target that is not in this copy of the deck (deleted, or left out of it) gives -1: the click does nothing.
 function jumpIndex(v){
   v=String(v||'').trim().replace(/^#/,'');const all=slides();if(!v)return -1;
   if(/^\d+$/.test(v))return Math.min(all.length,Math.max(1,parseInt(v)))-1;
-  const w={next:cur+1,prev:cur-1,first:0,last:all.length-1}[v.toLowerCase()];if(w!==undefined)return Math.max(0,Math.min(all.length-1,w));
-  return all.findIndex(x=>x.id===v);
+  const sh=(a,d)=>{const j=nextShown(a,d);return j<0?cur:j},w={next:()=>sh(cur,1),prev:()=>sh(cur,-1),first:()=>sh(-1,1),last:()=>sh(all.length,-1)}[v.toLowerCase()];if(w)return w();
+  return all.findIndex(x=>x.getAttribute('data-sid')===v||x.id===v);
+}
+// Every slide gets an id that never changes: the day it was added (Taipei) and a serial number of that day.
+// The editor numbers new slides itself, above the highest number the server has handed out for this deck
+// (sidMark) and above every id on the page, so a number is not used twice even after a slide is deleted.
+// A copy of a slide (same id later in the deck) gets a new one. Jumps written as page numbers are turned
+// into the id of the slide that is on that page now. Order is the order of the slides, never the id.
+const SID_RE=/^\d{8}-\d+$/;let sidMark=CFG.sid||{d:'',n:0};
+const sidDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date()).replace(/-/g,'');
+function stampSids(){
+  const all=slides(),d=sidDay(),seen=new Set();let n=sidMark.d===d?sidMark.n:0;
+  const idOf=s=>{const v=s.getAttribute('data-sid')||'';return SID_RE.test(v)?v:''};
+  all.forEach(s=>{const v=idOf(s);if(v&&v.slice(0,8)===d)n=Math.max(n,parseInt(v.slice(9)))});
+  all.forEach(s=>{const v=idOf(s);if(v&&!seen.has(v)){seen.add(v);return}const id=d+'-'+(++n);s.setAttribute('data-sid',id);seen.add(id)});
+  sidMark={d,n};
+  stage.querySelectorAll('.slide [data-goto],.slide a[href^="#"]').forEach(el=>{
+    const a=el.hasAttribute('data-goto')?'data-goto':'href',m=(el.getAttribute(a)||'').trim().match(/^#?(\d+)$/);if(!m)return;
+    const t=all[parseInt(m[1])-1];if(t)el.setAttribute(a,(a==='href'?'#':'')+t.getAttribute('data-sid'));
+  });
 }
 stage.addEventListener('click',e=>{
   const el=e.target.closest&&e.target.closest('[data-goto],a[href^="#"]');if(!el||editing())return;
@@ -892,10 +966,12 @@ function stopText(){if(!editEl)return;const was=editEl;editEl.removeAttribute('c
   // a text block left with nothing in it is removed, as an empty text box would be
   if(!isCell(was)&&was.isConnected&&!was.textContent.trim()&&!was.querySelector('img,svg,iframe,table')&&!was.classList.contains('shape')&&!was.classList.contains('card')){if(sel.includes(was))setSel(sel.filter(x=>x!==was));was.remove();touch()}}
 let fmtRefresh=()=>{},numRefresh=()=>{},connRefresh=()=>{};
+const SZ=['sz-xs','sz-s','','sz-l','sz-xl'],SZ_NAME={'sz-xs':'特小','sz-s':'小','':'一般','sz-l':'大','sz-xl':'特大'}; // the steps of A− and A＋
 function fmtWhat(){fmtRefresh();numRefresh();const tb=curTable();document.body.classList.toggle('tblsel',!!tb);
   document.querySelectorAll('#fmtTbl [data-cls]').forEach(b=>b.classList.toggle('primary',!!tb&&tb.classList.contains(b.dataset.cls)));
   document.querySelectorAll('#fmtTbl [data-op]').forEach(b=>{b.disabled=!cell});const ca=$('fmtColAuto');if(ca)ca.disabled=!tb||!hasCols(tb);
-  document.querySelectorAll('#fmt [data-z],#fmt [data-al],#fmt [data-g],#fmt [data-tx]').forEach(b=>{const d=b.dataset;b.disabled=d.tx?!(obj||editEl):!obj||!!editEl||(/^d/.test(d.al||'')&&sel.length<3)||(d.g==='1'&&sel.length<2)||(d.g==='0'&&!sel.some(x=>x.hasAttribute('data-group')))});
+  const szEl=$('fmtSz');if(szEl){const t=editEl||obj,c=t&&t.classList?SZ.find(x=>x&&t.classList.contains(x)):'';szEl.textContent=SZ_NAME[c||''];szEl.classList.toggle('set',!!c)}
+  document.querySelectorAll('#fmt [data-z],#fmt [data-al],#fmt [data-g],#fmt [data-tx],#fmt [data-va],#fmt [data-bw],#fmt [data-bs]').forEach(b=>{const d=b.dataset;b.disabled=d.tx||d.va?!(obj||editEl):d.bw||d.bs?!obj||!!editEl:!obj||!!editEl||(/^d/.test(d.al||'')&&sel.length<3)||(d.g==='1'&&sel.length<2)||(d.g==='0'&&!sel.some(x=>x.hasAttribute('data-group')))});
   const w=$('fmtWhat');if(w)w.textContent=isCell(editEl)?'正在編輯儲存格：Tab 到下一格，Enter 換行，Esc 結束；沒有選取文字時，顏色套用到整格'
   :editEl?'正在編輯文字：選取文字後可改顏色，按 Esc 結束'
   :tb?'已選取表格：點兩下儲存格編輯文字，拖曳可移動，Delete 刪除整個表格'
@@ -956,6 +1032,7 @@ function touch(){
 function serialize(){
   hideTip(); // puts back a title that is set aside while its box is showing
   if(window.cvPreviewOff)window.cvPreviewOff(); // a variant that is only being looked at is not saved
+  if(CFG.isOwner)stampSids();
   return slides().map(s=>{
     const c=s.cloneNode(true);c.classList.remove('on');
     c.removeAttribute('contenteditable');
@@ -979,7 +1056,8 @@ async function save(extra,force){
   if(conflict&&!force)return;
   if(!dirty&&!extra)return;
   clearTimeout(timer);saving=true;const body=Object.assign({},extra||{});
-  if(dirty){body.html=serialize();if(force)body.force=true;else if(rev)body.rev=rev;
+  let sent=null;
+  if(dirty){body.html=serialize();sent=slides();if(force)body.force=true;else if(rev)body.rev=rev;
     if(snapWhy||Date.now()-lastSnap>6e5)body.snap=snapWhy||'edit'}
   dirty=false;setState('儲存中…');
   try{
@@ -987,6 +1065,8 @@ async function save(extra,force){
     const j=await r.json().catch(()=>({}));
     if(r.status===409&&j.conflict){dirty=true;conflict=true;saving=false;setState('未儲存');onConflict();return}
     if(!r.ok){const e=new Error(j.error||('HTTP '+r.status));e.status=r.status;throw e}
+    if(j.sid&&(j.sid.d>sidMark.d||(j.sid.d===sidMark.d&&j.sid.n>sidMark.n)))sidMark=j.sid;
+    if(j.sids&&sent)sent.forEach((el,i)=>{if(j.sids[i]&&!el.hasAttribute('data-sid'))el.setAttribute('data-sid',j.sids[i])}); // ids the server had to give
     if(j.rev)rev=j.rev;if(body.snap){lastSnap=Date.now();snapWhy=''}
     conflict=false;failed=false;onSaved();
     setState(dirty?'未儲存':'已儲存');
@@ -999,7 +1079,7 @@ function insertSlide(html,at){
   node.querySelectorAll('iframe[srcdoc]').forEach(f=>f.setAttribute('srcdoc',withBridge(f.getAttribute('srcdoc'))));
   if(at>=all.length)stage.appendChild(node);else stage.insertBefore(node,all[at]);
   if(editing())markEditable(true);
-  buildSide();go(at);touch();
+  stampSids();buildSide();go(at);touch();
 }
 if(CFG.isOwner){
   document.querySelectorAll('#bar .cp').forEach(b=>b.onclick=async()=>{
@@ -1028,7 +1108,7 @@ if(CFG.isOwner){
   const dropDraft=()=>{try{localStorage.removeItem(DRAFT)}catch(err){}};
   async function loadRemote(quiet){
     try{const r=await fetch('/api/'+CFG.user+'/decks/'+CFG.slug);if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
-      clearTimeout(timer);loadHtml(j.html||'');rev=j.rev||'';dirty=false;conflict=false;failed=false;dropDraft();setState('已儲存');noteOff();
+      clearTimeout(timer);loadHtml(j.html||'');rev=j.rev||'';if(j.sid)sidMark=j.sid;dirty=false;conflict=false;failed=false;dropDraft();setState('已儲存');noteOff();
       flash(quiet?'這份簡報剛才在別處被修改（例如 AI 對話），已載入最新內容。':'已載入最新內容。');
     }catch(err){note('save','無法載入最新內容：'+err.message,[['再試一次',()=>loadRemote(quiet)]])}
   }
@@ -1058,14 +1138,19 @@ if(CFG.isOwner){
     else if(d)dropDraft()}catch(err){}
   $('bUndo').onclick=undo;$('bRedo').onclick=redo;histButtons();
   // clicking a toolbar ends typing, so the text typed so far is one undo step of its own
-  addEventListener('mousedown',e=>{if(editEl&&!stage.contains(e.target)&&!(e.target.closest&&e.target.closest('#fmt')))stopText()},true);
+  addEventListener('mousedown',e=>{if(editEl&&!stage.contains(e.target)&&!(e.target.closest&&e.target.closest('#fmt,#goDlg')))stopText()},true);
   $('bAdd').onchange=e=>{const l=CFG.layouts[e.target.value];e.target.value='';if(l)insertSlide(l.html,slides().length?cur+1:0)};
-  $('bDup').onclick=()=>{const s=slides()[cur];if(!s)return;const c=s.cloneNode(true);c.classList.remove('on');insertSlide(c.outerHTML,cur+1)};
-  $('bDel').onclick=()=>{const all=slides();if(!all[cur])return;if(!confirm('刪除第 '+(cur+1)+' 頁？'))return;all[cur].remove();buildSide();go(Math.min(cur,slides().length-1));touch()};
+  $('bDup').onclick=()=>{const s=slides()[cur];if(!s)return;const c=s.cloneNode(true);c.classList.remove('on');c.removeAttribute('data-sid');insertSlide(c.outerHTML,cur+1)}; // the copy is a new slide with an id of its own
+  $('bDel').onclick=()=>{const all=slides();if(!all[cur])return;const id=all[cur].getAttribute('data-sid'),n=id?all.filter((x,i)=>i!==cur).reduce((k,x)=>k+[...x.querySelectorAll('[data-goto],a[href^="#"]')].filter(el=>(el.getAttribute('data-goto')||el.getAttribute('href')||'').replace(/^#/,'')===id).length,0):0;
+    if(!confirm('刪除第 '+(cur+1)+' 頁？'+(n?'\n有 '+n+' 個跳頁指向這一頁，刪除後按下不會有反應。':'')))return;all[cur].remove();buildSide();go(Math.min(cur,slides().length-1));touch()};
   const move=d=>{const all=slides();const j=cur+d;if(j<0||j>=all.length)return;
     if(d<0)stage.insertBefore(all[cur],all[j]);else stage.insertBefore(all[j],all[cur]);
     cur=j;buildSide();go(cur);touch()};
   $('bUp').onclick=()=>move(-1);$('bDown').onclick=()=>move(1);
+  // hide or show a page: it stays where it is and keeps its number
+  const setHidden=(i,on)=>{const s=slides()[i];if(!s)return;if(on===undefined)on=!hid(s);if(on)s.setAttribute('data-hidden','');else s.removeAttribute('data-hidden');
+    buildSide();go(cur);if(document.body.classList.contains('grid'))buildGrid();touch()};
+  $('bHide').onclick=()=>setHidden(cur);
   $('bTheme').onchange=e=>{document.body.className=document.body.className.replace(/theme-\S+/,'theme-'+e.target.value);save({template:e.target.value});buildFmt()};
   // ---- colors: theme swatches plus the owner's own palette ----
   let palette=(CFG.palette||[]).slice(),lastRange=null;
@@ -1085,16 +1170,36 @@ if(CFG.isOwner){
     else if((kind==='fg')===text){if(color)st.fill=color;else if(text)st.removeProperty('fill');else if(cs.fill!=='none')st.fill='none'}
     if(!el.getAttribute('style'))el.removeAttribute('style');
   }
+  const lineLike=el=>!!(el&&el.classList&&el.classList.contains('shape')&&el.classList.contains('ln'));
   function objColor1(kind,color){
     if(inSvg(obj)){svgColor(obj,kind,color);return}
-    const st=obj.style,ours=st.borderTopWidth==='2px'&&st.borderTopStyle==='solid'&&st.borderLeftWidth==='2px';
+    if(lineLike(obj)){if(kind==='bg')return;if(color)obj.style.color=color;else obj.style.removeProperty('color');if(!obj.getAttribute('style'))obj.removeAttribute('style');return} // a line has one colour: 邊框顏色 (and 文字顏色) set it
+    const st=obj.style,ours=!!(st.border||st.borderTopStyle&&st.borderTopWidth); // a border written on the block itself (st.border is the whole text when its colour is a variable)
     if(kind==='fg'){if(color)st.color=color;else st.removeProperty('color')}
     else if(kind==='bg'){st.removeProperty('background-color');
       if(color)st.backgroundColor=color;else if(!clear(getComputedStyle(obj).backgroundColor))st.backgroundColor='transparent'}
-    else if(!color){if(ours)st.removeProperty('border');else if(parseFloat(getComputedStyle(obj).borderTopWidth)>0)st.borderColor='transparent'}
+    else if(!color){if(ours)st.removeProperty('border');if(parseFloat(getComputedStyle(obj).borderTopWidth)>0)st.borderColor='transparent'}
     else if(parseFloat(getComputedStyle(obj).borderTopWidth)>0)st.borderColor=color;else st.border='2px solid '+color; // keep a border the block already has
     if(!obj.getAttribute('style'))obj.removeAttribute('style');
   }
+  // border weight (px) and dash (solid, dashed, dotted) of the selected objects. A block without a border gets one in the text colour;
+  // a line keeps its weight in --w and its dash as a class; a shape of a drawing takes them as its stroke.
+  function objStroke(prop,v){
+    sel.filter(o=>o.isConnected).forEach(o=>{const st=o.style,cs=getComputedStyle(o);
+      if(lineLike(o)){if(prop==='w'){o.classList.remove('thin','thick');if(v===3)st.removeProperty('--w');else st.setProperty('--w',v+'px')}
+        else{o.classList.remove('dash','dot');if(v!=='solid')o.classList.add(v==='dashed'?'dash':'dot')}}
+      else if(inSvg(o)){if(o.tagName==='text')return;const w=prop==='w'?v:parseFloat(cs.strokeWidth)||2,k=prop==='s'?v:(cs.strokeDasharray==='none'?'solid':parseFloat(cs.strokeDasharray)<=w*1.5?'dotted':'dashed');
+        if(prop==='w'){st.strokeWidth=v+'px';if(cs.stroke==='none')st.stroke='currentColor'}
+        if(k==='solid')st.removeProperty('stroke-dasharray');else st.strokeDasharray=k==='dashed'?w*3.5+' '+w*2:w+' '+w*1.8}
+      else{const has=parseFloat(cs.borderTopWidth)>0&&cs.borderTopStyle!=='none';
+        if(!has)st.border=(prop==='w'?v:2)+'px '+(prop==='s'?v:'solid')+' var(--s-ink)';else if(prop==='w')st.borderWidth=v+'px';else st.borderStyle=v}
+      if(!o.getAttribute('class'))o.removeAttribute('class')});
+    placeSel();fmtRefresh();touch();loadSrc()}
+  function strokeNow(){ // [weight, dash] of the first selected object, for the ticks in the two lists
+    const o=obj&&!editEl&&obj.isConnected?obj:null;if(!o)return[null,null];const cs=getComputedStyle(o);
+    if(lineLike(o))return[Math.round(parseFloat(cs.getPropertyValue('--w'))*10)/10||3,o.classList.contains('dash')?'dashed':o.classList.contains('dot')?'dotted':'solid'];
+    if(inSvg(o)){const w=parseFloat(cs.strokeWidth)||0;return[cs.stroke==='none'?0:w,cs.strokeDasharray==='none'?'solid':parseFloat(cs.strokeDasharray)<=w*1.5?'dotted':'dashed']}
+    const w=parseFloat(cs.borderTopWidth)||0;return w&&cs.borderTopStyle!=='none'?[w,cs.borderTopStyle]:[0,null]}
   function applyColor(kind,color){
     if(obj&&!editEl){objColor(kind,color);return}
     if(!lastRange||!editEl||kind==='bd')return;
@@ -1129,6 +1234,7 @@ if(CFG.isOwner){
     if(!el||!el.isConnected)return null;
     const cs=getComputedStyle(el);
     if(inSvg(el)&&!editEl){const text=el.tagName==='text';return kind==='bd'?(parseFloat(cs.strokeWidth)>0?svgHex(cs.stroke):''):(kind==='fg')===text?svgHex(cs.fill):null}
+    if(lineLike(el)&&!editEl)return kind==='bg'?null:hex(cs.color);
     if(kind==='fg')return hex(cs.color);
     if(kind==='bd')return parseFloat(cs.borderTopWidth)>0&&cs.borderTopStyle!=='none'?hex(cs.borderTopColor):'';
     for(let n=el;n&&n!==stage;n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(!clear(c))return hex(c);if(n===obj||n===editEl)break}
@@ -1140,6 +1246,7 @@ if(CFG.isOwner){
     document.querySelectorAll('#fmt .cb').forEach(b=>{const k=b.dataset.kind,c=any?current(k):null,bar=b.querySelector('i');
       b.disabled=!any||c===null||(k==='bd'&&!!editEl);bar.style.background=c||'';bar.classList.toggle('none',any&&c==='')});
     if(popKind&&(!any||(popKind==='bd'&&editEl)||current(popKind)===null))closePop();
+    const sn=strokeNow();document.querySelectorAll('#fmtBw [data-bw]').forEach(b=>b.classList.toggle('cur',+b.dataset.bw===sn[0]));document.querySelectorAll('#fmtBs [data-bs]').forEach(b=>b.classList.toggle('cur',b.dataset.bs===sn[1]));
   };
   function deckColors(){ // colours written into the slides themselves, most used first
     const n={},add=c=>{c=hex(c);if(c)n[c]=(n[c]||0)+1};
@@ -1423,11 +1530,42 @@ if(CFG.isOwner){
       els.forEach((el,i)=>{const b=bs[i];by(el,how==='l'?f.l-b.l:how==='r'?f.r-b.r:how==='c'?(f.l+f.r-b.l-b.r)/2:0,how==='t'?f.t-b.t:how==='b'?f.b-b.b:how==='m'?(f.t+f.b-b.t-b.b)/2:0)})}
     placeSel();touch();loadSrc();
   }
-  $('fmt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.z)layer(d.z);else if(d.al)align(d.al);else if(d.g)group(d.g==='1');else if(d.tx)textFmt(d.tx)});
+  $('fmt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.z)layer(d.z);else if(d.al)align(d.al);else if(d.g)group(d.g==='1');else if(d.tx)textFmt(d.tx);else if(d.va)textVa(d.va);else if(d.bw)objStroke('w',+d.bw);else if(d.bs)objStroke('s',d.bs)});
   // ---- shapes: a box, a round, a line and an arrow, placed freely. A box or round can hold words. ----
-  document.querySelectorAll('#fmt [data-shape]').forEach(b=>b.onclick=()=>{const sl=slides()[cur];if(!sl)return;stopText();
-    const k=b.dataset.shape,el=document.createElement('div'),line=k==='ln'||k==='arrow';el.className='shape'+(k==='round'?' round':line?' ln'+(k==='arrow'?' arrow':''):'');
-    placeNew(el,line?260:k==='round'?160:220,line?14:k==='round'?160:130);if(!line)el.style.height=(k==='round'?160:130)+'px';landed([el])});
+  // As in Google Slides, a tool is picked in the bar and then drawn on the slide: a drag gives the box (or the
+  // line from its start to its end, which attaches to a block like a dragged end does); a click alone places
+  // the usual size there. Shift keeps a box square. Esc, or the same button again, puts the tool away.
+  let tool=null,draw=null;
+  const LINE_TOOL=/^(ln|arrow|arrow2)$/,TOOL_NAME={text:'文字方塊',rect:'矩形',rr:'圓角矩形',round:'橢圓',ln:'線條',arrow:'箭頭',arrow2:'雙向箭頭'};
+  const drawbox=document.createElement('div');drawbox.id='drawbox';drawbox.hidden=true;stage.appendChild(drawbox);
+  function setTool(t){tool=t||null;document.body.classList.toggle('drawing',!!tool);
+    document.querySelectorAll('#fmt .ib[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===tool));$('fmtShape').classList.toggle('on',/^(rect|rr|round)$/.test(tool||''));
+    if(tool){const w=$('fmtWhat');if(w)w.textContent='在頁面上拖曳畫出'+TOOL_NAME[tool]+'（只點一下則放預設大小）；按 Esc 取消'}else fmtWhat()}
+  function toolEl(t){const el=document.createElement(t==='text'?'p':'div');
+    if(t==='text'){el.textContent='文字方塊';el.style.margin='0'}
+    else el.className='shape'+(t==='rr'?' rr':t==='round'?' round':LINE_TOOL.test(t)?' ln'+(t==='ln'?'':' arrow')+(t==='arrow2'?' arrow2':''):'');
+    return el}
+  const slidePt=e=>{const s=stage.getBoundingClientRect(),k=s.width/1280;return[Math.max(0,Math.min(1280,(e.clientX-s.left)/k)),Math.max(0,Math.min(720,(e.clientY-s.top)/k))]};
+  document.querySelectorAll('#fmt [data-tool]').forEach(b=>b.onclick=()=>{const sl=slides()[cur];if(!sl)return;stopText();const t=b.dataset.tool;
+    if(LINE_TOOL.test(t)&&b.id!=='fmtLine'){const m=$('fmtLine');m.dataset.tool=t;m.querySelector('svg').replaceWith(b.querySelector('svg').cloneNode(true))} // the line button keeps the kind used last
+    setTool(tool===t&&b.classList.contains('ib')?null:t)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&tool){setTool(null);e.stopImmediatePropagation()}},true);
+  stage.addEventListener('mousedown',e=>{
+    if(!tool||!editing()||e.button!==0||!slides()[cur])return;
+    e.preventDefault();e.stopImmediatePropagation();closeCtx();stopText();const p=slidePt(e),t=tool;
+    if(LINE_TOOL.test(t)){ // a line is drawn by its end handle: from here on it is the drag of end b
+      const el=toolEl(t);slides()[cur].appendChild(el);setEnds(el,p[0],p[1],p[0]+8,p[1]);markEditable(true);setSel([el]);setTool(null);
+      ce={el,e:'b',x:e.clientX,y:e.clientY,moved:false,fresh:p};return}
+    draw={t,x:p[0],y:p[1],cx:e.clientX,cy:e.clientY,moved:false,r:null}},true);
+  addEventListener('mousemove',e=>{if(!draw)return;if(!draw.moved&&Math.hypot(e.clientX-draw.cx,e.clientY-draw.cy)<4)return;draw.moved=true;
+    const p=slidePt(e);let w=Math.abs(p[0]-draw.x),h=Math.abs(p[1]-draw.y);if(e.shiftKey&&draw.t!=='text')w=h=Math.max(w,h);
+    const l=p[0]<draw.x?draw.x-w:draw.x,t=p[1]<draw.y?draw.y-h:draw.y;draw.r=[l,t,w,h];
+    Object.assign(drawbox.style,{left:l+'px',top:t+'px',width:w+'px',height:(draw.t==='text'?Math.max(h,40):h)+'px',borderRadius:draw.t==='round'?'50%':draw.t==='rr'?'16px':'0'});drawbox.hidden=false},true);
+  addEventListener('mouseup',()=>{if(!draw)return;const d=draw,el=toolEl(d.t),text=d.t==='text',R=Math.round;draw=null;drawbox.hidden=true;setTool(null);
+    if(d.moved&&d.r&&d.r[2]>=8&&(text||d.r[3]>=8)){const r=d.r;Object.assign(el.style,{position:'absolute',left:R(r[0])+'px',top:R(r[1])+'px',width:R(Math.max(r[2],text?80:8))+'px'});if(!text)el.style.height=R(r[3])+'px';slides()[cur].appendChild(el)}
+    else{const w=text?360:d.t==='round'?160:220,h=text?40:d.t==='round'?160:130;placeNew(el,w,h,d.x,d.y);if(!text)el.style.height=h+'px'}
+    if(text){markEditable(true);selectObj(null);editEl=el;el.setAttribute('contenteditable','true');el.focus();getSelection().selectAllChildren(el);touch();fmtWhat()}
+    else landed([el])},true);
   // ---- connector lines: a line or arrow is held by its two ends. Each end has a round handle; an end
   // dropped on the middle of a block's edge is attached there (data-a, data-b on the line, data-k on
   // the block) and linkLines (slide-css.js) keeps it there when the block moves. ----
@@ -1484,8 +1622,7 @@ if(CFG.isOwner){
     placeSel();touch();loadSrc()}
   $('fmtLn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.ln,ls=sel.filter(isLn);if(!ls.length)return;
     if(k==='lbl'){lnLabel(ls);return}
-    if(k==='w'){const nx=ls[0].classList.contains('thin')?1:ls[0].classList.contains('thick')?0:2;ls.forEach(l=>{l.classList.remove('thin','thick');if(nx!==1)l.classList.add(nx?'thick':'thin')})}
-    else{const on=!ls[0].classList.contains(k);ls.forEach(l=>l.classList.toggle(k,on))}
+    {const on=!ls[0].classList.contains(k);ls.forEach(l=>l.classList.toggle(k,on))}
     placeSel();touch();loadSrc()});
   // ---- a drawn arrow (an <svg> that is one straight line, with or without a head) can be turned into a
   // connector. svgArrow reads its two ends, its heads, colour and weight; null when the drawing is anything else. ----
@@ -1568,13 +1705,14 @@ if(CFG.isOwner){
   nav.addEventListener('dragend',()=>{navFrom=-1;navClear()});
   // a click on a page in the side bar lets go of the selected block, so the arrow keys then turn pages (the current page included)
   nav.addEventListener('click',e=>{if(navBtn(e)&&editing()&&obj)selectObj(null)});
+  // a right click on a page in the side bar: hide it or show it again (in edit mode or not)
+  nav.addEventListener('contextmenu',e=>{const b=navBtn(e);if(!b)return;e.preventDefault();const i=+b.dataset.i,s=slides()[i];if(!s)return;
+    ctx.textContent='';const m=document.createElement('button');m.type='button';m.textContent=hid(s)?'顯示這一頁':'隱藏這一頁';m.appendChild(document.createElement('span'));m.onclick=()=>{closeCtx();setHidden(i)};ctx.appendChild(m);
+    ctx.hidden=false;ctx.style.left=Math.min(e.clientX,innerWidth-ctx.offsetWidth-8)+'px';ctx.style.top=Math.min(e.clientY,innerHeight-ctx.offsetHeight-8)+'px'});
   // ---- new blocks placed freely on the page: a text box and a picture ----
   function placeNew(el,w,h,x,y){const sl=slides()[cur],n=sl.querySelectorAll(':scope > [style*="position:absolute"],:scope > [style*="position: absolute"]').length%8;
     const l=x===undefined?Math.round((1280-w)/2)+n*20:Math.round(x-w/2),t=y===undefined?Math.round((720-h)/2)+n*20:Math.round(y-h/2);
     Object.assign(el.style,{position:'absolute',left:Math.max(0,Math.min(1280-w,l))+'px',top:Math.max(0,Math.min(720-h,t))+'px',width:w+'px'});sl.appendChild(el)}
-  $('fmtText').onclick=()=>{const sl=slides()[cur];if(!sl)return;stopText();
-    const el=document.createElement('p');el.textContent='文字方塊';el.style.margin='0';placeNew(el,360,40);
-    markEditable(true);selectObj(null);editEl=el;el.setAttribute('contenteditable','true');el.focus();getSelection().selectAllChildren(el);touch();fmtWhat()};
   const IMG_OK=['image/png','image/jpeg','image/gif','image/webp'];
   async function addImage(file,x,y){
     const sl=slides()[cur];if(!sl||!file)return;
@@ -1652,7 +1790,9 @@ if(CFG.isOwner){
     drag.els.forEach(d=>moveTo(d.el,d.b[0]+mx,d.b[1]+my));placeSel();
   });
   addEventListener('mouseup',()=>{
-    if(ce){const was=ce;ce=null;anch.textContent='';guides.textContent='';if(was.moved){tidyKeys();placeSel();touch();loadSrc()}return}
+    if(ce){const was=ce;ce=null;anch.textContent='';guides.textContent='';
+      if(was.fresh&&!was.moved){const x=Math.max(130,Math.min(1150,was.fresh[0]));setEnds(was.el,x-130,was.fresh[1],x+130,was.fresh[1])} // a tool that was only clicked: a line of the usual length here
+      if(was.moved||was.fresh){tidyKeys();placeSel();touch();loadSrc()}return}
     if(rs){if(rs.moved){touch();loadSrc()}rs=null;guides.textContent='';return}
     if(rot){if(rot.moved){if(!rot.el.getAttribute('style'))rot.el.removeAttribute('style');touch();loadSrc()}rot=null;return}
     if(lasso){marq.style.display='none';const o=lasso.hit,tc=lasso.cell;if(o&&!lasso.moved){cell=o.tagName==='TABLE'&&tc&&tc.closest('table')===o?tc:null;selectObj(o)}lasso=null}
@@ -1739,6 +1879,7 @@ if(CFG.isOwner){
   stage.addEventListener('click',e=>{if(editing()&&e.target.closest&&e.target.closest('a'))e.preventDefault()});
   addEventListener('keydown',e=>{
     if(!editing()||e.isComposing)return;
+    if(e.target.closest&&e.target.closest('#notes'))return; // the notes box has its own keys; none of them may touch the slide
     if(e.altKey&&!e.metaKey&&!e.ctrlKey&&e.code==='KeyH'){e.preventDefault();e.stopPropagation();toggleMark();return}
     if(e.key==='Escape'&&editEl){const el=editEl;stopText();if(isCell(el))cell=el;selectObj(isCell(el)?el.closest('table'):el);e.stopPropagation();return}
     if(isCell(editEl)&&e.key==='Tab'){e.preventDefault();e.stopPropagation();
@@ -1792,14 +1933,22 @@ if(CFG.isOwner){
       else if(k==='i')st.fontStyle=cs.fontStyle==='italic'?'normal':'italic';
       else if(k==='u')st.textDecoration=/underline/.test(cs.textDecorationLine)?'none':'underline';
       else if(k==='+'||k==='-'){ // one step along the deck's type sizes, as a class; a px size written on the block is dropped
-        const S=['sz-s','','sz-l','sz-xl'],at=S.findIndex(c=>c&&el.classList.contains(c)),now=at<0?1:at,to=Math.max(0,Math.min(3,now+(k==='+'?1:-1)));
-        el.classList.remove('sz-s','sz-l','sz-xl');if(S[to])el.classList.add(S[to]);st.removeProperty('font-size');
+        const S=SZ,at=S.findIndex(c=>c&&el.classList.contains(c)),now=at<0?2:at,to=Math.max(0,Math.min(4,now+(k==='+'?1:-1)));
+        el.classList.remove(...S.filter(Boolean));if(S[to])el.classList.add(S[to]);st.removeProperty('font-size');
         if(!el.getAttribute('style'))el.removeAttribute('style');if(!el.getAttribute('class'))el.removeAttribute('class')}
       else st.textAlign=k});
-    placeSel();touch();loadSrc();
+    placeSel();fmtWhat();touch();loadSrc();
   }
+  // words at the top, middle or foot of their block; it shows when the block is taller than its words
+  function textVa(v){const blocks=editEl?[editEl]:sel.filter(x=>x.isConnected&&!inSvg(x));if(!blocks.length)return;
+    blocks.forEach(el=>{const st=el.style,flex=/flex/.test(getComputedStyle(el).display)&&getComputedStyle(el).flexDirection==='row';
+      st.removeProperty('align-content');st.removeProperty('align-items');
+      if(flex){if(v!=='middle'||!el.classList.contains('shape'))st.alignItems=v==='top'?'flex-start':v==='bottom'?'flex-end':'center'}
+      else if(v!=='top')st.alignContent=v==='bottom'?'end':'center';
+      if(!el.getAttribute('style'))el.removeAttribute('style')});
+    placeSel();touch();loadSrc()}
   function copySel(e,cut){
-    if(!editing()||editEl||!sel.length||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'')||String(getSelection()).trim()&&!stage.contains(getSelection().anchorNode))return;
+    if(!editing()||editEl||!sel.length||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'')||(e.target.closest&&e.target.closest('#notes'))||String(getSelection()).trim()&&!stage.contains(getSelection().anchorNode))return;
     if(sel.some(inSvg)){e.preventDefault();setState('圖形裡的形狀請用 Ctrl/Cmd+D 或按住 Alt 拖曳來複製');return}
     const els=inDoc(sel.filter(x=>x.isConnected)),html=els.map(el=>{const c=fresh(el);c.setAttribute('data-abs',isAbs(el)?'1':'0');return c.outerHTML}).join(''),text=els.map(el=>el.innerText||el.textContent||'').join('\n').trim();
     clip={html,text};pasteN=0;e.preventDefault();
@@ -1819,7 +1968,7 @@ if(CFG.isOwner){
     landed(els);return true;
   }
   document.addEventListener('paste',e=>{
-    if(!editing()||editEl||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'')||document.body.classList.contains('grid'))return;
+    if(!editing()||editEl||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'')||(e.target.closest&&e.target.closest('#notes'))||document.body.classList.contains('grid'))return;
     const cd=e.clipboardData,h=cd.getData('text/html')||'',t=cd.getData('text/plain')||'';let inner='';
     const pic=!h.includes(CLIP)&&imageIn(cd);if(pic){e.preventDefault();e.stopImmediatePropagation();addImage(pic);return} // a copied picture or screenshot
     if(h.includes(CLIP)){const tpl=document.createElement('template');tpl.innerHTML=h;const w=tpl.content.querySelector('['+CLIP+']');inner=w?w.innerHTML:''}
@@ -1828,20 +1977,41 @@ if(CFG.isOwner){
   },true);
   // pop-up explanation on the selected words: add, change, or (with empty text) remove
   // jump on click: on the selected block, or on the selected words while typing
+  // The target is picked from the list of slides and stored as that slide's lasting id, so the jump
+  // still reaches it after slides are moved, added or deleted. done('') removes the jump.
+  function pickJump(old,done){
+    stampSids();old=String(old||'').trim().replace(/^#/,'');
+    let d=$('goDlg');if(!d){d=document.createElement('dialog');d.id='goDlg';document.body.appendChild(d);
+      d.addEventListener('keydown',e=>e.stopPropagation());d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+    d.textContent='';const all=slides(),at=old?jumpIndex(old):-1,rel={next:'下一頁',prev:'上一頁',first:'第一頁',last:'最後一頁'},isRel=!!rel[old.toLowerCase()];
+    const h=document.createElement('h2');h.textContent='按下後跳到哪一頁';d.appendChild(h);
+    const p=document.createElement('p');p.className='hint';
+    p.textContent=old&&at<0?'原本指向的頁面已不在這份簡報裡，請重新選擇或移除。':'記住的是頁面本身，不是頁碼：之後移動、插入或刪除其他頁，仍會跳到同一頁。';
+    if(old&&at<0)p.classList.add('warn');d.appendChild(p);
+    const pick=v=>{d.close();done(v)};
+    const row=document.createElement('div');row.className='rel';
+    Object.entries(rel).forEach(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(old.toLowerCase()===k)b.classList.add('on');b.onclick=()=>pick(k);row.appendChild(b)});d.appendChild(row);
+    const list=document.createElement('div');list.className='list';
+    all.forEach((sl,i)=>{const b=document.createElement('button');b.type='button';const n=document.createElement('span');n.textContent=i+1;b.append(n,titleOf(sl,i));
+      if(i===cur||hid(sl))b.append(Object.assign(document.createElement('i'),{textContent:[i===cur?'這一頁':'',hid(sl)?'隱藏':''].filter(Boolean).join('・')}));
+      if(!isRel&&i===at)b.classList.add('on');b.onclick=()=>pick(sl.getAttribute('data-sid'));list.appendChild(b)});d.appendChild(list);
+    const foot=document.createElement('div');foot.className='foot';
+    if(old){const r=document.createElement('button');r.type='button';r.textContent='移除跳頁';r.onclick=()=>pick('');foot.appendChild(r)}
+    const c=document.createElement('button');c.type='button';c.textContent='取消';c.onclick=()=>d.close();foot.appendChild(c);d.appendChild(foot);
+    d.showModal();const on=list.querySelector('.on');if(on)on.scrollIntoView({block:'center'});
+  }
   $('fmtGo').onclick=()=>{
-    const ask=old=>prompt('放映時按下後要跳到第幾頁？可填頁碼、next、prev，或該頁的 id（清空即移除）',old||'');
-    if(obj&&!editEl){const t=ask(obj.getAttribute('data-goto'));if(t===null)return;
-      if(t.trim())obj.setAttribute('data-goto',t.trim());else obj.removeAttribute('data-goto');touch();return}
+    if(obj&&!editEl){const el=obj;pickJump(el.getAttribute('data-goto'),t=>{if(t)el.setAttribute('data-goto',t);else el.removeAttribute('data-goto');touch()});return}
     if(!lastRange||!editEl){alert('請先點一下選取區塊，或點兩下文字區塊並選取要變成連結的文字。');return}
     const n=lastRange.startContainer,old=(n.nodeType===1?n:n.parentElement).closest('[data-goto]');
-    if(old&&editEl.contains(old)){const t=ask(old.getAttribute('data-goto'));if(t===null)return;
-      if(t.trim())old.setAttribute('data-goto',t.trim());else if(old.tagName==='SPAN'&&old.attributes.length===1){const par=old.parentNode;old.replaceWith(...old.childNodes);par.normalize();lastRange=null}else old.removeAttribute('data-goto');
-      touch();return}
+    if(old&&editEl.contains(old)){pickJump(old.getAttribute('data-goto'),t=>{
+      if(t)old.setAttribute('data-goto',t);else if(old.tagName==='SPAN'&&old.attributes.length===1){const par=old.parentNode;old.replaceWith(...old.childNodes);par.normalize();lastRange=null}else old.removeAttribute('data-goto');
+      touch()});return}
     if(lastRange.collapsed){alert('請先選取要變成連結的文字。');return}
-    const t=ask('');if(!t||!t.trim())return;
-    const sp=document.createElement('span');sp.setAttribute('data-goto',t.trim());
-    try{lastRange.surroundContents(sp)}catch(err){alert('請選取同一段文字內的範圍（不要跨越段落或項目）。');return}
-    touch();
+    const range=lastRange.cloneRange();
+    pickJump('',t=>{if(!t)return;const sp=document.createElement('span');sp.setAttribute('data-goto',t);
+      try{range.surroundContents(sp)}catch(err){alert('請選取同一段文字內的範圍（不要跨越段落或項目）。');return}
+      touch()});
   };
   $('fmtTip').onclick=()=>{
     if(obj&&!editEl){
@@ -1939,8 +2109,11 @@ if(CFG.isOwner){
     const c=sl.cloneNode(true);c.classList.remove('on');['aria-label','data-slide','contenteditable','data-fit'].forEach(a=>c.removeAttribute(a));
     unmark(c);
     if(!keepTargets)c.querySelectorAll('[data-ai-target]').forEach(x=>x.removeAttribute('data-ai-target'));
+    c.removeAttribute('data-notes');c.removeAttribute('data-hidden'); // speaker notes and the hidden state are not sent to the AI; keepNotes puts them back on its answer
     return c.outerHTML;
   }
+  // a slide that is rewritten (AI panel, source panel) is still the same slide: its notes and its id stay, and it stays hidden if it was
+  function keepNotes(old,node){if(!node)return;['data-notes','data-hidden','data-sid'].forEach(a=>{if(old&&old.hasAttribute(a))node.setAttribute(a,old.getAttribute(a));else node.removeAttribute(a)})}
   function restore(htmls,at){
     slides().forEach(x=>x.remove());const tpl=document.createElement('template');tpl.innerHTML=htmls.join('');
     stage.append(...tpl.content.children);markEditable(true);buildSide();go(at);touch();aiCtx();
@@ -1948,7 +2121,7 @@ if(CFG.isOwner){
   async function aiSend(){
     const text=aiText.value.trim();if(!text||aiBusy||!CFG.ai.length)return;
     aiBusy=true;$('aiSend').disabled=true;aiText.value='';say('u',text);const wait=say('a','思考中…');
-    const all=slides(),before=all.map(x=>slideHtml(x,false)),at=cur;
+    const all=slides(),before=all.map(x=>{const h=slideHtml(x,false);if(!x.hasAttribute('data-notes')&&!x.hasAttribute('data-hidden'))return h;const t=document.createElement('template');t.innerHTML=h;keepNotes(x,t.content.firstElementChild);return t.innerHTML}),at=cur;
     try{
       const r=await fetch('/api/'+CFG.user+'/decks/'+CFG.slug+'/ai',{method:'POST',headers:{'content-type':'application/json'},
         body:JSON.stringify({instruction:text,current:cur+1,slides:all.map((x,i)=>slideHtml(x,i===cur)),provider:$('aiProvider').value})});
@@ -1957,7 +2130,7 @@ if(CFG.isOwner){
       if(d.changes.length){
         const now=slides();
         d.changes.forEach(c=>{const tpl=document.createElement('template');tpl.innerHTML=c.html;const node=tpl.content.firstElementChild;
-          if(node&&now[c.slide-1])now[c.slide-1].replaceWith(node)});
+          if(node&&now[c.slide-1]){keepNotes(now[c.slide-1],node);now[c.slide-1].replaceWith(node)}});
         snapWhy='ai';markEditable(true);buildSide();go(at);touch();
         const meta=document.createElement('div');meta.className='meta';
         meta.append('已修改第 '+d.changes.map(c=>c.slide).join('、')+' 頁');
@@ -1978,7 +2151,7 @@ if(CFG.isOwner){
   // which is easier to edit than the escaped srcdoc it is stored as.
   const LIVE_SB='allow-scripts allow-forms allow-pointer-lock',EXT_SB='allow-scripts allow-same-origin allow-forms allow-popups allow-presentation';
   function cleanHtml(sl){
-    const c=sl.cloneNode(true);c.classList.remove('on');['aria-label','data-slide','contenteditable','data-fit'].forEach(a=>c.removeAttribute(a));
+    const c=sl.cloneNode(true);c.classList.remove('on');['aria-label','data-slide','contenteditable','data-fit','data-notes','data-hidden'].forEach(a=>c.removeAttribute(a));
     unmark(c);
     c.querySelectorAll('iframe[srcdoc]').forEach(f=>{
       const t=document.createElement('template');t.className=f.className||'live';if(f.style.height)t.style.height=f.style.height;
@@ -2037,7 +2210,7 @@ if(CFG.isOwner){
     frames(node);
     node.querySelectorAll('script,style,object,embed,link,meta,base,form').forEach(e=>e.remove());
     [node,...node.querySelectorAll('*')].forEach(e=>[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)}));
-    slides()[cur].replaceWith(node);markEditable(true);buildSide();go(cur);touch();loadSrc();
+    keepNotes(slides()[cur],node);slides()[cur].replaceWith(node);markEditable(true);buildSide();go(cur);touch();loadSrc();
   };
   const go0=go;go=function(i){const was=cur;go0(i);if(cur!==was){stopText();selectObj(null)}if(cur!==was)targets().forEach(x=>x.removeAttribute('data-ai-target'));loadSrc();aiCtx()};
   stage.addEventListener('input',()=>{touch();if(document.activeElement!==$('srcText'))loadSrc()});
@@ -2046,7 +2219,7 @@ if(CFG.isOwner){
     const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
   addEventListener('beforeunload',e=>{if(dirty){keepDraft(serialize());e.preventDefault();e.returnValue=''}});
 }
-fitGaps();buildSide();fit();go((parseInt(location.hash.slice(1))||1)-1);hlLoad();
+fitGaps();buildSide();fit();go(parseInt(location.hash.slice(1))?parseInt(location.hash.slice(1))-1:Math.max(0,nextShown(-1,1)));hlLoad();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitGaps();buildSide()});
 if(CFG.isOwner&&new URLSearchParams(location.search).has('edit'))setEdit(true);
 </script></body></html>
