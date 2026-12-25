@@ -86,7 +86,7 @@ const api=(m,p,b)=>fetch('/api/'+user+'/decks'+p,{method:m,headers:{'content-typ
 const toastEl=document.getElementById('toast');let toastT=0;
 function toast(msg,kind,url){clearTimeout(toastT);toastEl.className=kind||'';const sp=toastEl.firstElementChild;sp.textContent=msg;
   if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=url;sp.append(' ',a)}
-  toastEl.hidden=false;if(kind!=='err')toastT=setTimeout(()=>{toastEl.hidden=true},url||kind?9000:3500)}
+  toastEl.hidden=false;if(kind!=='err'&&kind!=='busy')toastT=setTimeout(()=>{toastEl.hidden=true},url||kind?9000:3500)}
 toastEl.lastElementChild.onclick=()=>{toastEl.hidden=true};
 const later=(msg,kind,url)=>{try{sessionStorage.setItem('sm.toast',JSON.stringify([msg,kind||'',url||'']))}catch(e){}};
 try{const t=JSON.parse(sessionStorage.getItem('sm.toast')||'null');sessionStorage.removeItem('sm.toast');if(t)toast(t[0],t[1],t[2])}catch(e){}
@@ -121,8 +121,17 @@ async function copyLink(b){
   try{await navigator.clipboard.writeText(b.dataset.url)}catch(err){toast('無法自動複製，請手動複製這個網址：','warn',b.dataset.url);return}
   toast(b.dataset.ai?'已複製 AI 連結，貼給 Claude 或 ChatGPT 即可請它修改這份簡報。':b.dataset.stale==='1'?'已複製公開連結。提醒：公開版本比平台上的舊，按「更新發布版」可更新。':'已複製公開連結。',b.dataset.stale==='1'&&!b.dataset.ai?'warn':'');
 }
+// The PDF is made on the server, which takes a while the first time (it is kept until the deck changes).
+// The bar says so while it works; then the browser downloads the file. If the server cannot make it,
+// the bar offers the page that the browser itself can print to a PDF.
+let pdfBusy=false;
+async function downloadPdf(card){if(pdfBusy)return;const slug=card.dataset.slug,name=card.dataset.name;pdfBusy=true;card.classList.add('busy');
+  toast('正在產生「'+name+'」的 PDF，第一次約需十到三十秒…','busy');
+  try{const r=await api('POST','/'+slug+'/pdf');toast('「'+name+'」的 PDF 已備妥（'+r.pages+' 頁），開始下載。');location.href='/api/'+user+'/decks/'+slug+'/pdf'}
+  catch(err){toast('沒有產生 PDF：'+err.message+' 可以改用瀏覽器的列印功能另存 PDF：','err',location.origin+'/'+user+'/'+slug+'/?print=1')}
+  pdfBusy=false;card.classList.remove('busy')}
 // name, description and the addresses that follow from the name
-const ren=document.getElementById('ren'),PAGES="",SLUGS=["web115-ai-overview","using-ai-agents","from-llm-to-agents","aiss-sna"];let renFor=null;
+const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss-sna","web115-ai-overview","using-ai-agents","from-llm-to-agents"];let renFor=null;
 const slugOf=n=>n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 function renPreview(){
   const s=slugOf(document.getElementById('renName').value),old=renFor.dataset.slug,note=document.getElementById('renNote');
@@ -181,6 +190,7 @@ document.querySelector('main').addEventListener('click',async e=>{const b=e.targ
   if(b.dataset.act==='copy'){copyLink(b);return}
   const card=b.closest('.deck'),slug=card.dataset.slug,name=card.dataset.name,act=b.dataset.act;
   if(act==='rename'){openRename(card);return}
+  if(act==='pdf'){downloadPdf(card);return}
   if(act==='delete'&&!confirm('確定刪除「'+name+'」？'+(card.dataset.live==='1'?'GitHub 上的公開版本也會一併移除。':'')+'刪除後無法復原。'))return;
   if(act==='unpublish'&&!confirm('從 GitHub 移除「'+name+'」的公開版本？平台上的簡報不受影響。'))return;
   const acts=card.querySelector('.acts button[data-act=publish]');card.classList.add('busy');
