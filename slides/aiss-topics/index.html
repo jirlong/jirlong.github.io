@@ -57,7 +57,7 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
 <main><nav class="crumb"><a id="crumbHome" data-folder="" href="../">← 所有簡報</a><i>／</i><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3a1.5 1.5 0 0 1 1.1.5L11.3 7h8.2A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg><b>AISS-Topics</b><span>1 份</span></nav><div class="grid"><article class="deck" data-pub="draft" data-slug="aiss-sna" data-name="AISS-SNA" data-desc="社會網絡分析入門：立委共同提案與營利事業政治獻金" data-in="AISS-Topics" data-live="0">
   <a class="thumb" href="../aiss-sna/"><iframe src="../aiss-sna/?thumb=1" loading="lazy" tabindex="-1" scrolling="no"></iframe></a>
   <div class="info"><div class="head"><a class="t" href="../aiss-sna/">AISS-SNA</a></div><div class="desc">社會網絡分析入門：立委共同提案與營利事業政治獻金</div>
-  <div class="m">44 頁 · 2026-12-15</div>
+  <div class="m">44 頁 · 2026-12-21</div>
   <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss-sna/?edit=1">在 SlideMaker 編輯</a></div></div></article></div></main>
 <dialog id="dlg"><form method="dialog"><h2>新增簡報</h2><input id="title" placeholder="簡報標題" required>
 <div class="themes"><label><input type="radio" name="tpl" value="ciel" checked><span style="--a:#1f66d6;--s:#dfecfb"><i></i>普羅旺斯藍</span></label><label><input type="radio" name="tpl" value="sable"><span style="--a:#1c1b19;--s:#e9f5f3"><i></i>暖沙</span></label></div>
@@ -81,7 +81,7 @@ const api=(m,p,b)=>fetch('/api/'+user+'/decks'+p,{method:m,headers:{'content-typ
 const toastEl=document.getElementById('toast');let toastT=0;
 function toast(msg,kind,url){clearTimeout(toastT);toastEl.className=kind||'';const sp=toastEl.firstElementChild;sp.textContent=msg;
   if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=url;sp.append(' ',a)}
-  toastEl.hidden=false;if(kind!=='err')toastT=setTimeout(()=>{toastEl.hidden=true},url||kind?9000:3500)}
+  toastEl.hidden=false;if(kind!=='err'&&kind!=='busy')toastT=setTimeout(()=>{toastEl.hidden=true},url||kind?9000:3500)}
 toastEl.lastElementChild.onclick=()=>{toastEl.hidden=true};
 const later=(msg,kind,url)=>{try{sessionStorage.setItem('sm.toast',JSON.stringify([msg,kind||'',url||'']))}catch(e){}};
 try{const t=JSON.parse(sessionStorage.getItem('sm.toast')||'null');sessionStorage.removeItem('sm.toast');if(t)toast(t[0],t[1],t[2])}catch(e){}
@@ -116,8 +116,17 @@ async function copyLink(b){
   try{await navigator.clipboard.writeText(b.dataset.url)}catch(err){toast('無法自動複製，請手動複製這個網址：','warn',b.dataset.url);return}
   toast(b.dataset.ai?'已複製 AI 連結，貼給 Claude 或 ChatGPT 即可請它修改這份簡報。':b.dataset.stale==='1'?'已複製公開連結。提醒：公開版本比平台上的舊，按「更新發布版」可更新。':'已複製公開連結。',b.dataset.stale==='1'&&!b.dataset.ai?'warn':'');
 }
+// The PDF is made on the server, which takes a while the first time (it is kept until the deck changes).
+// The bar says so while it works; then the browser downloads the file. If the server cannot make it,
+// the bar offers the page that the browser itself can print to a PDF.
+let pdfBusy=false;
+async function downloadPdf(card){if(pdfBusy)return;const slug=card.dataset.slug,name=card.dataset.name;pdfBusy=true;card.classList.add('busy');
+  toast('正在產生「'+name+'」的 PDF，第一次約需十到三十秒…','busy');
+  try{const r=await api('POST','/'+slug+'/pdf');toast('「'+name+'」的 PDF 已備妥（'+r.pages+' 頁），開始下載。');location.href='/api/'+user+'/decks/'+slug+'/pdf'}
+  catch(err){toast('沒有產生 PDF：'+err.message+' 可以改用瀏覽器的列印功能另存 PDF：','err',location.origin+'/'+user+'/'+slug+'/?print=1')}
+  pdfBusy=false;card.classList.remove('busy')}
 // name, description and the addresses that follow from the name
-const ren=document.getElementById('ren'),PAGES="",SLUGS=["web115-ai-overview","using-ai-agents","from-llm-to-agents","aiss-sna"];let renFor=null;
+const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss-sna","web115-ai-overview","using-ai-agents","from-llm-to-agents"];let renFor=null;
 const slugOf=n=>n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 function renPreview(){
   const s=slugOf(document.getElementById('renName').value),old=renFor.dataset.slug,note=document.getElementById('renNote');
@@ -176,6 +185,7 @@ document.querySelector('main').addEventListener('click',async e=>{const b=e.targ
   if(b.dataset.act==='copy'){copyLink(b);return}
   const card=b.closest('.deck'),slug=card.dataset.slug,name=card.dataset.name,act=b.dataset.act;
   if(act==='rename'){openRename(card);return}
+  if(act==='pdf'){downloadPdf(card);return}
   if(act==='delete'&&!confirm('確定刪除「'+name+'」？'+(card.dataset.live==='1'?'GitHub 上的公開版本也會一併移除。':'')+'刪除後無法復原。'))return;
   if(act==='unpublish'&&!confirm('從 GitHub 移除「'+name+'」的公開版本？平台上的簡報不受影響。'))return;
   const acts=card.querySelector('.acts button[data-act=publish]');card.classList.add('busy');
