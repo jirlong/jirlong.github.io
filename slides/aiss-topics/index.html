@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AISS-Topics · jirlong 的簡報 · SlideMaker</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201024%201024%22%20width%3D%221024%22%20height%3D%221024%22%3E%3Crect%20x%3D%2232.0%22%20y%3D%2232.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%2356a7da%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3Crect%20x%3D%2232.0%22%20y%3D%22576.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3Crect%20x%3D%22576.0%22%20y%3D%2232.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%23f4d793%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3Crect%20x%3D%22576.0%22%20y%3D%22576.0%22%20width%3D%22416.0%22%20height%3D%22416.0%22%20rx%3D%2274.9%22%20fill%3D%22%23c3c6cb%22%20stroke%3D%22%23606368%22%20stroke-width%3D%2264.0%22%2F%3E%3C%2Fsvg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet"><style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet"><style>
 :root{--ink:#0b1533;--muted:#4a5672;--line:#c9d2e0;--bg:#f5f7fa;--accent:#1f66d6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Helvetica Neue",Helvetica,"PingFang TC",Arial,sans-serif}
@@ -60,7 +60,7 @@ dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:360px}
   <div class="m">44 頁 · 2026-12-21</div>
   <div class="acts"><a class="btn" href="https://slides.ntujour.org/jirlong/aiss-sna/?edit=1">在 SlideMaker 編輯</a></div></div></article></div></main>
 <dialog id="dlg"><form method="dialog"><h2>新增簡報</h2><input id="title" placeholder="簡報標題" required>
-<div class="themes"><label><input type="radio" name="tpl" value="ciel" checked><span style="--a:#1f66d6;--s:#dfecfb"><i></i>普羅旺斯藍</span></label><label><input type="radio" name="tpl" value="sable"><span style="--a:#1c1b19;--s:#e9f5f3"><i></i>暖沙</span></label></div>
+<div class="themes"><label><input type="radio" name="tpl" value="ciel" checked><span style="--a:#1f66d6;--s:#dfecfb"><i></i>普羅旺斯藍</span></label><label><input type="radio" name="tpl" value="sable"><span style="--a:#1c1b19;--s:#e9f5f3"><i></i>暖沙</span></label><label><input type="radio" name="tpl" value="ardoise"><span style="--a:#2f63b0;--s:#e4ecf7"><i></i>石板藍</span></label></div>
 <button type="button" onclick="this.closest('dialog').close('cancel')">取消</button> <button class="primary" value="ok">建立</button></form></dialog>
 <dialog id="ren"><form method="dialog"><h2>代號、描述、資料夾與網址</h2>
 <label>代號（簡報名稱，例如 AISS-SNA）<input id="renName" required maxlength="60" autocomplete="off"></label>
@@ -120,13 +120,13 @@ async function copyLink(b){
 // The bar says so while it works; then the browser downloads the file. If the server cannot make it,
 // the bar offers the page that the browser itself can print to a PDF.
 let pdfBusy=false;
-async function downloadPdf(card){if(pdfBusy)return;const slug=card.dataset.slug,name=card.dataset.name;pdfBusy=true;card.classList.add('busy');
-  toast('正在產生「'+name+'」的 PDF，第一次約需十到三十秒…','busy');
-  try{const r=await api('POST','/'+slug+'/pdf');toast('「'+name+'」的 PDF 已備妥（'+r.pages+' 頁），開始下載。');location.href='/api/'+user+'/decks/'+slug+'/pdf'}
-  catch(err){toast('沒有產生 PDF：'+err.message+' 可以改用瀏覽器的列印功能另存 PDF：','err',location.origin+'/'+user+'/'+slug+'/?print=1')}
+async function downloadPdf(card,notes){if(pdfBusy)return;const slug=card.dataset.slug,name=card.dataset.name,q=notes?'?notes=1':'',what=notes?'含備忘稿的 PDF':'PDF';pdfBusy=true;card.classList.add('busy');
+  toast('正在產生「'+name+'」的 '+what+'，第一次約需十到三十秒…','busy');
+  try{const r=await api('POST','/'+slug+'/pdf'+q);toast('「'+name+'」的 '+what+' 已備妥（'+r.pages+(notes?' 張投影片':' 頁')+'），開始下載。');location.href='/api/'+user+'/decks/'+slug+'/pdf'+q}
+  catch(err){toast('沒有產生 '+what+'：'+err.message+' 可以改用瀏覽器的列印功能另存 PDF：','err',location.origin+'/'+user+'/'+slug+'/?print='+(notes?'notes':'1'))}
   pdfBusy=false;card.classList.remove('busy')}
 // name, description and the addresses that follow from the name
-const ren=document.getElementById('ren'),PAGES="",SLUGS=["aiss-sna","web115-ai-overview","using-ai-agents","from-llm-to-agents"];let renFor=null;
+const ren=document.getElementById('ren'),PAGES="",SLUGS=["web115-ai-overview","aiss-sna","using-ai-agents","from-llm-to-agents"];let renFor=null;
 const slugOf=n=>n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 function renPreview(){
   const s=slugOf(document.getElementById('renName').value),old=renFor.dataset.slug,note=document.getElementById('renNote');
@@ -185,7 +185,7 @@ document.querySelector('main').addEventListener('click',async e=>{const b=e.targ
   if(b.dataset.act==='copy'){copyLink(b);return}
   const card=b.closest('.deck'),slug=card.dataset.slug,name=card.dataset.name,act=b.dataset.act;
   if(act==='rename'){openRename(card);return}
-  if(act==='pdf'){downloadPdf(card);return}
+  if(act==='pdf'||act==='pdfnotes'){downloadPdf(card,act==='pdfnotes');return}
   if(act==='delete'&&!confirm('確定刪除「'+name+'」？'+(card.dataset.live==='1'?'GitHub 上的公開版本也會一併移除。':'')+'刪除後無法復原。'))return;
   if(act==='unpublish'&&!confirm('從 GitHub 移除「'+name+'」的公開版本？平台上的簡報不受影響。'))return;
   const acts=card.querySelector('.acts button[data-act=publish]');card.classList.add('busy');
